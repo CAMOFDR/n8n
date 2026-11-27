@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 1000 1250">
+  <!-- PLACEHOLDER — macro of oud (agarwood) chips. Replace with a 4:5 macro photo. -->
+  <defs>
+    <radialGradient id="bg" cx="0.45" cy="0.4" r="0.8">
+      <stop offset="0" stop-color="#2a1d10"/><stop offset="0.6" stop-color="#120c07"/><stop offset="1" stop-color="#070605"/>
+    </radialGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5a3a1c"/><stop offset="0.45" stop-color="#2e1c0d"/><stop offset="1" stop-color="#140c05"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+    <pattern id="grain" width="40" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <path d="M0 4 Q10 1 20 4 T40 4" stroke="#a8743a" stroke-opacity="0.22" stroke-width="1.4" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="1250" fill="url(#bg)"/>
+  <g>
+    <path d="M120 760 L470 520 L640 610 L300 900 Z" fill="url(#wood)"/><path d="M120 760 L470 520 L640 610 L300 900 Z" fill="url(#grain)"/>
+    <path d="M420 860 L820 640 L900 760 L520 1010 Z" fill="url(#wood)"/><path d="M420 860 L820 640 L900 760 L520 1010 Z" fill="url(#grain)"/>
+    <path d="M300 430 L620 300 L700 400 L380 560 Z" fill="url(#wood)" opacity="0.85"/><path d="M300 430 L620 300 L700 400 L380 560 Z" fill="url(#grain)"/>
+    <path d="M90 1050 L360 960 L420 1060 L150 1170 Z" fill="url(#wood)" opacity="0.7" filter="url(#soft)"/>
+    <path d="M660 330 L900 250 L950 330 L720 430 Z" fill="url(#wood)" opacity="0.6" filter="url(#soft)"/>
+  </g>
+  <g fill="#F1D98A">
+    <circle cx="468" cy="524" r="5" opacity="0.9"/><circle cx="820" cy="642" r="4" opacity="0.7"/>
+    <circle cx="618" cy="302" r="3" opacity="0.6"/><circle cx="640" cy="612" r="3" opacity="0.5"/>
+  </g>
+  <text x="500" y="1215" font-family="Arial, sans-serif" font-size="22" fill="#F8F5F0" fill-opacity="0.35" text-anchor="middle" letter-spacing="6">PLACEHOLDER · OUD</text>
+</svg>

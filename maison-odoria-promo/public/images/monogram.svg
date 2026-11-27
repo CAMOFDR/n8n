@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <!-- PLACEHOLDER monogram — replace with your logo (SVG or transparent PNG, square) -->
+  <circle cx="200" cy="200" r="186" fill="none" stroke="#D4AF37" stroke-width="3"/>
+  <circle cx="200" cy="200" r="170" fill="none" stroke="#D4AF37" stroke-width="1" stroke-opacity="0.6"/>
+  <path d="M110 268 L110 132 L170 220 L230 132 L230 268" fill="none" stroke="#D4AF37" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="268" cy="200" r="58" fill="none" stroke="#D4AF37" stroke-width="7"/>
+</svg>

@@ -1,0 +1,25 @@
+{
+  "name": "maison-odoria-promo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Maison Odoria — vertical 15s luxury perfume ad (Remotion, 1080x1920 @30fps, 110 BPM beat-synced)",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts OdoriaPromo out/odoria-promo.mp4",
+    "render:nobgm": "remotion render src/index.ts OdoriaPromo out/odoria-promo-nobgm.mp4 --props='{\"bgm\":false}'",
+    "still": "remotion still src/index.ts OdoriaPromo",
+    "typecheck": "tsc --noEmit",
+    "bgm:placeholder": "python3 scripts/make-placeholder-bgm.py"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.484",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "remotion": "4.0.484",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.17",
+    "typescript": "6.0.3"
+  }
+}

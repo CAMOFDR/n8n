@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 1000 1250">
+  <!-- PLACEHOLDER — macro of white musk (crystals / cotton / skin). Replace with a 4:5 macro photo. -->
+  <defs>
+    <radialGradient id="bg" cx="0.55" cy="0.45" r="0.85">
+      <stop offset="0" stop-color="#3a3630"/><stop offset="0.55" stop-color="#16140f"/><stop offset="1" stop-color="#080807"/>
+    </radialGradient>
+    <radialGradient id="puff" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#FFFDF8"/><stop offset="0.55" stop-color="#E6DFD2"/><stop offset="1" stop-color="#8f877a"/>
+    </radialGradient>
+    <linearGradient id="crys" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/><stop offset="0.5" stop-color="#d9d1c3" stop-opacity="0.7"/><stop offset="1" stop-color="#6d655a" stop-opacity="0.8"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect width="1000" height="1250" fill="url(#bg)"/>
+  <g>
+    <circle cx="430" cy="640" r="210" fill="url(#puff)"/>
+    <circle cx="610" cy="600" r="170" fill="url(#puff)"/>
+    <circle cx="540" cy="760" r="180" fill="url(#puff)"/>
+    <circle cx="300" cy="800" r="120" fill="url(#puff)" opacity="0.9"/>
+  </g>
+  <g>
+    <path d="M700 860 L760 760 L830 850 L790 960 Z" fill="url(#crys)"/>
+    <path d="M220 470 L260 400 L310 460 L280 540 Z" fill="url(#crys)"/>
+    <path d="M760 420 L800 360 L850 420 L815 480 Z" fill="url(#crys)" filter="url(#soft)"/>
+  </g>
+  <circle cx="760" cy="762" r="5" fill="#F1D98A" opacity="0.9"/>
+  <text x="500" y="1215" font-family="Arial, sans-serif" font-size="22" fill="#F8F5F0" fill-opacity="0.35" text-anchor="middle" letter-spacing="6">PLACEHOLDER · MUSK</text>
+</svg>
