@@ -1,0 +1,863 @@
+<title>مغامرة العالمَين</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: graph-paper world, chunky sticker cards. Hub with two world portals, a level map per world, 5 stepping-stones per level. */
+:root{
+  --paper:#EAF3FF; --grid:#D2E2F8; --ink:#18264A; --card:#FFFFFF; --muted:#56658A; --soft:#F3F7FF;
+  --sun:#FFC43D; --coral:#FF6150; --mint:#14B89A; --violet:#7357F6; --sky:#2F9BFF;
+  --ar:#FF6150; --arSoft:#FFE2DC; --ge:#14B89A; --geSoft:#D6F5EE;
+  --good:#11A56B; --bad:#E2402F;
+  --display:"Baloo Bhaijaan 2","Tajawal",system-ui,sans-serif;
+  --body:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding-block:16px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--display);line-height:1.2;margin:0;text-wrap:balance}
+p{margin:0}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:22px;box-shadow:-6px 6px 0 var(--ink);padding:22px;min-width:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,[role=button]:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
+.btn{font-family:var(--display);font-weight:700;font-size:1.05rem;background:var(--sun);border:3px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 var(--ink);padding:10px 20px;transition:transform .08s,box-shadow .08s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.big{font-size:1.3rem;padding:13px 28px}
+.btn.mint{background:var(--mint);color:#fff}.btn.violet{background:var(--violet);color:#fff}.btn.coral{background:var(--coral);color:#fff}.btn.ghost{background:var(--card)}
+.btn.sm{font-size:.92rem;padding:6px 12px;box-shadow:0 3px 0 var(--ink)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}
+
+/* hero + setup */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.hero h1{font-size:clamp(2rem,6vw,3.3rem);font-weight:800}
+.hero h1 .a{color:var(--ar)}.hero h1 .g{color:var(--ge)}
+.hero .lead{color:var(--muted);font-size:1.1rem;margin-top:6px;max-width:52ch}
+.hero-art{width:160px}
+@media (max-width:560px){.hero{grid-template-columns:1fr;text-align:center}.hero-art{margin:0 auto;width:130px}.hero .lead{margin-inline:auto}}
+.float{animation:float 4s ease-in-out infinite}.float.d2{animation-delay:-1.3s}.float.d3{animation-delay:-2.6s}
+@keyframes float{50%{transform:translateY(-7px)}}
+.setup{display:flex;flex-direction:column;gap:16px}
+.count{display:flex;gap:10px;flex-wrap:wrap}
+.cnt{width:58px;height:58px;font-family:var(--display);font-weight:800;font-size:1.6rem;border:3px solid var(--ink);border-radius:16px;background:var(--soft);box-shadow:0 4px 0 var(--ink)}
+.cnt.on{background:var(--violet);color:#fff}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.names{grid-template-columns:1fr}}
+.namefield{display:flex;align-items:center;gap:10px;border:3px solid var(--ink);border-radius:16px;padding:6px 10px;background:var(--soft)}
+.namefield input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:1.15rem;font-weight:700;color:var(--ink);padding:6px 2px}
+.namefield input::placeholder{color:#8A97B5;font-weight:500}
+.token{width:36px;height:36px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;color:#fff;flex:none;font-size:1rem}
+.saved h3{font-size:1.05rem;margin-bottom:8px}
+.savedlist{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--ink);border-radius:999px;background:var(--card);padding:4px 14px;font-weight:700;font-size:.95rem}
+.chip small{color:var(--muted);font-weight:500}
+.err{color:var(--bad);font-weight:700;min-height:1.4em}
+.rules h2{font-size:1.4rem;margin-bottom:12px}
+.rulegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.rulegrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rule{background:var(--soft);border:2px dashed #9FB3D6;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.rule b{font-family:var(--display);font-size:1.6rem;line-height:1}
+.rule span{font-size:.95rem;color:var(--muted)}
+
+/* scoreboard */
+.sb{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.pl{display:flex;align-items:center;gap:10px;background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:6px 12px 6px 8px;flex:1 1 180px;min-width:0;transition:transform .2s}
+.pl.on{box-shadow:0 0 0 4px var(--sun);transform:translateY(-2px)}
+.pl .meta{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.pl .nm{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl .st{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.pl .st b{font-weight:800}
+.pl .pts{margin-inline-start:auto;font-family:var(--display);font-weight:800;font-size:1.35rem;font-variant-numeric:tabular-nums;text-align:center;line-height:1}
+.pl .pts small{display:block;font-family:var(--body);font-size:.65rem;color:var(--muted);font-weight:700}
+
+/* hub */
+.turnhead{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.turnhead h2{font-size:clamp(1.7rem,5vw,2.4rem)}
+.eyebrow{font-weight:800;color:var(--muted)}
+.acct{display:flex;gap:10px;flex-wrap:wrap}
+.acct div{border:2px solid var(--ink);border-radius:14px;padding:4px 12px;background:var(--soft);text-align:center;line-height:1.2}
+.acct b{display:block;font-family:var(--display);font-size:1.4rem}
+.acct span{font-size:.78rem;color:var(--muted);font-weight:700}
+.worlds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:700px){.worlds{grid-template-columns:1fr}}
+.world{display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.world.ar{background:linear-gradient(160deg,var(--arSoft),#fff 60%)}
+.world.ge{background:linear-gradient(160deg,var(--geSoft),#fff 60%)}
+.world .wart{width:120px;position:absolute;inset-inline-end:10px;top:10px;opacity:.95}
+.world h3{font-size:1.7rem}
+.world .tag{align-self:flex-start;font-weight:800;font-size:.85rem;border:2px solid var(--ink);border-radius:999px;padding:0 10px;display:inline-block;background:#fff}
+.world .now{font-size:1.05rem;max-width:calc(100% - 120px)}
+@media (max-width:420px){.world .wart{width:90px}.world .now{max-width:calc(100% - 90px)}}
+.bar{height:16px;border:2px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--wc);border-inline-end:2px solid var(--ink)}
+.bar i[style*="width:0%"]{border:0}
+.world .stat{display:flex;justify-content:space-between;font-size:.9rem;font-weight:700;color:var(--muted);gap:8px;flex-wrap:wrap}
+.shelf h3{font-size:1.25rem;margin-bottom:6px}
+.shelf h4{font-family:var(--display);margin:12px 0 6px;font-size:1rem}
+.shelfgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
+@media (max-width:640px){.shelfgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.shelfgrid figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.shelfgrid figcaption{font-size:.66rem;line-height:1.2;color:var(--muted);font-weight:700}
+.shelfgrid svg{width:100%;height:auto;max-width:62px}
+
+/* world map */
+.whead{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-top:12px solid var(--wc)}
+.whead .t{flex:1;min-width:0}
+.whead h2{font-size:1.8rem}
+.map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 10px}
+.node{aspect-ratio:1;border:3px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:clamp(1rem,3.5vw,1.5rem);background:var(--soft);width:min(100%,80px);justify-self:center;position:relative}
+.node.done{background:var(--sun)}
+.node.cur{background:var(--wsoft);animation:pulse 1.4s ease-in-out infinite}
+.node.lock{color:#9AA7C4;border-style:dashed}
+.node .toks{position:absolute;bottom:-9px;inset-inline:0;display:flex;justify-content:center}
+.node .toks i{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);margin-inline:-3px;display:block}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(47,155,255,.35)}}
+.lvpanel h3{font-size:1.45rem}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px;counter-reset:s}
+@media (max-width:700px){.steps{grid-template-columns:1fr}}
+.step{border:3px solid var(--ink);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:4px;background:var(--soft);position:relative}
+@media (max-width:700px){.step{flex-direction:row;align-items:center;gap:12px}}
+.step .n{font-family:var(--display);font-weight:800;width:38px;height:38px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;background:#fff;flex:none}
+.step .sn{font-weight:800;line-height:1.3;font-size:.95rem}
+.step .ss{font-size:.8rem;color:var(--muted);font-weight:700}
+.step.done{background:#FFF3CC}.step.done .n{background:var(--sun)}
+.step.cur{background:var(--wsoft);box-shadow:0 0 0 4px var(--wc)}
+.step.cur .n{background:var(--wc);color:#fff}
+.step.lock{opacity:.55;border-style:dashed}
+
+/* play */
+.playcard{display:flex;flex-direction:column;gap:14px;border-top:12px solid var(--wc)}
+.playhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.lvtitle{display:flex;flex-direction:column;line-height:1.3;min-width:0;flex:1}
+.lvtitle span{font-size:.85rem;color:var(--muted);font-weight:800}
+.lvtitle strong{font-family:var(--display);font-size:1.3rem}
+.track{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.track .grp{display:flex;gap:4px;padding:4px 6px;border:2px solid var(--ink);border-radius:12px;background:var(--soft)}
+.track .grp.cur{background:var(--wsoft);box-shadow:0 0 0 3px var(--wc)}
+.track .grp i{width:clamp(10px,2.6vw,16px);height:clamp(10px,2.6vw,16px);border-radius:5px;border:2px solid var(--ink);background:#fff;display:block}
+.track .grp i.ok{background:var(--mint)}.track .grp i.now{background:var(--sun)}
+.track .grp.done i{background:var(--sun)}
+.qbox{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.prompt{font-size:clamp(1.15rem,3.6vw,1.45rem);font-weight:800;max-width:38ch;text-wrap:balance}
+.hint{font-size:.95rem;color:var(--muted);background:var(--soft);border-radius:12px;padding:4px 12px}
+.visual{width:100%;max-width:360px}
+.visual svg{width:100%;height:auto;display:block;max-height:260px}
+.expr{font-family:var(--display);font-weight:800;font-size:clamp(2rem,9.5vw,3.8rem);line-height:1.15;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:.25em;flex-wrap:wrap;justify-content:center;direction:ltr}
+.expr.small{font-size:clamp(1.6rem,7vw,2.8rem)}
+.slot{display:inline-block;min-width:2.1em;padding:0 .25em;border:4px dashed var(--sky);border-radius:16px;background:var(--soft);color:var(--sky);text-align:center;font-variant-numeric:tabular-nums;direction:ltr;line-height:1.2}
+.fr{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;vertical-align:middle;font-size:.8em}
+.fr>span:first-child{border-bottom:.08em solid currentColor;padding:0 .12em}
+.fr .slot{font-size:.9em;min-width:1.4em}
+.vert{display:inline-flex;flex-direction:column;align-items:stretch;font-family:var(--display);font-weight:800;font-size:clamp(2rem,9vw,3.2rem);line-height:1.15;direction:ltr;font-variant-numeric:tabular-nums;letter-spacing:.12em}
+.vert .vr{display:flex;justify-content:space-between;gap:.6em}
+.vert .op{color:var(--violet);letter-spacing:0}
+.vert .vline{border-top:5px solid var(--ink);margin:4px 0}
+.vert .slot{letter-spacing:.12em;min-width:3em;text-align:end}
+.ansline{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,7vw,2.3rem);display:flex;gap:.3em;align-items:center;flex-wrap:wrap;justify-content:center}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:330px}
+.pad button{font-family:var(--display);font-weight:800;font-size:1.6rem;border:3px solid var(--ink);border-radius:16px;background:var(--card);box-shadow:0 4px 0 var(--ink);padding:6px 0}
+.pad button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.pad .del{background:#FFE2DC}.pad .ok{background:var(--mint);color:#fff;font-size:1.25rem}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:520px}
+.choices.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.choices button{font-family:var(--display);font-weight:800;font-size:1.3rem;border:3px solid var(--ink);border-radius:16px;background:var(--card);box-shadow:0 4px 0 var(--ink);padding:10px 8px;display:flex;align-items:center;justify-content:center;min-height:62px}
+.choices button svg{width:100%;max-width:120px;height:auto}
+.choices button.sym{font-size:2rem;direction:ltr}
+.choices button.no{background:#FFE2DC;opacity:.5;pointer-events:none}
+.choices button.yes{background:var(--mint);color:#fff}
+.slots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%}
+.oslot{min-width:112px;min-height:56px;border:3px dashed #9FB3D6;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--soft);font-family:var(--display);font-weight:800;font-size:1.3rem;padding:2px 8px;position:relative}
+.oslot.full{border-style:solid;border-color:var(--ink);background:#E8E1FF;cursor:pointer}
+.oslot small{position:absolute;top:-12px;background:var(--card);border:2px solid var(--ink);border-radius:999px;font-size:.7rem;padding:0 6px;font-family:var(--body);line-height:1.5}
+.pool{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.pool button{font-family:var(--display);font-weight:800;font-size:1.3rem;border:3px solid var(--ink);border-radius:14px;background:var(--sun);box-shadow:0 4px 0 var(--ink);padding:6px 16px;direction:ltr}
+.pool button.used{visibility:hidden}
+.fb{text-align:center;font-weight:800;font-size:1.15rem;min-height:1.8em}
+.fb.good{color:var(--good)}.fb.bad{color:var(--bad)}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.pop{position:fixed;font-family:var(--display);font-weight:800;font-size:2.2rem;pointer-events:none;animation:popup 1s ease-out forwards;z-index:30}
+@keyframes popup{from{opacity:1;transform:translate(-50%,0) scale(.8)}to{opacity:0;transform:translate(-50%,-80px) scale(1.2)}}
+
+/* overlay */
+.overlay{position:fixed;inset:0;background:rgba(24,38,74,.55);display:grid;place-items:center;z-index:20;padding:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow:auto}
+.done{max-width:470px;width:100%;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.done h2{font-size:2rem}
+.stars{display:flex;gap:6px;justify-content:center}
+.stars svg{width:44px;height:44px}
+.stars svg.new{animation:spinin .7s cubic-bezier(.2,1.4,.4,1)}
+.bonus{font-family:var(--display);font-weight:800;font-size:1.5rem;background:var(--sun);border:3px solid var(--ink);border-radius:999px;padding:2px 22px}
+.gift{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;color:var(--violet)}
+.gift svg{width:140px;height:auto;animation:wobble 1.2s ease-in-out infinite}
+@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.reveal{display:flex;flex-direction:column;align-items:center;gap:8px}
+.reveal .medal{animation:spinin .9s cubic-bezier(.2,1.4,.4,1)}
+@keyframes spinin{from{transform:scale(0) rotate(-200deg)}to{transform:scale(1) rotate(0)}}
+.reveal .bn{font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--violet)}
+.final h2{font-size:2.1rem;text-align:center}
+.rank{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.rank .r{display:flex;align-items:center;gap:12px;border:3px solid var(--ink);border-radius:16px;padding:8px 14px;background:var(--soft);flex-wrap:wrap}
+.rank .r.first{background:var(--sun)}
+.rank .pos{font-family:var(--display);font-weight:800;font-size:1.6rem;width:1.6em;text-align:center}
+.rank .nm{font-weight:800;flex:1;min-width:0}
+.rank .nm small{display:block;color:var(--muted);font-weight:600}
+.rank .pts{font-family:var(--display);font-weight:800;font-size:1.4rem;font-variant-numeric:tabular-nums}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:40;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap" id="app"></div>
+<canvas id="confetti" hidden></canvas>
+
+<script>
+"use strict";
+document.documentElement.dir="rtl";document.documentElement.lang="ar";
+const EX=4;            // تمارين في كل خطوة
+const STEPS=5;         // خطوات في كل مرحلة
+const PCOL=['#FF6150','#14B89A','#7357F6','#FFA51F'];
+const FILLS=['#FFC43D','#FF8A7A','#5FD4BE','#9C87FF','#6CB9FF'];
+const INK='#18264A';
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SLOT='<span class="slot" id="slot">?</span>';
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const N=(prompt,expr,answer,x={})=>Object.assign({kind:'num',prompt,expr,answer},x);
+const C=(prompt,answer,options,x={})=>Object.assign({kind:'choice',prompt,answer,options},x);
+const choicesFrom=(ans,pool,n=4)=>shuffle([ans,...shuffle(pool.filter(x=>x!==ans)).slice(0,n-1)]);
+const numChoices=(ans,spread)=>{const s=new Set([ans]);while(s.size<4){const v=ans+rnd(-spread,spread);if(v>=0)s.add(v)}return shuffle([...s].map(String))};
+
+/* ---------- SVG helpers ---------- */
+const SV=(inner,vb='0 0 260 200')=>`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img">${inner}</svg>`;
+const T=(x,y,s,size=15,anchor='middle',col=INK)=>`<text x="${x}" y="${y}" text-anchor="${anchor==='start'?'end':anchor==='end'?'start':anchor}" font-family="Tajawal,Arial,sans-serif" font-weight="800" font-size="${size}" fill="${col}">${s}</text>`;
+const poly=(pts,fill,sw=4)=>`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${fill}" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+const line=(x1,y1,x2,y2,w=4,dash='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${INK}" stroke-width="${w}" stroke-linecap="round" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
+const regPts=(n,r=80,cx=130,cy=105,rot=-90)=>Array.from({length:n},(_,i)=>{const a=(rot+i*360/n)*Math.PI/180;return [+(cx+r*Math.cos(a)).toFixed(1),+(cy+r*Math.sin(a)).toFixed(1)]});
+const dotsAt=pts=>pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${INK}"/>`).join('');
+const arrowHead=(x,y,ang)=>{const a=ang*Math.PI/180,l=14,w=.5;return `<polygon points="${x},${y} ${(x-l*Math.cos(a-w)).toFixed(1)},${(y-l*Math.sin(a-w)).toFixed(1)} ${(x-l*Math.cos(a+w)).toFixed(1)},${(y-l*Math.sin(a+w)).toFixed(1)}" fill="${INK}"/>`};
+
+const SHAPES={
+  'مثلث':f=>poly([[130,25],[230,180],[30,180]],f),
+  'مربع':f=>`<rect x="55" y="25" width="150" height="150" rx="3" fill="${f}" stroke="${INK}" stroke-width="4"/>`,
+  'مستطيل':f=>`<rect x="25" y="50" width="210" height="105" rx="3" fill="${f}" stroke="${INK}" stroke-width="4"/>`,
+  'دائرة':f=>`<circle cx="130" cy="100" r="80" fill="${f}" stroke="${INK}" stroke-width="4"/>`,
+  'معين':f=>poly([[130,15],[215,100],[130,185],[45,100]],f),
+  'شبه منحرف':f=>poly([[80,40],[180,40],[238,165],[22,165]],f),
+  'خماسي':f=>poly(regPts(5,85),f),
+  'سداسي':f=>poly(regPts(6,85,130,100,0),f),
+  'ثماني':f=>poly(regPts(8,85,130,100,22.5),f),
+  'متوازي أضلاع':f=>poly([[70,45],[240,45],[190,160],[20,160]],f),
+};
+
+function rectFig(w,h,labels,grid){
+  const s=Math.min(200/w,140/h),W=w*s,H=h*s,x=(260-W)/2,y=(190-H)/2+5;let g='';
+  if(grid){for(let i=1;i<w;i++)g+=line(x+i*s,y,x+i*s,y+H,1.5);for(let j=1;j<h;j++)g+=line(x,y+j*s,x+W,y+j*s,1.5)}
+  return SV(`<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="${pick(FILLS)}" stroke="${INK}" stroke-width="4"/><g opacity=".4">${g}</g>${T(130,y+H+22,labels[0])}${labels[1]?T(x+W+8,y+H/2+5,labels[1],15,'start'):''}`,'-20 -10 330 225');
+}
+function angleAt(vx,vy,deg,L=100,col='#FF6150'){
+  const a=deg*Math.PI/180,ex=vx+L*Math.cos(a),ey=vy-L*Math.sin(a),r=34,ax=vx+r*Math.cos(a),ay=vy-r*Math.sin(a);
+  const mark=deg===90?`<polyline points="${vx+20},${vy} ${vx+20},${vy-20} ${vx},${vy-20}" fill="none" stroke="${INK}" stroke-width="3"/>`:`<path d="M${vx+r},${vy} A${r},${r} 0 0 0 ${ax.toFixed(1)},${ay.toFixed(1)}" fill="none" stroke="${col}" stroke-width="4"/>`;
+  return line(vx,vy,vx+L,vy,5)+line(vx,vy,ex.toFixed(1),ey.toFixed(1),5)+mark+`<circle cx="${vx}" cy="${vy}" r="6" fill="${col}" stroke="${INK}" stroke-width="2"/>`;
+}
+const angleFig=deg=>SV(angleAt(deg>95?150:70,160,deg,115));
+
+function triFig(A,B,Cc,labels,fill){ // labels: [{x,y,t}]
+  return SV(poly([A,B,Cc],fill||pick(FILLS))+labels.map(l=>T(l.x,l.y,l.t,l.s||15)).join(''));
+}
+
+function solidFig(name){
+  const S={
+   'مكعب':`<polygon points="60,75 160,75 160,175 60,175" fill="#FFC43D" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><polygon points="60,75 100,40 200,40 160,75" fill="#FFDA7A" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><polygon points="160,75 200,40 200,140 160,175" fill="#E8A800" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`,
+   'متوازي مستطيلات':`<polygon points="30,95 180,95 180,170 30,170" fill="#6CB9FF" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><polygon points="30,95 75,55 225,55 180,95" fill="#A9D6FF" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><polygon points="180,95 225,55 225,130 180,170" fill="#3D8FE0" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`,
+   'أسطوانة':`<path d="M75,45 L75,160 A55,17 0 0 0 185,160 L185,45 Z" fill="#5FD4BE" stroke="${INK}" stroke-width="4"/><ellipse cx="130" cy="45" rx="55" ry="17" fill="#A6EDE0" stroke="${INK}" stroke-width="4"/>`,
+   'مخروط':`<path d="M60,160 L130,22 L200,160 A70,18 0 0 1 60,160 Z" fill="#FF8A7A" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><path d="M60,160 A70,18 0 0 1 200,160" fill="none" stroke="${INK}" stroke-width="2.5" stroke-dasharray="6 6"/>`,
+   'كرة':`<circle cx="130" cy="100" r="78" fill="#9C87FF" stroke="${INK}" stroke-width="4"/><path d="M52,100 A78,22 0 0 0 208,100" fill="none" stroke="${INK}" stroke-width="3"/><path d="M52,100 A78,22 0 0 1 208,100" fill="none" stroke="${INK}" stroke-width="2" stroke-dasharray="6 6"/><circle cx="100" cy="68" r="14" fill="#fff" opacity=".5"/>`,
+   'هرم':`<polyline points="40,165 88,128 218,128" fill="none" stroke="${INK}" stroke-width="2.5" stroke-dasharray="6 6"/><line x1="88" y1="128" x2="130" y2="22" stroke="${INK}" stroke-width="2.5" stroke-dasharray="6 6"/><polygon points="40,165 170,165 130,22" fill="#FFC43D" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><polygon points="170,165 218,128 130,22" fill="#E8A800" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`,
+   'منشور ثلاثي':`<polyline points="60,170 130,140 200,140" fill="none" stroke="${INK}" stroke-width="2.5" stroke-dasharray="6 6"/><line x1="130" y1="140" x2="165" y2="35" stroke="${INK}" stroke-width="2.5" stroke-dasharray="6 6"/><polygon points="60,170 95,65 165,35 200,140 130,170" fill="none"/><polygon points="20,170 60,170 95,65" fill="none"/><polygon points="25,175 135,175 80,75" fill="#FF8A7A" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><polygon points="80,75 135,175 235,135 180,35" fill="#FFB3A8" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`,
+  };
+  return SV(S[name]);
+}
+const POLYH={'مكعب':[6,12,8],'متوازي مستطيلات':[6,12,8],'هرم':[5,8,5],'منشور ثلاثي':[5,9,6]};
+const POLYHname={'مكعب':'المكعب','متوازي مستطيلات':'متوازي المستطيلات','هرم':'الهرم (قاعدته مربعة)','منشور ثلاثي':'المنشور الثلاثي'};
+
+function netFig(name){
+  const R=(x,y,w,h,f='#FFDA7A')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="${INK}" stroke-width="3"/>`;
+  const S={
+    'مكعب':[[1,0],[0,1],[1,1],[2,1],[3,1],[1,2]].map(([c,r])=>R(40+c*44,15+r*44,44,44)).join(''),
+    'متوازي مستطيلات':R(60,10,60,30,'#A9D6FF')+R(30,40,30,60,'#A9D6FF')+R(60,40,60,60,'#A9D6FF')+R(120,40,30,60,'#A9D6FF')+R(150,40,60,60,'#A9D6FF')+R(60,100,60,30,'#A9D6FF'),
+    'أسطوانة':R(55,60,150,70,'#A6EDE0')+`<circle cx="130" cy="34" r="26" fill="#A6EDE0" stroke="${INK}" stroke-width="3"/><circle cx="130" cy="156" r="26" fill="#A6EDE0" stroke="${INK}" stroke-width="3"/>`,
+    'مخروط':`<path d="M130,15 L60,125 A85,85 0 0 0 200,125 Z" fill="#FFB3A8" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><circle cx="130" cy="160" r="26" fill="#FFB3A8" stroke="${INK}" stroke-width="3"/>`,
+    'هرم':R(95,65,70,70,'#FFDA7A')+poly([[95,65],[165,65],[130,10]],'#FFDA7A',3)+poly([[95,135],[165,135],[130,190]],'#FFDA7A',3)+poly([[95,65],[95,135],[40,100]],'#FFDA7A',3)+poly([[165,65],[165,135],[220,100]],'#FFDA7A',3),
+    'منشور ثلاثي':R(30,70,60,60,'#FFB3A8')+R(90,70,60,60,'#FFB3A8')+R(150,70,60,60,'#FFB3A8')+poly([[90,70],[150,70],[120,18]],'#FFB3A8',3)+poly([[90,130],[150,130],[120,182]],'#FFB3A8',3),
+  };
+  return SV(S[name],'0 0 260 200');
+}
+
+function isoBox(l,w,h){
+  const s=24,c=0.866,P=(x,y,z)=>[(x-y)*s*c,(x+y)*s*0.5-z*s],add=(o,u,k)=>o.map((v,i)=>v+u[i]*k);
+  const X=[1,0,0],Y=[0,1,0],Z=[0,0,1],pts=[];
+  for(const x of [0,l])for(const y of [0,w])for(const z of [0,h])pts.push(P(x,y,z));
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),minX=Math.min(...xs)-8,maxX=Math.max(...xs)+8,minY=Math.min(...ys)-8,maxY=Math.max(...ys)+8;
+  const f2=p=>p.map(n=>n.toFixed(1)).join(',');
+  const face=(o,u,v,nu,nv,fill)=>{const q=[P(...o),P(...add(o,u,nu)),P(...add(add(o,u,nu),v,nv)),P(...add(o,v,nv))];
+    let g=`<polygon points="${q.map(f2).join(' ')}" fill="${fill}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`;
+    for(let i=1;i<nu;i++){const a=P(...add(o,u,i)),b=P(...add(add(o,u,i),v,nv));g+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${INK}" stroke-width="1.6"/>`}
+    for(let j=1;j<nv;j++){const a=P(...add(o,v,j)),b=P(...add(add(o,v,j),u,nu));g+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${INK}" stroke-width="1.6"/>`}
+    return g};
+  return `<svg viewBox="${minX.toFixed(1)} ${minY.toFixed(1)} ${(maxX-minX).toFixed(1)} ${(maxY-minY).toFixed(1)}" xmlns="http://www.w3.org/2000/svg" role="img" style="max-height:230px">${face([0,0,h],X,Y,l,w,'#FFDA7A')+face([l,0,0],Y,Z,w,h,'#5FD4BE')+face([0,w,0],X,Z,l,h,'#6CB9FF')}</svg>`;
+}
+function boxDims(l,w,h){ // labelled box (not to scale)
+  return SV(`<polygon points="40,90 170,90 170,175 40,175" fill="#6CB9FF" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><polygon points="40,90 85,50 215,50 170,90" fill="#A9D6FF" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><polygon points="170,90 215,50 215,135 170,175" fill="#3D8FE0" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`
+   +T(105,195,`الطول ${l} سم`,14)+T(232,150,`العرض ${w} سم`,14,'start').replace('x="232"','x="200"')+T(32,137,`الارتفاع ${h} سم`,14,'end'),'-80 0 360 205');
+}
+
+function pieFig(n,k){
+  const cx=130,cy=100,r=82;let g='';
+  for(let i=0;i<n;i++){const a1=(-90+i*360/n)*Math.PI/180,a2=(-90+(i+1)*360/n)*Math.PI/180;
+    const p1=[cx+r*Math.cos(a1),cy+r*Math.sin(a1)],p2=[cx+r*Math.cos(a2),cy+r*Math.sin(a2)];
+    g+=`<path d="M${cx},${cy} L${p1[0].toFixed(1)},${p1[1].toFixed(1)} A${r},${r} 0 0 1 ${p2[0].toFixed(1)},${p2[1].toFixed(1)} Z" fill="${i<k?'#FF6150':'#fff'}" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>`}
+  return SV(g);
+}
+function dotGroups(groups,per){
+  const W=260,gw=Math.min(56,(W-20)/groups);let g='';
+  for(let i=0;i<groups;i++){const x0=10+i*gw+(W-20-groups*gw)/2;
+    g+=`<rect x="${x0+3}" y="20" width="${gw-6}" height="${per*20+12}" rx="10" fill="#F3F7FF" stroke="${INK}" stroke-width="2.5"/>`;
+    for(let j=0;j<per;j++)g+=`<circle cx="${x0+gw/2}" cy="${34+j*20}" r="7" fill="${FILLS[i%5]}" stroke="${INK}" stroke-width="2"/>`}
+  return SV(g,`0 0 260 ${per*20+44}`);
+}
+
+/* polyomino helpers */
+function polyomino(n){const cells=[[0,0]],has=(x,y)=>cells.some(c=>c[0]===x&&c[1]===y);
+  while(cells.length<n){const [x,y]=pick(cells),[dx,dy]=pick([[1,0],[-1,0],[0,1],[0,-1]]);if(!has(x+dx,y+dy))cells.push([x+dx,y+dy])}
+  return norm(cells)}
+function norm(c){const mx=Math.min(...c.map(p=>p[0])),my=Math.min(...c.map(p=>p[1]));return c.map(([x,y])=>[x-mx,y-my])}
+const pkey=c=>norm(c).map(p=>p.join(':')).sort().join('|');
+const mirrorX=c=>{const M=Math.max(...c.map(p=>p[0]));return norm(c.map(([x,y])=>[M-x,y]))};
+const rot90=c=>norm(c.map(([x,y])=>[y,-x]));
+function cellsSVG(c,fill,size=30,pad=6){const W=Math.max(...c.map(p=>p[0]))+1,H=Math.max(...c.map(p=>p[1]))+1;
+  return `<svg viewBox="0 0 ${W*size+pad*2} ${H*size+pad*2}" xmlns="http://www.w3.org/2000/svg">${c.map(([x,y])=>`<rect x="${pad+x*size}" y="${pad+y*size}" width="${size}" height="${size}" fill="${fill}" stroke="${INK}" stroke-width="3"/>`).join('')}</svg>`}
+function gridBG(cols,rows,s,ox=0,oy=0){let g='';for(let i=0;i<=cols;i++)g+=`<line x1="${ox+i*s}" y1="${oy}" x2="${ox+i*s}" y2="${oy+rows*s}" stroke="#B9CBE8" stroke-width="1.5"/>`;for(let j=0;j<=rows;j++)g+=`<line x1="${ox}" y1="${oy+j*s}" x2="${ox+cols*s}" y2="${oy+j*s}" stroke="#B9CBE8" stroke-width="1.5"/>`;return g}
+
+/* =========================================================
+   عالم الحساب
+   ========================================================= */
+const hasCarry=(a,b)=>{while(a||b){if(a%10+b%10>9)return true;a=Math.floor(a/10);b=Math.floor(b/10)}return false};
+const hasBorrow=(a,b)=>{while(b){if(a%10<b%10)return true;a=Math.floor(a/10);b=Math.floor(b/10)}return false};
+const vert=(a,b,op)=>`<div class="vert"><div class="vr"><span class="op"></span><span>${a}</span></div><div class="vr"><span class="op">${op}</span><span>${b}</span></div><div class="vline"></div><div class="vr"><span class="op"></span>${SLOT}</div></div>`;
+
+const mulT=tabs=>()=>{const a=pick(tabs),b=rnd(1,10);const [x,y]=Math.random()<.5?[a,b]:[b,a];return N('كم يساوي ناتج الضرب؟',`${x} × ${y} = ${SLOT}`,a*b)};
+const mulMissing=()=>{const a=rnd(2,10),b=rnd(2,10);return N('ما العدد المفقود؟',`${a} × ${SLOT} = ${a*b}`,b,{hint:'فكّر: أي عدد نضربه في '+a+' يعطي '+a*b+'؟'})};
+const divT=ds=>()=>{const d=pick(ds),q=rnd(1,10);return N('كم يساوي ناتج القسمة؟',`${d*q} ÷ ${d} = ${SLOT}`,q,{hint:'القسمة عكس الضرب'})};
+const divMissing=()=>{const d=rnd(2,9),q=rnd(2,10);return N('ما العدد المفقود؟',`${SLOT} ÷ ${d} = ${q}`,d*q,{hint:'المقسوم = الناتج × المقسوم عليه'})};
+const addG=(la,ha,lb,hb,carry,vertical)=>()=>{let a,b,k=0;do{a=rnd(la,ha);b=rnd(lb,hb);k++}while(k<200&&carry!==null&&hasCarry(a,b)!==carry);
+  return vertical?N('أجرِ عملية الجمع العمودية',null,a+b,{vert:vert(a,b,'+'),hint:'ابدأ من الآحاد ولا تنسَ الاحتفاظ'}):N('كم يساوي ناتج الجمع؟',`${a} + ${b} = ${SLOT}`,a+b,carry?{hint:'انتبه إلى الاحتفاظ'}:{})};
+const subG=(la,ha,lb,hb,borrow,vertical)=>()=>{let a,b,k=0;do{a=rnd(la,ha);b=rnd(lb,Math.min(hb,a-1));k++}while(k<200&&borrow!==null&&hasBorrow(a,b)!==borrow);
+  return vertical?N('أجرِ عملية الطرح العمودية',null,a-b,{vert:vert(a,b,'−'),hint:'ابدأ من الآحاد واستلف عند الحاجة'}):N('كم يساوي ناتج الطرح؟',`${a} − ${b} = ${SLOT}`,a-b,borrow?{hint:'انتبه إلى الاستلاف'}:{})};
+const addMissing=()=>{const a=rnd(120,800),b=rnd(50,600);return N('ما العدد المفقود؟',`${a} + ${SLOT} = ${a+b}`,b,{hint:'اطرح: '+(a+b)+' − '+a})};
+const subMissing=()=>{const a=rnd(300,999),b=rnd(50,a-50);return N('ما العدد المفقود؟',`${a} − ${SLOT} = ${a-b}`,b,{hint:'اطرح: '+a+' − '+(a-b)})};
+
+const cmpG=(lo,hi)=>()=>{const a=rnd(lo,hi);let b;const r=Math.random();
+  if(r<.15)b=a;else if(r<.6){const s=String(a).split('');const i=rnd(1,s.length-1);s[i]=String((+s[i]+rnd(1,8))%10);b=+s.join('')}else b=rnd(lo,hi);
+  const ans=a>b?'>':a<b?'<':'=';
+  return C('ضع الإشارة المناسبة: أكبر من (>)، أصغر من (<)، أو يساوي (=)',ans,['>','<','='],{expr:`${fmt(a)} ${SLOT} ${fmt(b)}`,small:true,sym:true})};
+const gOrder=(dir,n,lo,hi)=>()=>{const base=rnd(lo,hi),set=new Set(),spread=Math.pow(10,String(base).length-1);let k=0;
+  while(set.size<n&&k<500){k++;set.add(Math.max(lo,Math.min(hi,base+rnd(-spread,spread)*(Math.random()<.5?1:rnd(1,3)))))}
+  while(set.size<n)set.add(rnd(lo,hi));
+  const nums=shuffle([...set]);
+  return {kind:'order',dir,prompt:dir==='asc'?'رتّب الأعداد ترتيباً تصاعدياً (من الأصغر إلى الأكبر)':'رتّب الأعداد ترتيباً تنازلياً (من الأكبر إلى الأصغر)',nums,answer:nums.slice().sort((x,y)=>dir==='asc'?x-y:y-x)}};
+
+const PV=['آحاد','عشرات','مئات','آلاف','عشرات الآلاف'];
+const pvDigit=()=>{let n;do{n=rnd(10000,99999)}while(new Set(String(n)).size<5||String(n).includes('0'));const s=String(n),i=rnd(0,4),d=+s[i];
+  return N(`ما قيمة الرقم ${d} في العدد ${fmt(n)}؟`,null,d*10**(4-i),{hint:'الرقم '+d+' في خانة '+PV[4-i]})};
+const pvCompose=()=>{const d=[rnd(1,9),rnd(0,9),rnd(0,9),rnd(1,9)];const parts=[d[0]*1000,d[1]*100,d[2]*10,d[3]].filter(x=>x);
+  return N('اكتب العدد',`${shuffle(parts).join(' + ')} = ${SLOT}`,parts.reduce((a,b)=>a+b,0),{small:true})};
+const round10=()=>{let n;do{n=rnd(11,999)}while(n%10===0);return N(`قرّب العدد ${n} إلى أقرب عشرة`,null,Math.round(n/10)*10,{hint:'إذا كان رقم الآحاد 5 أو أكثر نقرّب إلى الأعلى'})};
+const round100=()=>{let n;do{n=rnd(101,9999)}while(n%100===0||n%100===50);return N(`قرّب العدد ${fmt(n)} إلى أقرب مئة`,null,Math.round(n/100)*100,{hint:'انظر إلى رقم العشرات: 5 أو أكثر نقرّب إلى الأعلى'})};
+const bigFromDigits=()=>{const ds=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,4);const big=Math.random()<.5;const s=ds.slice().sort((a,b)=>big?b-a:a-b).join('');
+  return N(`كوّن ${big?'أكبر':'أصغر'} عدد ممكن من الأرقام: ${ds.join('، ')}`,null,+s,{hint:'استعمل كل رقم مرة واحدة'})};
+
+const NAMES=['أحمد','مريم','يوسف','سلمى','آدم','ليلى','عمر','نور'];
+const storyAdd=()=>{const a=rnd(1000,4999),b=rnd(120,980);return pick([
+  ()=>N(`في مكتبة المدرسة ${fmt(a)} كتاباً، واشترت المدرسة ${fmt(b)} كتاباً جديداً. كم أصبح عدد الكتب؟`,null,a+b),
+  ()=>N(`قطع قطار ${fmt(a)} كيلومتراً في اليوم الأول و${fmt(b)} كيلومتراً في اليوم الثاني. كم كيلومتراً قطع في اليومين؟`,null,a+b,{unit:'كم'}),
+  ()=>N(`في الملعب ${fmt(a)} متفرجاً، ثم دخل ${fmt(b)} متفرجاً آخر. كم متفرجاً في الملعب الآن؟`,null,a+b)])()};
+const storySub=()=>{const a=rnd(1000,4999),b=rnd(120,980);return pick([
+  ()=>N(`في الحديقة ${fmt(a)} زهرة، قُطف منها ${fmt(b)} زهرة. كم زهرة بقيت؟`,null,a-b),
+  ()=>N(`ثمن دراجة ${fmt(a)} ديناراً، دفع أبي منها ${fmt(b)} ديناراً. كم ديناراً بقي عليه؟`,null,a-b,{unit:'دينار'}),
+  ()=>N(`في المخبز ${fmt(a)} رغيفاً، بيع منها ${fmt(b)} رغيفاً. كم رغيفاً بقي؟`,null,a-b)])()};
+const storyMul=()=>{const a=rnd(3,9),b=rnd(4,12);return pick([
+  ()=>N(`في كل علبة ${a} أقلام. كم قلماً في ${b} علب؟`,null,a*b),
+  ()=>N(`في الحافلة ${b} صفاً، وفي كل صف ${a} مقاعد. كم مقعداً في الحافلة؟`,null,a*b),
+  ()=>N(`اشترى ${pick(NAMES)} ${a} كراسات، ثمن الواحدة ${b} ديناراً. كم دفع؟`,null,a*b,{unit:'دينار'})])()};
+const storyDiv=()=>{const d=rnd(3,9),q=rnd(3,12);return pick([
+  ()=>N(`وُزّعت ${d*q} حلوى على ${d} أطفال بالتساوي. كم حلوى أخذ كل طفل؟`,null,q),
+  ()=>N(`في القسم ${d*q} تلميذاً، نريد تقسيمهم إلى أفواج في كل فوج ${d} تلاميذ. كم فوجاً نحصل عليه؟`,null,q),
+  ()=>N(`سعر ${d} كرات هو ${d*q} ديناراً. كم سعر الكرة الواحدة؟`,null,q,{unit:'دينار'})])()};
+const storyTwo=()=>{const n=rnd(2,6),p=rnd(5,25),pay=Math.ceil((n*p+1)/50)*50+50;return pick([
+  ()=>N(`اشترت ${pick(['سلمى','مريم','ليلى','نور'])} ${n} كتب، ثمن الواحد ${p} ديناراً، ودفعت ${pay} ديناراً. كم ديناراً بقي لها؟`,null,pay-n*p,{unit:'دينار',hint:'احسب الثمن أولاً ثم اطرحه'}),
+  ()=>{const a=rnd(20,60),b=rnd(10,40),c=rnd(5,a+b-5);return N(`في السلة ${a} تفاحة و${b} برتقالة، أُكل منها ${c} حبة. كم حبة بقيت؟`,null,a+b-c,{hint:'اجمع أولاً ثم اطرح'})}])()};
+
+const mul2x1=()=>{const a=rnd(12,99),b=rnd(2,9);return N('كم يساوي ناتج الضرب؟',`${a} × ${b} = ${SLOT}`,a*b)};
+const mulPow=()=>{const a=rnd(2,99),p=pick([10,100,1000]);return N('كم يساوي ناتج الضرب؟',`${a} × ${fmt(p)} = ${SLOT}`,a*p,{hint:'أضف '+(String(p).length-1)+' أصفار إلى يمين العدد'})};
+const mul3x1=()=>{const a=rnd(102,499),b=rnd(2,9);return N('أجرِ عملية الضرب العمودية',null,a*b,{vert:vert(a,b,'×')})};
+const mul2x2=()=>{const a=rnd(11,25),b=rnd(11,19);return N('كم يساوي ناتج الضرب؟',`${a} × ${b} = ${SLOT}`,a*b,{hint:`فكّر: ${a} × ${b} = ${a} × 10 + ${a} × ${b-10}`})};
+const div3by1=()=>{const d=rnd(2,9),q=rnd(11,99);return N('كم يساوي ناتج القسمة؟',`${d*q} ÷ ${d} = ${SLOT}`,q)};
+
+const fracKey=(a,b)=>a+'/'+b;
+const fracView=k=>{const [a,b]=k.split('/');return fr(a,b)};
+const fracPie=()=>{const n=rnd(2,8),k=rnd(1,n-1),ans=fracKey(k,n);const pool=new Set([ans,fracKey(n-k,n),fracKey(k,n+1),fracKey(k+1,n),fracKey(Math.max(1,k-1),n)]);
+  return C('ما الكسر الذي يمثّل الجزء الملوّن؟',ans,shuffle([ans,...shuffle([...pool].filter(x=>x!==ans)).slice(0,3)]),{visual:pieFig(n,k),view:fracView})};
+const fracSet=()=>{const b=pick([2,3,4,5]),per=rnd(2,6),a=rnd(1,b-1);return N(`كم يساوي ${fr(a,b)} من ${b*per}؟`,null,a*per,{visual:dotGroups(b,per),hint:`قسّم ${b*per} إلى ${b} مجموعات متساوية، ثم خذ ${a}`})};
+const fracCmp=()=>{const n=rnd(3,12);let a=rnd(1,n-1),b=rnd(1,n-1);if(Math.random()<.15)b=a;const ans=a>b?'>':a<b?'<':'=';
+  return C('قارن بين الكسرين',ans,['>','<','='],{expr:`${fr(a,n)} ${SLOT} ${fr(b,n)}`,sym:true,hint:'المقامان متساويان، قارن البسطين'})};
+const fracEq=()=>{const [a,b]=pick([[1,2],[1,3],[2,3],[1,4],[3,4],[1,5],[2,5]]),m=rnd(2,5);return N('أكمل لتحصل على كسرين متساويين',`${fr(a,b)} = ${fr(SLOT,b*m)}`,a*m,{hint:`المقام ضُرب في ${m}، فاضرب البسط أيضاً`})};
+const fracAdd=()=>{const n=rnd(4,12),a=rnd(1,n-2),b=rnd(1,n-1-a);return N('اجمع الكسرين',`${fr(a,n)} + ${fr(b,n)} = ${fr(SLOT,n)}`,a+b,{hint:'المقامان متساويان: اجمع البسطين فقط'})};
+
+const ooA=()=>{const a=rnd(2,20),b=rnd(2,9),c=rnd(2,9);return N('احسب (الضرب قبل الجمع)',`${a} + ${b} × ${c} = ${SLOT}`,a+b*c)};
+const ooB=()=>{const a=rnd(2,9),b=rnd(2,9),c=rnd(2,6);return N('احسب (ما بين القوسين أولاً)',`(${a} + ${b}) × ${c} = ${SLOT}`,(a+b)*c)};
+const ooC=()=>{const a=rnd(3,9),b=rnd(3,9),c=rnd(1,a*b-1);return N('احسب (الضرب قبل الطرح)',`${a} × ${b} − ${c} = ${SLOT}`,a*b-c)};
+const seqG=()=>{if(Math.random()<.6){const s=rnd(1,30),d=rnd(2,12);const t=[0,1,2,3].map(i=>s+i*d);return N('ما العدد التالي في المتتالية؟',`${t.join(', ')}, ${SLOT}`,s+4*d,{small:true,hint:'ابحث عن الفرق بين كل عددين متتاليين'})}
+  const s=rnd(1,5),r=pick([2,3]);const t=[0,1,2,3].map(i=>s*r**i);return N('ما العدد التالي في المتتالية؟',`${t.join(', ')}, ${SLOT}`,s*r**4,{small:true,hint:'كل عدد مضروب في نفس العدد'})};
+
+/* =========================================================
+   عالم الهندسة
+   ========================================================= */
+const gShapeName=()=>{const names=Object.keys(SHAPES),n=pick(names);return C('ما اسم هذا الشكل؟',n,choicesFrom(n,names),{visual:SV(SHAPES[n](pick(FILLS)))})};
+const POLYS=()=>[['مثلث',[[130,25],[230,180],[30,180]]],['مربع',[[55,25],[205,25],[205,175],[55,175]]],['خماسي',regPts(5,85)],['سداسي',regPts(6,85,130,100,0)],['ثماني',regPts(8,85,130,100,22.5)],['شبه منحرف',[[80,40],[180,40],[238,165],[22,165]]],['سباعي',regPts(7,85,130,103)]];
+const gSides=()=>{const [,pts]=pick(POLYS());return N('كم عدد أضلاع هذا الشكل؟',null,pts.length,{visual:SV(poly(pts,pick(FILLS))),hint:'الضلع هو الخط المستقيم الذي يحدّ الشكل'})};
+const gVerts=()=>{const [,pts]=pick(POLYS());return N('كم عدد رؤوس هذا الشكل؟',null,pts.length,{visual:SV(poly(pts,pick(FILLS))+dotsAt(pts)),hint:'الرأس هو النقطة التي يلتقي فيها ضلعان'})};
+const gWhichN=()=>{const m={'مثلث':3,'مربع':4,'خماسي':5,'سداسي':6,'ثماني':8};const n=pick(Object.keys(m));return C(`أي شكل له ${m[n]} أضلاع؟`,n,choicesFrom(n,Object.keys(m)))};
+const gQuad=()=>{const q=['مربع','مستطيل','معين','متوازي أضلاع','شبه منحرف'],n=pick(q);return C('ما نوع هذا الرباعي؟',n,choicesFrom(n,q),{visual:SV(SHAPES[n](pick(FILLS)))})};
+
+const gAngle=()=>{const t=pick(['حادة','قائمة','منفرجة','مستقيمة','حادة','منفرجة']);const deg=t==='حادة'?rnd(25,75):t==='قائمة'?90:t==='منفرجة'?rnd(110,160):180;
+  return C('ما نوع هذه الزاوية؟',t,['حادة','قائمة','منفرجة','مستقيمة'],{visual:angleFig(deg),hint:'القائمة = 90°، الحادة أصغر منها، المنفرجة أكبر منها'})};
+const gRightSplit=()=>{const a=rnd(2,16)*5;const vx=70,vy=165,L=120,r=a*Math.PI/180;
+  const g=line(vx,vy,vx+L,vy,5)+line(vx,vy,vx,vy-L,5)+line(vx,vy,(vx+L*Math.cos(r)).toFixed(1),(vy-L*Math.sin(r)).toFixed(1),4)+`<polyline points="${vx+16},${vy} ${vx+16},${vy-16} ${vx},${vy-16}" fill="none" stroke="${INK}" stroke-width="2.5"/>`
+   +T(vx+62*Math.cos(r/2)+6,vy-62*Math.sin(r/2)+5,a+'°',15,'start')+T(vx+60*Math.cos((r+Math.PI/2)/2)+4,vy-60*Math.sin((r+Math.PI/2)/2)+4,'؟',20,'start','#FF6150');
+  return N('الزاوية الكبيرة قائمة (90°). ما قياس الزاوية المجهولة؟',null,90-a,{visual:SV(g,'20 20 230 170'),unit:'°',hint:'90 − '+a})};
+const gStraightSplit=()=>{const a=rnd(4,32)*5;const vx=130,vy=150,L=110,r=a*Math.PI/180;
+  const g=line(vx-L,vy,vx+L,vy,5)+line(vx,vy,(vx+L*Math.cos(r)).toFixed(1),(vy-L*Math.sin(r)).toFixed(1),4)+`<circle cx="${vx}" cy="${vy}" r="5" fill="${INK}"/>`
+   +T(vx+48*Math.cos(r/2),vy-48*Math.sin(r/2)+6,a+'°',15)+T(vx+48*Math.cos((r+Math.PI)/2),vy-48*Math.sin((r+Math.PI)/2)+6,'؟',20,'middle','#FF6150');
+  return N('الزاويتان معاً تكوّنان زاوية مستقيمة (180°). ما قياس الزاوية المجهولة؟',null,180-a,{visual:SV(g,'0 20 260 150'),unit:'°',hint:'180 − '+a})};
+const gRightCount=()=>{const L=[[SHAPES['مربع'],4],[SHAPES['مستطيل'],4],[f=>poly([[40,175],[220,175],[40,35]],f),1],[f=>poly([[40,40],[150,40],[230,170],[40,170]],f),2],[SHAPES['سداسي'],0],[f=>poly(regPts(3,95,130,118),f),0]];
+  const [fn,ans]=pick(L);return N('كم زاوية قائمة في هذا الشكل؟',null,ans,{visual:SV(fn(pick(FILLS))),hint:'الزاوية القائمة تشبه زاوية الورقة'})};
+const gAngleCmp=()=>{let a,b;do{a=rnd(20,160);b=rnd(20,160)}while(Math.abs(a-b)<15);
+  const g=`<g transform="translate(0,0) scale(.5)">${angleAt(a>95?150:60,160,a,110)}</g><g transform="translate(130,0) scale(.5)">${angleAt(b>95?150:60,160,b,110)}</g>`+T(62,105,'أ',20)+T(192,105,'ب',20);
+  return C('أي الزاويتين أكبر؟',a>b?'أ':'ب',['أ','ب'],{visual:SV(g,'0 0 260 112'),hint:'انظر إلى الفتحة بين الضلعين، لا إلى طولهما'})};
+
+const gLines=()=>{const t=pick(['متوازيان','متعامدان','متقاطعان']);let g;
+  if(t==='متوازيان'){const s=rnd(-30,30)/100;g=line(30,70,230,70+200*s,5)+line(30,130,230,130+200*s,5)}
+  else if(t==='متعامدان'){g=line(30,110,230,110,5)+line(130,20,130,190,5)+`<polyline points="146,110 146,94 130,94" fill="none" stroke="${INK}" stroke-width="3"/>`}
+  else {const a=rnd(25,60)*Math.PI/180;g=line(30,110,230,110,5)+line(130-90*Math.cos(a),110+90*Math.sin(a),130+90*Math.cos(a),110-90*Math.sin(a),5)}
+  return C('ما العلاقة بين المستقيمين؟',t,['متوازيان','متعامدان','متقاطعان'],{visual:SV(g),hint:'المتعامدان يتقاطعان بزاوية قائمة'})};
+const gSegRay=()=>{const t=pick(['قطعة مستقيمة','نصف مستقيم','مستقيم']);let g=line(40,100,220,100,5);
+  if(t==='قطعة مستقيمة')g+=dotsAt([[40,100],[220,100]]);else if(t==='نصف مستقيم')g=line(40,100,226,100,5)+dotsAt([[40,100]])+arrowHead(240,100,0);else g=line(26,100,226,100,5)+arrowHead(240,100,0)+arrowHead(20,100,180);
+  return C('ماذا نسمّي هذا الشكل؟',t,['قطعة مستقيمة','نصف مستقيم','مستقيم'],{visual:SV(g,'0 60 260 80'),hint:'القطعة لها نهايتان، نصف المستقيم له بداية فقط'})};
+const gRuler=()=>{const a=rnd(0,4),b=rnd(a+2,10);const x0=20,u=24;let g=`<rect x="${x0-10}" y="95" width="${u*10+20}" height="55" rx="6" fill="#FFE9A8" stroke="${INK}" stroke-width="3"/>`;
+  for(let i=0;i<=20;i++){const x=x0+i*u/2;g+=line(x,95,x,i%2?107:115,i%2?1.5:2.5)}
+  for(let i=0;i<=10;i++)g+=T(x0+i*u,135,i,13);
+  g+=line(x0+a*u,70,x0+b*u,70,6)+`<circle cx="${x0+a*u}" cy="70" r="6" fill="#FF6150" stroke="${INK}" stroke-width="2"/><circle cx="${x0+b*u}" cy="70" r="6" fill="#FF6150" stroke="${INK}" stroke-width="2"/>`+line(x0+a*u,76,x0+a*u,95,1.5,'4 4')+line(x0+b*u,76,x0+b*u,95,1.5,'4 4');
+  return N('كم طول القطعة الحمراء؟',null,b-a,{visual:SV(g,'0 50 270 110'),unit:'سم',hint:a?'انتبه: القطعة لا تبدأ من الصفر':'اقرأ الرقم عند نهاية القطعة'})};
+const gConv1=()=>pick([
+  ()=>{const m=rnd(2,9);return N(`حوّل: ${m} أمتار = كم سنتيمتراً؟`,null,m*100,{unit:'سم',hint:'1 م = 100 سم'})},
+  ()=>{const c=rnd(2,9);return N(`حوّل: ${c*100} سم = كم متراً؟`,null,c,{unit:'م',hint:'100 سم = 1 م'})},
+  ()=>{const c=rnd(2,30);return N(`حوّل: ${c} سم = كم مليمتراً؟`,null,c*10,{unit:'مم',hint:'1 سم = 10 مم'})}])();
+const gConv2=()=>pick([
+  ()=>{const k=rnd(2,9);return N(`حوّل: ${k} كيلومترات = كم متراً؟`,null,k*1000,{unit:'م',hint:'1 كم = 1000 م'})},
+  ()=>{const m=rnd(1,9),c=rnd(5,95);return N(`حوّل: ${m} م و${c} سم = كم سنتيمتراً؟`,null,m*100+c,{unit:'سم',hint:'حوّل الأمتار إلى سنتيمترات ثم اجمع'})},
+  ()=>{const k=rnd(1,5),m=rnd(100,900);return N(`حوّل: ${k} كم و${m} م = كم متراً؟`,null,k*1000+m,{unit:'م'})}])();
+
+const gPerSq=()=>{const s=rnd(2,15);return N('احسب محيط المربع',null,4*s,{visual:rectFig(1,1,[`${s} سم`,`${s} سم`]),unit:'سم',hint:'محيط المربع = الضلع × 4'})};
+const gPerRect=()=>{const w=rnd(4,14),h=rnd(2,w-1);return N('احسب محيط المستطيل',null,2*(w+h),{visual:rectFig(w,h,[`${w} سم`,`${h} سم`]),unit:'سم',hint:'المحيط = (الطول + العرض) × 2'})};
+const gPerTri=()=>{let a,b,c;do{a=rnd(3,15);b=rnd(3,15);c=rnd(3,15)}while(a+b<=c||a+c<=b||b+c<=a);
+  return N('احسب محيط المثلث',null,a+b+c,{visual:triFig([40,170],[225,170],[150,35],[{x:132,y:192,t:a+' سم'},{x:215,y:95,t:b+' سم'},{x:65,y:95,t:c+' سم'}]),unit:'سم',hint:'المحيط = مجموع أطوال الأضلاع'})};
+const gPerReg=()=>{const [nm,n]=pick([['خماسي',5],['سداسي',6],['ثماني',8]]),s=rnd(2,12);const pts=regPts(n,80,130,100,n===6?0:n===8?22.5:-90);
+  const mid=[(pts[0][0]+pts[1][0])/2,(pts[0][1]+pts[1][1])/2];
+  return N(`هذا ${nm} منتظم (كل أضلاعه متساوية). احسب محيطه`,null,n*s,{visual:SV(poly(pts,pick(FILLS))+`<rect x="${mid[0]-30}" y="${mid[1]-13}" width="60" height="24" rx="8" fill="#fff" stroke="${INK}" stroke-width="2"/>`+T(mid[0],mid[1]+5,s+' سم',14),'0 0 260 200'),unit:'سم',hint:`المحيط = ${n} × طول الضلع`})};
+const gPerMissing=()=>{const L=rnd(5,15),W=rnd(2,L-1),P=2*(L+W);return N(`محيط هذا المستطيل ${P} سم. ما طول الضلع المجهول؟`,null,W,{visual:rectFig(L,W,[`${L} سم`,'؟ سم']),unit:'سم',hint:`نصف المحيط = ${P/2}، ثم اطرح الطول`})};
+
+const gAreaCount=()=>{const c=polyomino(rnd(6,12));const W=Math.max(...c.map(p=>p[0]))+1,H=Math.max(...c.map(p=>p[1]))+1,s=24,ox=s,oy=s;
+  const g=gridBG(W+2,H+2,s)+c.map(([x,y])=>`<rect x="${ox+x*s}" y="${oy+y*s}" width="${s}" height="${s}" fill="#5FD4BE" stroke="${INK}" stroke-width="2.5"/>`).join('');
+  return N('ما مساحة الشكل الملوّن؟',null,c.length,{visual:SV(g,`0 0 ${(W+2)*s} ${(H+2)*s}`),unit:'سم²',hint:'كل مربع صغير = 1 سم²، عُدّ المربعات'})};
+const gAreaRect=()=>{const w=rnd(2,9),h=rnd(2,6);return N('احسب مساحة المستطيل',null,w*h,{visual:rectFig(w,h,[`${w} سم`,`${h} سم`],true),unit:'سم²',hint:'المساحة = الطول × العرض'})};
+const gAreaSq=()=>{const s=rnd(3,12);return N(`احسب مساحة مربع طول ضلعه ${s} سم`,null,s*s,{visual:rectFig(1,1,[`${s} سم`,'']),unit:'سم²',hint:'مساحة المربع = الضلع × الضلع'})};
+const gAreaL=()=>{const W=rnd(6,10),H=rnd(5,8),w=rnd(2,W-3),h=rnd(2,H-3);const s=Math.min(190/W,150/H),x0=35,y0=20;
+  const P=[[x0+w*s,y0],[x0+W*s,y0],[x0+W*s,y0+H*s],[x0,y0+H*s],[x0,y0+h*s],[x0+w*s,y0+h*s]];
+  const g=poly(P.map(p=>p.map(v=>+v.toFixed(1))),pick(FILLS))+line(x0+w*s,y0+h*s,x0+W*s,y0+h*s,2,'6 5')
+   +T(x0+W*s/2,y0+H*s+20,W+' سم',14)+T(x0+W*s+6,y0+H*s/2+5,H+' سم',14,'start')+T(x0+(w+W)*s/2,y0-6,(W-w)+' سم',14)+T(x0-6,y0+(h+H)*s/2+5,(H-h)+' سم',14,'end');
+  return N('احسب مساحة هذا الشكل',null,W*H-w*h,{visual:SV(g,'-30 0 310 205'),unit:'سم²',hint:'قسّمه إلى مستطيلين بالخط المنقّط ثم اجمع المساحتين'})};
+const gAreaMissing=()=>{const a=rnd(3,12),b=rnd(2,10);return N(`مساحة مستطيل ${a*b} سم² وطوله ${a} سم. ما عرضه؟`,null,b,{visual:rectFig(a,b,[`${a} سم`,'؟ سم']),unit:'سم',hint:`العرض = المساحة ÷ الطول`})};
+
+const gTriSides=()=>{const t=pick(['متساوي الأضلاع','متساوي الساقين','مختلف الأضلاع']);let pts,lab;
+  if(t==='متساوي الأضلاع'){const s=rnd(4,12);pts=regPts(3,95,130,118);lab=[s,s,s]}
+  else if(t==='متساوي الساقين'){const s=rnd(6,12),b=rnd(3,s-1);pts=[[130,18],[190,185],[70,185]];lab=[b,s,s]}
+  else{let a,b,c;do{a=rnd(4,14);b=rnd(4,14);c=rnd(4,14)}while(a===b||b===c||a===c||a+b<=c||a+c<=b||b+c<=a);pts=[[40,180],[230,180],[90,40]];lab=[a,b,c]}
+  const mid=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];const m=[mid(pts[1],pts[2]),mid(pts[0],pts[1]),mid(pts[2],pts[0])];
+  const g=poly(pts,pick(FILLS))+m.map((p,i)=>`<rect x="${p[0]-22}" y="${p[1]-12}" width="44" height="22" rx="7" fill="#fff" stroke="${INK}" stroke-width="2"/>`+T(p[0],p[1]+4,lab[i]+' سم',12)).join('');
+  return C('ما نوع هذا المثلث حسب أضلاعه؟',t,['متساوي الأضلاع','متساوي الساقين','مختلف الأضلاع'],{visual:SV(g,'0 0 260 205')})};
+const gTriAngles=()=>{const t=pick(['حاد الزوايا','قائم الزاوية','منفرج الزاوية']);let g;
+  if(t==='حاد الزوايا')g=poly([[40,175],[220,175],[120,35]],pick(FILLS));
+  else if(t==='قائم الزاوية')g=poly([[50,175],[220,175],[50,40]],pick(FILLS))+`<polyline points="68,175 68,157 50,157" fill="none" stroke="${INK}" stroke-width="3"/>`;
+  else g=poly([[20,175],[170,175],[240,80]],pick(FILLS));
+  return C('ما نوع هذا المثلث حسب زواياه؟',t,['حاد الزوايا','قائم الزاوية','منفرج الزاوية'],{visual:SV(g),hint:'ابحث عن أكبر زاوية في المثلث'})};
+const gTriMissing=()=>{const a=rnd(6,16)*5,b=rnd(6,Math.min(16,(175-a)/5))*5;return N('مجموع زوايا المثلث 180°. ما قياس الزاوية المجهولة؟',null,180-a-b,
+  {visual:triFig([35,175],[225,175],[140,35],[{x:68,y:165,t:a+'°'},{x:195,y:165,t:b+'°'},{x:140,y:75,t:'؟',s:22}]),unit:'°',hint:`180 − ${a} − ${b}`})};
+const gTriArea=()=>{const b=rnd(2,8)*2,h=rnd(3,12),ax=rnd(85,175);
+  return N('احسب مساحة المثلث',null,b*h/2,{visual:SV(poly([[35,170],[225,170],[ax,35]],pick(FILLS))+line(ax,35,ax,170,3,'7 6')+`<polyline points="${ax},156 ${ax+14},156 ${ax+14},170" fill="none" stroke="${INK}" stroke-width="2.5"/>`+T(130,194,`القاعدة ${b} سم`)+T(ax+(ax>130?-46:46),110,`الارتفاع ${h} سم`,14),'0 0 260 205'),unit:'سم²',hint:'مساحة المثلث = (القاعدة × الارتفاع) ÷ 2'})};
+const gTriRightArea=()=>{const a=rnd(2,8)*2,b=rnd(3,12);return N('احسب مساحة المثلث القائم',null,a*b/2,{visual:triFig([50,170],[220,170],[50,40],[{x:135,y:192,t:a+' سم'},{x:40,y:110,t:b+' سم',s:15}])+'' ,unit:'سم²',hint:'(الضلع × الضلع الآخر للزاوية القائمة) ÷ 2'})};
+
+const circ=(extra,f)=>SV(`<circle cx="130" cy="100" r="82" fill="${f||pick(FILLS)}" stroke="${INK}" stroke-width="4"/>${extra}`);
+const gCircleParts=()=>{const t=pick(['المركز','نصف القطر','القطر','الوتر']);const red='#E2402F';let g;
+  if(t==='المركز')g=`<circle cx="130" cy="100" r="8" fill="${red}" stroke="${INK}" stroke-width="2"/>`;
+  else if(t==='نصف القطر')g=`<line x1="130" y1="100" x2="188" y2="42" stroke="${red}" stroke-width="6" stroke-linecap="round"/><circle cx="130" cy="100" r="4" fill="${INK}"/>`;
+  else if(t==='القطر')g=`<line x1="72" y1="158" x2="188" y2="42" stroke="${red}" stroke-width="6" stroke-linecap="round"/><circle cx="130" cy="100" r="4" fill="${INK}"/>`;
+  else g=`<line x1="60" y1="58" x2="200" y2="58" stroke="${red}" stroke-width="6" stroke-linecap="round"/><circle cx="130" cy="100" r="4" fill="${INK}"/>`;
+  return C('ماذا يسمّى الجزء الأحمر في الدائرة؟',t,['المركز','نصف القطر','القطر','الوتر'],{visual:circ(g,'#E8F6FF'),hint:'القطر يمرّ بالمركز، والوتر لا يمرّ به'})};
+const gDiam=()=>{const r=rnd(2,25);return N('كم يساوي قطر هذه الدائرة؟',null,2*r,{visual:circ(`<line x1="130" y1="100" x2="212" y2="100" stroke="${INK}" stroke-width="4"/><circle cx="130" cy="100" r="5" fill="${INK}"/>`+T(171,90,`${r} سم`)),unit:'سم',hint:'القطر = نصف القطر × 2'})};
+const gRad=()=>{const d=rnd(2,25)*2;return N('كم يساوي نصف قطر هذه الدائرة؟',null,d/2,{visual:circ(`<line x1="48" y1="100" x2="212" y2="100" stroke="${INK}" stroke-width="4"/><circle cx="130" cy="100" r="5" fill="${INK}"/>`+T(130,90,`القطر ${d} سم`)),unit:'سم',hint:'نصف القطر = القطر ÷ 2'})};
+const gCircum=()=>{if(Math.random()<.5){const d=rnd(2,20);return N(`احسب محيط دائرة قطرها ${d} سم (خذ π = 3)`,null,3*d,{unit:'سم',hint:'المحيط = القطر × π',visual:circ(`<line x1="48" y1="100" x2="212" y2="100" stroke="${INK}" stroke-width="4"/>`+T(130,90,`${d} سم`))})}
+  const r=rnd(2,12);return N(`احسب محيط دائرة نصف قطرها ${r} سم (خذ π = 3)`,null,6*r,{unit:'سم',hint:'المحيط = نصف القطر × 2 × π',visual:circ(`<line x1="130" y1="100" x2="212" y2="100" stroke="${INK}" stroke-width="4"/>`+T(171,90,`${r} سم`))})};
+const gCircleCmp=()=>{const r1=rnd(3,15);let d2=rnd(3,30);if(Math.random()<.25)d2=2*r1;const ans=2*r1>d2?'الأولى':2*r1<d2?'الثانية':'متساويتان';
+  return C(`نصف قطر الدائرة الأولى ${r1} سم، وقطر الدائرة الثانية ${d2} سم. أي الدائرتين أكبر؟`,ans,['الأولى','الثانية','متساويتان'],{hint:'حوّل نصف القطر إلى قطر لتقارن'})};
+
+const SYMS=()=>[[SHAPES['مربع'],4],[SHAPES['مستطيل'],2],[f=>poly(regPts(3,95,130,118),f),3],[f=>poly([[130,15],[185,185],[75,185]],f),1],[SHAPES['خماسي'],5],[SHAPES['سداسي'],6],[SHAPES['متوازي أضلاع'],0],[f=>poly([[40,175],[230,175],[80,40]],f),0],[SHAPES['معين'],2]];
+const gSymCount=()=>{const [fn,ans]=pick(SYMS());return C('كم محور تماثل لهذا الشكل؟',String(ans),choicesFrom(String(ans),['0','1','2','3','4','5','6']),{visual:SV(fn(pick(FILLS))),hint:'محور التماثل يقسم الشكل إلى نصفين متطابقين كالمرآة'})};
+const gSymLine=()=>{const L=[
+  [SHAPES['مستطيل'],line(130,30,130,175,3,'8 6'),'نعم'],[SHAPES['مستطيل'],line(25,50,235,155,3,'8 6'),'لا'],[SHAPES['مربع'],line(55,25,205,175,3,'8 6'),'نعم'],
+  [f=>poly([[130,15],[185,185],[75,185]],f),line(130,5,130,195,3,'8 6'),'نعم'],[SHAPES['متوازي أضلاع'],line(130,30,130,175,3,'8 6'),'لا'],[SHAPES['دائرة'],line(50,100,210,100,3,'8 6'),'نعم'],
+  [f=>poly([[40,175],[230,175],[80,40]],f),line(135,30,135,190,3,'8 6'),'لا'],[SHAPES['معين'],line(30,100,230,100,3,'8 6'),'نعم'],[SHAPES['شبه منحرف'],line(20,102,240,102,3,'8 6'),'لا']];
+  const [fn,l,ans]=pick(L);return C('هل الخط المنقّط محور تماثل لهذا الشكل؟',ans,['نعم','لا'],{visual:SV(fn(pick(FILLS))+l),hint:'لو طويت الشكل على الخط، هل ينطبق النصفان؟'})};
+const gMirror=()=>{let c,m,k=0;do{c=polyomino(5);m=mirrorX(c);k++}while(pkey(c)===pkey(m)&&k<50);
+  const cands=[m,c,rot90(c),rot90(rot90(c)),rot90(m),rot90(rot90(rot90(c)))];const seen=new Set(),opts=[];
+  for(const x of cands){const kk=pkey(x);if(!seen.has(kk)){seen.add(kk);opts.push(x)}if(opts.length===4)break}
+  const keys=opts.map((_,i)=>'ش'+(i+1)),view={};opts.forEach((o,i)=>view[keys[i]]=cellsSVG(o,'#9C87FF',26));
+  const ansKey=keys[0];
+  return C('أي شكل هو صورة الشكل الأصفر في المرآة (انعكاس حول محور عمودي)؟',ansKey,shuffle(keys),{visual:`<div style="max-width:150px;margin:auto">${cellsSVG(c,'#FFC43D',30)}</div>`,view:k=>view[k]})};
+const gTranslate=()=>{const c=polyomino(4),W=Math.max(...c.map(p=>p[0]))+1,H=Math.max(...c.map(p=>p[1]))+1,cols=11,rows=7,s=22;
+  const dir=pick(['h','v']),k=rnd(2,dir==='h'?cols-W-1:rows-H-1);const x0=dir==='h'?0:rnd(0,cols-W),y0=dir==='v'?0:rnd(0,rows-H);
+  const sign=Math.random()<.5;const [ax,ay]=dir==='h'?(sign?[x0,y0]:[x0+k,y0]):(sign?[x0,y0]:[x0,y0+k]);const [bx,by]=dir==='h'?(sign?[x0+k,y0]:[x0,y0]):(sign?[x0,y0+k]:[x0,y0]);
+  const g=gridBG(cols,rows,s)+c.map(([x,y])=>`<rect x="${(ax+x)*s}" y="${(ay+y)*s}" width="${s}" height="${s}" fill="none" stroke="${INK}" stroke-width="2.5" stroke-dasharray="4 3"/>`).join('')
+    +c.map(([x,y])=>`<rect x="${(bx+x)*s}" y="${(by+y)*s}" width="${s}" height="${s}" fill="#FF8A7A" stroke="${INK}" stroke-width="2.5"/>`).join('');
+  return N('انسحب الشكل من الموضع المنقّط إلى الموضع الملوّن. بكم مربعاً انسحب؟',null,k,{visual:SV(g,`-4 -4 ${cols*s+8} ${rows*s+8}`),hint:'اختر رأساً واحداً وعُدّ المربعات حتى نظيره'})};
+const gCoord=()=>{const x=rnd(1,6),y=rnd(1,6);const s=26,ox=30,oy=190;let g=gridBG(7,7,s,ox,oy-7*s)+line(ox,oy,ox+7*s+6,oy,3)+line(ox,oy,ox,oy-7*s-6,3);
+  for(let i=0;i<=7;i++){g+=T(ox+i*s,oy+18,i,12);if(i)g+=T(ox-12,oy-i*s+4,i,12)}
+  g+=`<circle cx="${ox+x*s}" cy="${oy-y*s}" r="8" fill="#FF6150" stroke="${INK}" stroke-width="2.5"/>`+T(ox+x*s+14,oy-y*s-8,'A',15,'start');
+  const ans=`(${x}, ${y})`;const pool=new Set([ans,`(${y}, ${x})`,`(${x+1}, ${y})`,`(${x}, ${Math.max(0,y-1)})`,`(${Math.max(0,x-1)}, ${y+1})`]);
+  return C('ما إحداثيات النقطة A؟ (العدد الأفقي أولاً)',ans,shuffle([ans,...[...pool].filter(p=>p!==ans).slice(0,3)]),{visual:SV(g,'0 0 250 215'),sym:true})};
+
+const SOLIDS=['مكعب','متوازي مستطيلات','أسطوانة','مخروط','كرة','هرم','منشور ثلاثي'];
+const gSolidName=()=>{const n=pick(SOLIDS);return C('ما اسم هذا المجسّم؟',n,choicesFrom(n,SOLIDS),{visual:solidFig(n)})};
+const solidCount=(i,word,hint)=>()=>{const n=pick(Object.keys(POLYH));return N(`كم عدد ${word} ${POLYHname[n]}؟`,null,POLYH[n][i],{visual:solidFig(n),hint})};
+const gFaces=solidCount(0,'أوجه','الوجه سطح مستوٍ، عُدّ أيضاً الأوجه المخفية');
+const gEdges=solidCount(1,'أحرف','الحرف هو الخط الذي يلتقي فيه وجهان، الخطوط المنقّطة مخفية');
+const gVertices=solidCount(2,'رؤوس','الرأس نقطة تلتقي فيها الأحرف');
+const gNet=()=>{const opts=['مكعب','متوازي مستطيلات','أسطوانة','مخروط','هرم','منشور ثلاثي'],n=pick(opts);return C('عند طيّ هذه النشرة، أي مجسّم نحصل عليه؟',n,choicesFrom(n,opts),{visual:netFig(n)})};
+
+const gVolCount=()=>{const l=rnd(2,4),w=rnd(1,3),h=rnd(1,3);return N('كم مكعباً صغيراً يتكوّن منه هذا الصندوق؟',null,l*w*h,{visual:isoBox(l,w,h),unit:'سم³',hint:'كل مكعب = 1 سم³، لا تنسَ المكعبات المخفية'})};
+const gVolDims=()=>{const l=rnd(3,12),w=rnd(2,8),h=rnd(2,9);return N('احسب حجم متوازي المستطيلات',null,l*w*h,{visual:boxDims(l,w,h),unit:'سم³',hint:'الحجم = الطول × العرض × الارتفاع'})};
+const gVolCube=()=>{const s=rnd(2,7);return N(`احسب حجم مكعب طول حرفه ${s} سم`,null,s**3,{visual:solidFig('مكعب'),unit:'سم³',hint:`${s} × ${s} × ${s}`})};
+const gVolMissing=()=>{const l=rnd(2,8),w=rnd(2,6),h=rnd(2,9);return N(`حجم صندوق ${l*w*h} سم³، طوله ${l} سم وعرضه ${w} سم. ما ارتفاعه؟`,null,h,{unit:'سم',hint:`الارتفاع = الحجم ÷ (${l} × ${w})`})};
+
+/* ---------- العالمان ---------- */
+const S=(n,gen)=>({n,gen});
+const WORLDS={
+ ar:{name:'عالم الحساب',short:'الحساب',c:'#FF6150',soft:'#FFE2DC',levels:[
+  {t:'جدول الضرب',b:'نجم جدول الضرب',c:'#FF6150',steps:[S('جدولا 2 و3',mulT([2,3])),S('جدولا 4 و5',mulT([4,5])),S('جدولا 6 و7',mulT([6,7])),S('جداول 8 و9 و10',mulT([8,9,10])),S('العامل المفقود',mulMissing)]},
+  {t:'القسمة',b:'مستكشف القسمة',c:'#2F9BFF',steps:[S('القسمة على 2 و3',divT([2,3])),S('القسمة على 4 و5',divT([4,5])),S('القسمة على 6 و7',divT([6,7])),S('القسمة على 8 و9 و10',divT([8,9,10])),S('المقسوم المفقود',divMissing)]},
+  {t:'الجمع',b:'ملك الجمع',c:'#14B89A',steps:[S('رقمان بدون احتفاظ',addG(10,79,10,19,false)),S('رقمان مع الاحتفاظ',addG(15,89,15,89,true)),S('جمع عمودي بثلاثة أرقام',addG(100,599,100,399,null,true)),S('جمع عمودي بأربعة أرقام',addG(1000,5999,1000,3999,null,true)),S('العدد المفقود',addMissing)]},
+  {t:'الطرح',b:'صائد الطرح',c:'#7357F6',steps:[S('رقمان بدون استلاف',subG(20,99,10,90,false)),S('رقمان مع الاستلاف',subG(30,99,11,89,true)),S('طرح عمودي بثلاثة أرقام',subG(300,999,100,299,null,true)),S('طرح عمودي بأربعة أرقام',subG(3000,9999,1000,2999,null,true)),S('العدد المفقود',subMissing)]},
+  {t:'مقارنة الأعداد وترتيبها',b:'سيّد الترتيب',c:'#11A56B',steps:[S('أكبر أم أصغر؟',cmgWrap()),S('ترتيب تصاعدي (4 أرقام)',gOrder('asc',4,1000,9999)),S('ترتيب تنازلي (4 أرقام)',gOrder('desc',4,1000,9999)),S('ترتيب تصاعدي (5 أرقام)',gOrder('asc',5,10000,99999)),S('ترتيب تنازلي (6 أرقام)',gOrder('desc',5,100000,999999))]},
+  {t:'القيمة المنزلية والتقريب',b:'حارس الخانات',c:'#FF8A1F',steps:[S('قيمة الرقم',pvDigit),S('تركيب العدد',pvCompose),S('التقريب إلى العشرات',round10),S('التقريب إلى المئات',round100),S('أكبر وأصغر عدد',bigFromDigits)]},
+  {t:'المسائل',b:'حلّال المسائل',c:'#E83F6F',steps:[S('مسائل الجمع',storyAdd),S('مسائل الطرح',storySub),S('مسائل الضرب',storyMul),S('مسائل القسمة',storyDiv),S('مسائل بخطوتين',storyTwo)]},
+  {t:'الضرب والقسمة المتقدّمان',b:'بطل العمليات الكبرى',c:'#1D6FD8',steps:[S('ضرب عدد من رقمين في رقم',mul2x1),S('الضرب في 10 و100 و1000',mulPow),S('ضرب عمودي بثلاثة أرقام',mul3x1),S('ضرب عددين من رقمين',mul2x2),S('قسمة الأعداد الكبيرة',div3by1)]},
+  {t:'الكسور',b:'ساحر الكسور',c:'#C2410C',steps:[S('الكسر في الصورة',fracPie),S('كسر من مجموعة',fracSet),S('مقارنة الكسور',fracCmp),S('الكسور المتكافئة',fracEq),S('جمع الكسور',fracAdd)]},
+  {t:'أولوية العمليات والتحدي',b:'عبقري الحساب',c:'#E8A800',steps:[S('الضرب قبل الجمع',ooA),S('الأقواس أولاً',ooB),S('الضرب قبل الطرح',ooC),S('المتتاليات',seqG),S('التحدي الكبير',()=>randomFrom('ar'))]},
+ ]},
+ ge:{name:'عالم الهندسة',short:'الهندسة',c:'#14B89A',soft:'#D6F5EE',levels:[
+  {t:'الأشكال المستوية',b:'عين الأشكال',c:'#FFA51F',steps:[S('أسماء الأشكال',gShapeName),S('عدد الأضلاع',gSides),S('عدد الرؤوس',gVerts),S('أي شكل له…؟',gWhichN),S('أنواع الرباعيات',gQuad)]},
+  {t:'الزوايا',b:'صديق الزوايا',c:'#FF6150',steps:[S('أنواع الزوايا',gAngle),S('أجزاء الزاوية القائمة',gRightSplit),S('أجزاء الزاوية المستقيمة',gStraightSplit),S('عدّ الزوايا القائمة',gRightCount),S('مقارنة الزوايا',gAngleCmp)]},
+  {t:'المستقيمات والقياس',b:'سيّد المسطرة',c:'#2F9BFF',steps:[S('متوازيان أم متعامدان؟',gLines),S('قطعة، نصف مستقيم، مستقيم',gSegRay),S('القياس بالمسطرة',gRuler),S('م، سم، مم',gConv1),S('كم، م، سم',gConv2)]},
+  {t:'المحيط',b:'حارس المحيط',c:'#7357F6',steps:[S('محيط المربع',gPerSq),S('محيط المستطيل',gPerRect),S('محيط المثلث',gPerTri),S('محيط المضلّع المنتظم',gPerReg),S('الضلع المجهول',gPerMissing)]},
+  {t:'المساحة',b:'مهندس المساحات',c:'#14B89A',steps:[S('عدّ المربعات',gAreaCount),S('مساحة المستطيل',gAreaRect),S('مساحة المربع',gAreaSq),S('أشكال مركّبة',gAreaL),S('البُعد المجهول',gAreaMissing)]},
+  {t:'المثلثات',b:'خبير المثلثات',c:'#E83F6F',steps:[S('حسب الأضلاع',gTriSides),S('حسب الزوايا',gTriAngles),S('الزاوية المجهولة',gTriMissing),S('مساحة المثلث',gTriArea),S('مساحة المثلث القائم',gTriRightArea)]},
+  {t:'الدائرة',b:'فارس الدائرة',c:'#1D6FD8',steps:[S('أجزاء الدائرة',gCircleParts),S('من نصف القطر إلى القطر',gDiam),S('من القطر إلى نصف القطر',gRad),S('محيط الدائرة',gCircum),S('مقارنة الدوائر',gCircleCmp)]},
+  {t:'التماثل والتحويلات',b:'مرآة التماثل',c:'#11A56B',steps:[S('عدد محاور التماثل',gSymCount),S('هل هو محور تماثل؟',gSymLine),S('الانعكاس في المرآة',gMirror),S('الانسحاب',gTranslate),S('الإحداثيات',gCoord)]},
+  {t:'المجسّمات',b:'باني المجسّمات',c:'#FF8A1F',steps:[S('أسماء المجسّمات',gSolidName),S('عدد الأوجه',gFaces),S('عدد الأحرف',gEdges),S('عدد الرؤوس',gVertices),S('النشرات',gNet)]},
+  {t:'الحجم والتحدي',b:'عبقري الهندسة',c:'#E8A800',steps:[S('عدّ المكعبات',gVolCount),S('حجم متوازي المستطيلات',gVolDims),S('حجم المكعب',gVolCube),S('البُعد المجهول',gVolMissing),S('التحدي الكبير',()=>randomFrom('ge'))]},
+ ]},
+};
+function cmgWrap(){return cmpG(1000,99999)}
+function randomFrom(w){const L=WORLDS[w].levels;const li=rnd(0,L.length-2);return pick(L[li].steps).gen()}
+
+/* ---------- الشارات ---------- */
+function badgeIcon(w,i){const s='stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"';const cx=60,cy=86;
+  const txt=(t,fs=50)=>`<text x="${cx}" y="${cy+fs*.34}" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="${fs}" fill="#fff">${t}</text>`;
+  if(w==='ar')return [txt('×'),txt('÷'),txt('+'),txt('−'),txt('&lt;&gt;',36),txt('100',30),`<text x="60" y="104" text-anchor="middle" font-family="Tajawal,Arial" font-weight="800" font-size="48" fill="#fff">؟</text>`,txt('×10',30),txt('½',46),'STAR'][i-1];
+  return [
+   `<rect x="34" y="72" width="22" height="22" ${s}/><circle cx="80" cy="83" r="12" ${s}/><path d="M60 64 L70 50 L50 50 Z" ${s}/>`,
+   `<path d="M36 104 L86 104 M36 104 L76 64" ${s}/><path d="M58 104 A22 22 0 0 0 52 89" ${s}/>`,
+   `<path d="M34 72 L86 72 M34 98 L86 98" ${s}/>`,
+   `<rect x="34" y="68" width="52" height="36" ${s} stroke-dasharray="7 6"/>`,
+   [0,1,2].map(a=>[0,1].map(b=>`<rect x="${36+a*17}" y="${70+b*17}" width="14" height="14" fill="#fff"/>`).join('')).join(''),
+   `<path d="M32 106 L88 106 L64 62 Z" ${s}/>`,
+   `<circle cx="${cx}" cy="${cy}" r="24" ${s}/><path d="M60 86 L84 86" ${s}/>`,
+   `<path d="M60 60 L84 86 L60 112 L36 86 Z" ${s}/><path d="M60 54 L60 118" stroke="#fff" stroke-width="3" stroke-dasharray="4 4"/>`,
+   `<path d="M40 74 L72 74 L72 106 L40 106 Z M40 74 L52 62 L84 62 L72 74 M72 106 L84 94 L84 62" ${s}/>`,'STAR'][i-1];
+}
+function starPts(cx,cy,R,r){return Array.from({length:10},(_,k)=>{const rr=k%2?r:R,a=(-90+k*36)*Math.PI/180;return (cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1)}).join(' ')}
+function badgeSVG(w,i,locked){const L=WORLDS[w].levels[i-1],c=locked?'#C7D2E8':L.c;let ic=locked?`<text x="60" y="103" text-anchor="middle" font-family="Arial" font-weight="900" font-size="44" fill="#fff">?</text>`:badgeIcon(w,i);
+  if(ic==='STAR')ic=`<polygon points="${starPts(60,86,28,12)}" fill="#fff"/>`;
+  const body=w==='ar'?`<circle cx="60" cy="86" r="48" fill="${c}" stroke="${INK}" stroke-width="4"/><circle cx="60" cy="86" r="38" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.5" stroke-dasharray="3 5"/>`
+   :`<polygon points="${regPts(6,50,60,86,0).map(p=>p.join(',')).join(' ')}" fill="${c}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><polygon points="${regPts(6,39,60,86,0).map(p=>p.join(',')).join(' ')}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.5" stroke-dasharray="3 5"/>`;
+  return `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="28,0 54,0 64,44 42,52" fill="${locked?'#DCE3F0':'#FFC43D'}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><polygon points="66,0 92,0 78,52 56,44" fill="${locked?'#DCE3F0':WORLDS[w].c}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>${body}${ic}</svg>`}
+const starSVG=(on,cls='')=>`<svg viewBox="0 0 50 50" class="${cls}" aria-hidden="true"><polygon points="${starPts(25,26,22,9.5)}" fill="${on?'#FFC43D':'#E3E9F5'}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/></svg>`;
+const giftSVG=()=>`<svg viewBox="0 0 160 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="22" y="62" width="116" height="80" rx="8" fill="#7357F6" stroke="${INK}" stroke-width="4"/><rect x="14" y="44" width="132" height="28" rx="7" fill="#9C87FF" stroke="${INK}" stroke-width="4"/><rect x="68" y="44" width="24" height="98" fill="#FFC43D" stroke="${INK}" stroke-width="4"/><path d="M80 44 C60 10 30 22 46 40 C52 46 70 44 80 44 C90 44 108 46 114 40 C130 22 100 10 80 44Z" fill="#FFC43D" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/></svg>`;
+const worldArt=w=>w==='ar'?`<svg viewBox="0 0 120 110" aria-hidden="true"><g class="float"><circle cx="38" cy="40" r="30" fill="#FF8A7A" stroke="${INK}" stroke-width="4"/><text x="38" y="53" text-anchor="middle" font-family="Arial" font-weight="900" font-size="36" fill="#fff">×</text></g><g class="float d2"><rect x="62" y="20" width="50" height="46" rx="10" fill="#FFC43D" stroke="${INK}" stroke-width="4"/><text x="87" y="54" text-anchor="middle" font-family="Arial" font-weight="900" font-size="30" fill="${INK}">7</text></g><g class="float d3"><rect x="34" y="70" width="58" height="34" rx="10" fill="#fff" stroke="${INK}" stroke-width="4"/><text x="63" y="96" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="${INK}">½</text></g></svg>`
+ :`<svg viewBox="0 0 120 110" aria-hidden="true"><g class="float"><polygon points="34,10 62,58 6,58" fill="#5FD4BE" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/></g><g class="float d2"><circle cx="90" cy="36" r="24" fill="#9C87FF" stroke="${INK}" stroke-width="4"/></g><g class="float d3"><polygon points="40,70 80,70 80,104 40,104" fill="#FFC43D" stroke="${INK}" stroke-width="4"/><polygon points="40,70 52,60 92,60 80,70" fill="#FFDA7A" stroke="${INK}" stroke-width="4"/><polygon points="80,70 92,60 92,94 80,104" fill="#E8A800" stroke="${INK}" stroke-width="4"/></g></svg>`;
+
+/* ---------- التخزين: حساب واحد لكل لاعب ---------- */
+const KEY='math-two-worlds-v1';
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.profiles)return s}catch(e){}return {profiles:{},session:null,muted:false}}
+let store=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+function prof(n){return store.profiles[n]||(store.profiles[n]={points:0,pw:{ar:0,ge:0},prog:{ar:{lv:1,st:1},ge:{lv:1,st:1}},badges:[],stars:0})}
+const curName=()=>store.session.players[store.session.turn];
+const worldDone=(p,w)=>p.prog[w].lv>10;
+const allDone=p=>worldDone(p,'ar')&&worldDone(p,'ge');
+const stepsDone=(p,w)=>(p.prog[w].lv-1)*STEPS+(p.prog[w].lv>10?0:p.prog[w].st-1);
+function addPts(p,w,n){p.points=Math.max(0,p.points+n);p.pw[w]=Math.max(0,p.pw[w]+n)}
+
+/* ---------- الصوت والاحتفال ---------- */
+let actx=null;
+function tone(fs,dur=.13,type='triangle'){if(store.muted)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();let t=actx.currentTime;
+  fs.forEach(f=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+dur+.03);t+=dur*.85})}catch(e){}}
+const sGood=()=>tone([660,880]),sBad=()=>tone([300,220],.18,'sawtooth'),sStep=()=>tone([523,659,784],.13),sWin=()=>tone([523,659,784,1047,1319],.16);
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cv=document.getElementById('confetti');cv.hidden=false;const ctx=cv.getContext('2d');
+  const W=cv.width=innerWidth,H=cv.height=innerHeight,cols=['#FF6150','#FFC43D','#14B89A','#7357F6','#2F9BFF'];
+  const ps=Array.from({length:160},()=>({x:Math.random()*W,y:-20-Math.random()*H*.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,s:6+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:pick(cols)}));
+  const t0=performance.now();(function f(t){ctx.clearRect(0,0,W,H);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()});
+   if(t-t0<3500)requestAnimationFrame(f);else{ctx.clearRect(0,0,W,H);cv.hidden=true}})(t0)}
+function popAt(el,txt,color){if(!el)return;const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='pop';d.textContent=txt;d.style.color=color;d.style.left=(r.left+r.width/2)+'px';d.style.top=r.top+'px';d.dir='ltr';document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
+
+/* ---------- الواجهة ---------- */
+const app=document.getElementById('app');
+let setupCount=2,setupNames=['','','',''],play=null,viewLv=null;
+const wvars=w=>`--wc:${WORLDS[w].c};--wsoft:${WORLDS[w].soft}`;
+
+function renderSetup(){
+  play=null;const saved=Object.entries(store.profiles),sess=store.session&&store.session.players.length;
+  app.innerHTML=`
+  <section class="hero">
+    <div class="hero-art">${worldArt('ar')}${worldArt('ge')}</div>
+    <div><h1>مغامرة <span class="a">العالمَين</span></h1>
+    <p class="lead">عالم <b style="color:var(--ar)">الحساب</b> وعالم <b style="color:var(--ge)">الهندسة</b>: في كل عالم 10 مراحل، وفي كل مرحلة 5 خطوات. اختر العالم الذي تريده، وكل نقاطك تُجمع في حساب واحد.</p></div>
+  </section>
+  ${sess?`<section class="card row" style="justify-content:space-between"><p><b>لديكم لعبة لم تنتهِ:</b> ${store.session.players.map(esc).join('، ')}</p><button class="btn mint" onclick="resume()">متابعة اللعبة</button></section>`:''}
+  <section class="card setup">
+    <h2>كم عدد المتسابقين؟</h2>
+    <div class="count" role="group" aria-label="عدد المتسابقين">${[1,2,3,4].map(n=>`<button class="cnt ${n===setupCount?'on':''}" aria-pressed="${n===setupCount}" onclick="setCount(${n})">${n}</button>`).join('')}</div>
+    <div class="names">${Array.from({length:setupCount},(_,i)=>`<label class="namefield"><span class="token" style="background:${PCOL[i]}">${i+1}</span><input id="name-${i}" maxlength="16" autocomplete="off" placeholder="اسم اللاعب ${i+1}" value="${esc(setupNames[i])}" oninput="setupNames[${i}]=this.value"></label>`).join('')}</div>
+    ${saved.length?`<div class="saved"><h3>حسابات محفوظة (اضغط على الاسم لإكمال تقدّمه)</h3><div class="savedlist">${saved.map(([n,p])=>`<button class="chip" onclick="useSaved('${encodeURIComponent(n)}')">${esc(n)} <small>• ${p.points} نقطة • ${p.badges.length} شارة</small></button>`).join('')}</div>
+      <div class="row" style="margin-top:10px"><button class="btn ghost sm" onclick="wipe(this)">مسح كل الحسابات</button></div></div>`:''}
+    <p class="err" id="err" role="alert"></p>
+    <div><button class="btn big" onclick="startGame()">ابدأ المغامرة</button></div>
+  </section>
+  <section class="card rules">
+    <h2>قواعد اللعبة</h2>
+    <div class="rulegrid">
+      <div class="rule"><b style="color:var(--good)" dir="ltr">+2</b><span>لكل جواب صحيح</span></div>
+      <div class="rule"><b style="color:var(--bad)" dir="ltr">−1</b><span>عند كل خطأ، مع محاولة ثانية لنفس التمرين</span></div>
+      <div class="rule"><b style="color:var(--violet)">↩</b><span>خطأ للمرة الثانية؟ تعود إلى التمرين السابق</span></div>
+      <div class="rule"><b style="color:var(--sky)" dir="ltr">+5</b><span>نجمة عند إتمام كل خطوة (${EX} تمارين)</span></div>
+      <div class="rule"><b style="color:var(--sun)" dir="ltr">+20</b><span>شارة مفاجأة عند إتمام المرحلة (5 خطوات)</span></div>
+      <div class="rule"><b style="color:var(--mint)">1</b><span>حساب واحد: نقاط العالمين تُجمع معاً</span></div>
+    </div>
+    <p class="muted" style="margin-top:12px">في كل دور يختار اللاعب عالم الحساب أو عالم الهندسة، ويلعب خطوة واحدة، ثم ينتقل الدور إلى المتسابق التالي. يُحفظ كل حساب على هذا الجهاز، فإذا عاد اللاعب بنفس الاسم يكمل من حيث توقّف.</p>
+  </section>`;
+}
+window.setCount=n=>{setupCount=n;renderSetup()};
+window.useSaved=enc=>{const n=decodeURIComponent(enc),cur=setupNames.slice(0,setupCount);if(cur.includes(n))return;let i=cur.findIndex(x=>!x.trim());if(i<0){if(setupCount<4){setupCount++;i=setupCount-1}else return}setupNames[i]=n;renderSetup()};
+window.wipe=b=>{if(b.dataset.sure){store={profiles:{},session:null,muted:store.muted};save();renderSetup()}else{b.dataset.sure='1';b.textContent='اضغط مرة أخرى للتأكيد';b.classList.add('coral')}};
+window.resume=()=>{if(store.session.players.every(n=>allDone(prof(n))))return renderFinal();if(allDone(prof(curName())))return advanceTurn();renderHub()};
+window.startGame=()=>{const names=setupNames.slice(0,setupCount).map(s=>s.trim().replace(/\s+/g,' ')),err=document.getElementById('err');
+  if(names.some(n=>!n)){err.textContent='اكتب اسم كل متسابق قبل البدء.';return}
+  if(new Set(names).size!==names.length){err.textContent='يجب أن يكون لكل متسابق اسم مختلف.';return}
+  names.forEach(prof);store.session={players:names,turn:0};save();tone([523,784],.1);
+  if(names.every(n=>allDone(prof(n))))return renderFinal();if(allDone(prof(names[0])))return advanceTurn();renderHub()};
+
+function scoreboard(){const s=store.session;
+  return `<div class="sb" id="sb">${s.players.map((n,i)=>{const p=prof(n);return `<div class="pl ${i===s.turn?'on':''}"><span class="token" style="background:${PCOL[i]}">${esc(n.slice(0,1))}</span><div class="meta"><span class="nm">${esc(n)}</span><span class="st">الحساب <b class="ltr">${worldDone(p,'ar')?'✓':p.prog.ar.lv+'/10'}</b> • الهندسة <b class="ltr">${worldDone(p,'ge')?'✓':p.prog.ge.lv+'/10'}</b></span><span class="st">${p.badges.length} شارة • ${p.stars} نجمة</span></div><span class="pts" dir="ltr">${p.points}<small>نقطة</small></span></div>`}).join('')}
+   <button class="btn ghost sm" onclick="toggleMute(this)" aria-pressed="${!store.muted}">${store.muted?'الصوت: مُطفأ':'الصوت: يعمل'}</button></div>`}
+window.toggleMute=b=>{store.muted=!store.muted;save();b.textContent=store.muted?'الصوت: مُطفأ':'الصوت: يعمل';b.setAttribute('aria-pressed',String(!store.muted))};
+function refreshSB(){const el=document.getElementById('sb');if(el)el.outerHTML=scoreboard()}
+
+/* المحطة: اختيار العالم */
+function renderHub(){
+  play=null;viewLv=null;const n=curName(),p=prof(n),multi=store.session.players.length>1;
+  const wcard=w=>{const W=WORLDS[w],pr=p.prog[w],done=worldDone(p,w),L=done?null:W.levels[pr.lv-1],pct=Math.round(stepsDone(p,w)/(10*STEPS)*100);
+    return `<section class="card world ${w}" style="${wvars(w)}">
+      <div class="wart">${worldArt(w)}</div>
+      <span class="tag" style="background:${W.soft}">القسم ${w==='ar'?'الحسابي':'الهندسي'}</span>
+      <h3>${W.name}</h3>
+      <p class="now">${done?'<b>أتممت هذا العالم كله!</b>':`المرحلة <b>${pr.lv}</b> من 10: <b>${L.t}</b><br><span class="muted">الخطوة ${pr.st} من 5: ${L.steps[pr.st-1].n}</span>`}</p>
+      <div class="bar" aria-label="التقدّم ${pct}%"><i style="width:${pct}%"></i></div>
+      <div class="stat"><span>${stepsDone(p,w)} من 50 خطوة</span><span>${p.pw[w]} نقطة من هذا العالم</span></div>
+      <div class="row"><button class="btn ${w==='ar'?'coral':'mint'}" onclick="openWorld('${w}')">${done?'استعراض العالم':'ادخل '+W.name}</button></div>
+    </section>`};
+  app.innerHTML=`${scoreboard()}
+  <section class="card turnhead">
+    <div><p class="eyebrow">${multi?'حان الدور على':'مرحباً يا بطل'}</p><h2>${esc(n)}، اختر عالمك</h2></div>
+    <div class="acct"><div><b dir="ltr">${p.points}</b><span>رصيد الحساب</span></div><div><b>${p.badges.length}</b><span>شارة</span></div><div><b>${p.stars}</b><span>نجمة</span></div></div>
+  </section>
+  <div class="worlds">${wcard('ar')}${wcard('ge')}</div>
+  <section class="card shelf"><h3>خزانة شارات ${esc(n)}</h3>
+    ${['ar','ge'].map(w=>`<h4 style="color:${WORLDS[w].c}">${WORLDS[w].name}</h4><div class="shelfgrid">${WORLDS[w].levels.map((l,i)=>{const got=p.badges.includes(w+(i+1));return `<figure>${badgeSVG(w,i+1,!got)}<figcaption>${got?l.b:'مرحلة '+(i+1)}</figcaption></figure>`}).join('')}</div>`).join('')}
+  </section>
+  <div class="row"><button class="btn ghost sm" onclick="renderSetup()">القائمة الرئيسية</button>${multi?`<button class="btn ghost sm" onclick="renderFinal()">عرض الترتيب الآن</button>`:''}</div>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* خريطة العالم */
+window.openWorld=(w,lv)=>{
+  play=null;const n=curName(),p=prof(n),W=WORLDS[w],pr=p.prog[w],done=worldDone(p,w);
+  const show=lv||(done?10:pr.lv);viewLv=show;
+  let nodes='';for(let L=1;L<=10;L++){const r=Math.floor((L-1)/5),k=(L-1)%5,col=r%2===0?k+1:5-k;
+    const cls=L<pr.lv?'done':L===pr.lv?'cur':'lock';
+    const toks=store.session.players.map((x,i)=>Math.min(prof(x).prog[w].lv,10)===L?`<i style="background:${PCOL[i]}" title="${esc(x)}"></i>`:'').join('');
+    nodes+=`<button class="node ${cls}" style="grid-row:${r+1};grid-column:${col};${L===show?'outline:4px solid var(--wc);outline-offset:3px':''}" onclick="openWorld('${w}',${L})" title="${W.levels[L-1].t}">${L}<span class="toks">${toks}</span></button>`}
+  const Lv=W.levels[show-1],state=st=>show<pr.lv?'done':show>pr.lv?'lock':st<pr.st?'done':st===pr.st?'cur':'lock';
+  app.innerHTML=`${scoreboard()}
+  <section class="card whead" style="${wvars(w)}">
+    <div style="width:70px">${worldArt(w)}</div>
+    <div class="t"><p class="eyebrow">${esc(n)} في</p><h2>${W.name}</h2></div>
+    <button class="btn ghost sm" onclick="renderHub()">تغيير العالم</button>
+  </section>
+  <section class="card" style="${wvars(w)}"><div class="map">${nodes}</div></section>
+  <section class="card lvpanel" style="${wvars(w)}">
+    <div class="row" style="justify-content:space-between">
+      <div><p class="eyebrow">المرحلة ${show} من 10</p><h3>${Lv.t}</h3></div>
+      <div style="width:64px">${badgeSVG(w,show,!p.badges.includes(w+show))}</div>
+    </div>
+    <div class="steps">${Lv.steps.map((s,i)=>{const st=state(i+1);return `<div class="step ${st}"><span class="n">${st==='done'?'★':i+1}</span><div><div class="sn">${s.n}</div><div class="ss">${st==='done'?'تمّت':st==='cur'?'الخطوة الحالية':'مقفلة'} • ${EX} تمارين</div></div></div>`}).join('')}</div>
+    <div class="row" style="margin-top:16px">${!done&&show===pr.lv?`<button class="btn big ${w==='ar'?'coral':'mint'}" onclick="startStep('${w}')">ابدأ الخطوة ${pr.st}: ${Lv.steps[pr.st-1].n}</button>`:show<pr.lv?`<p class="muted"><b>أتممت هذه المرحلة.</b> ${!done?`مرحلتك الحالية هي ${pr.lv}.`:''}</p>`:`<p class="muted">أتمم المرحلة ${pr.lv} أولاً لفتح هذه المرحلة.</p>`}</div>
+  </section>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+};
+
+/* اللعب */
+window.startStep=w=>{play={w,qi:0,tries:0,q:null,input:'',picked:[],locked:false};newQ();tone([440,660],.08)};
+function newQ(){const p=prof(curName()),pr=p.prog[play.w];play.q=WORLDS[play.w].levels[pr.lv-1].steps[pr.st-1].gen();Object.assign(play,{tries:0,input:'',picked:[],locked:false});renderPlay()}
+
+function answerArea(q){
+  if(q.kind==='num')return `${q.expr||q.vert?'':`<div class="ansline">الجواب: ${SLOT}${q.unit?`<span>${q.unit}</span>`:''}</div>`}${(q.expr||q.vert)&&q.unit?`<div class="ansline" style="font-size:1.2rem">بالـ ${q.unit}</div>`:''}
+    <div class="pad" dir="ltr">${[1,2,3,4,5,6,7,8,9].map(d=>`<button onclick="key('${d}')">${d}</button>`).join('')}<button class="del" onclick="key('del')" aria-label="مسح">⌫</button><button onclick="key('0')">0</button><button class="ok" onclick="key('ok')">تحقّق</button></div>`;
+  if(q.kind==='choice'){const v=q.view||(x=>x);return `<div class="choices ${q.options.length===3?'three':''}">${q.options.map((o,i)=>`<button id="opt-${i}" class="${q.sym?'sym':''}" onclick="choose(${i})">${v(o)}</button>`).join('')}</div>`}
+  const n=q.nums.length;
+  return `<div class="slots">${Array.from({length:n},(_,i)=>{const v=play.picked[i];return `<div class="oslot ${v!==undefined?'full':''}" ${v!==undefined?`onclick="unpick(${i})" role="button" tabindex="0"`:''}>${i===0?`<small>${q.dir==='asc'?'الأصغر':'الأكبر'}</small>`:i===n-1?`<small>${q.dir==='asc'?'الأكبر':'الأصغر'}</small>`:''}<span dir="ltr">${v!==undefined?fmt(q.nums[v]):''}</span></div>`}).join('')}</div>
+   <div class="pool">${q.nums.map((x,i)=>`<button class="${play.picked.includes(i)?'used':''}" onclick="pickN(${i})">${fmt(x)}</button>`).join('')}</div>
+   <div class="row" style="justify-content:center"><button class="btn mint" ${play.picked.length<n?'disabled':''} onclick="checkOrder()">تحقّق</button><button class="btn ghost" onclick="clearOrder()">إعادة</button></div>`;
+}
+function renderPlay(){
+  const p=prof(curName()),w=play.w,W=WORLDS[w],pr=p.prog[w],L=W.levels[pr.lv-1],q=play.q;
+  const track=L.steps.map((s,i)=>{const sn=i+1,cls=sn<pr.st?'done':sn===pr.st?'cur':'';return `<div class="grp ${cls}" title="${s.n}">${Array.from({length:EX},(_,j)=>`<i class="${sn===pr.st?(j<play.qi?'ok':j===play.qi?'now':''):''}"></i>`).join('')}</div>`}).join('');
+  app.innerHTML=`${scoreboard()}
+  <section class="card playcard" style="${wvars(w)}">
+    <header class="playhead">
+      <div class="lvtitle"><span>${W.name} • المرحلة ${pr.lv}: ${L.t}</span><strong>الخطوة ${pr.st} من 5: ${L.steps[pr.st-1].n}</strong></div>
+      <button class="btn ghost sm" onclick="openWorld('${w}')">خروج</button>
+    </header>
+    <div class="track" aria-label="الخطوة ${pr.st}، التمرين ${play.qi+1} من ${EX}">${track}</div>
+    <div class="qbox" id="qbox">
+      <p class="prompt">${q.prompt}</p>
+      ${q.hint?`<p class="hint">${q.hint}</p>`:''}
+      ${q.visual?`<div class="visual">${q.visual}</div>`:''}
+      ${q.expr?`<div class="expr ${q.small?'small':''}">${q.expr}</div>`:''}
+      ${q.vert||''}
+      <div id="ans" style="display:contents">${answerArea(q)}</div>
+    </div>
+    <p class="fb ${play.tries?'bad':''}" id="fb" aria-live="polite">${play.tries?'المحاولة الثانية، ركّز جيداً!':`التمرين ${play.qi+1} من ${EX}`}</p>
+  </section>`;
+}
+function updSlot(){const s=document.getElementById('slot');if(s)s.textContent=play.input?(play.q.vert?play.input:fmt(play.input)):'?'}
+window.key=k=>{if(!play||play.locked||play.q.kind!=='num')return;
+  if(k==='del')play.input=play.input.slice(0,-1);
+  else if(k==='ok'){if(!play.input)return;judge(parseInt(play.input,10)===play.q.answer);return}
+  else if(play.input.length<7)play.input=(play.input+k).replace(/^0+(?=\d)/,'');
+  updSlot()};
+document.addEventListener('keydown',e=>{if(!play||!play.q||play.q.kind!=='num'||e.target.tagName==='INPUT')return;const m={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'},d=m[e.key]||e.key;
+  if(/^\d$/.test(d)){key(d);e.preventDefault()}else if(e.key==='Backspace'){key('del');e.preventDefault()}else if(e.key==='Enter'){key('ok');e.preventDefault()}});
+window.choose=i=>{if(!play||play.locked)return;const ok=play.q.options[i]===play.q.answer,b=document.getElementById('opt-'+i);b.classList.add(ok?'yes':'no');
+  const s=document.getElementById('slot');if(s&&ok)s.innerHTML=(play.q.view||(x=>x))(play.q.options[i]);judge(ok,b)};
+const rerenderAns=()=>{document.getElementById('ans').innerHTML=answerArea(play.q)};
+window.pickN=i=>{if(play.locked||play.picked.includes(i))return;play.picked.push(i);tone([520+play.picked.length*60],.06);rerenderAns()};
+window.unpick=i=>{if(play.locked)return;play.picked.splice(i,1);rerenderAns()};
+window.clearOrder=()=>{if(play.locked)return;play.picked=[];rerenderAns()};
+window.checkOrder=()=>{const got=play.picked.map(i=>play.q.nums[i]);judge(got.every((v,i)=>v===play.q.answer[i]))};
+
+const PRAISE=['أحسنت!','رائع جداً!','ممتاز!','عبقري!','برافو!','أنت نجم!','تفكير ذكي!'];
+function answerText(q){if(q.kind==='order')return q.answer.map(fmt).join('، ');if(q.kind==='num')return fmt(q.answer)+(q.unit?' '+q.unit:'');return q.view?q.view(q.answer):q.answer}
+function judge(ok,el){
+  const p=prof(curName()),w=play.w,fb=document.getElementById('fb'),box=document.getElementById('qbox'),anchor=el||document.getElementById('slot')||fb;
+  if(ok){play.locked=true;addPts(p,w,2);save();refreshSB();sGood();popAt(anchor,'+2','#11A56B');
+    fb.className='fb good';fb.textContent=pick(PRAISE)+' +2 نقطة';
+    const s=document.getElementById('slot');if(s){s.style.borderColor='#11A56B';s.style.color='#11A56B'}
+    setTimeout(()=>{play.qi++;if(play.qi>=EX)stepDone();else newQ()},950);return}
+  addPts(p,w,-1);save();refreshSB();sBad();popAt(anchor,'−1','#E2402F');
+  box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');
+  if(play.tries===0){play.tries=1;fb.className='fb bad';fb.textContent='جواب غير صحيح (−1). حاول مرة ثانية، أنت تستطيع!';
+    if(play.q.kind==='num'){play.input='';updSlot()}
+    if(play.q.kind==='order'){play.picked=[];rerenderAns()}
+  }else{play.locked=true;fb.className='fb bad';
+    fb.innerHTML=`الجواب الصحيح: <span class="ltr">${answerText(play.q)}</span> (−1). ${play.qi>0?'سنعود إلى التمرين السابق للتدرّب.':'سنعيد هذا التمرين بسؤال جديد.'}`;
+    if(play.q.kind==='choice')play.q.options.forEach((o,i)=>{if(o===play.q.answer)document.getElementById('opt-'+i).classList.add('yes')});
+    setTimeout(()=>{play.qi=Math.max(0,play.qi-1);newQ()},2800)}
+}
+
+function stepDone(){
+  const n=curName(),p=prof(n),w=play.w,pr=p.prog[w],lv=pr.lv,st=pr.st,L=WORLDS[w].levels[lv-1];
+  addPts(p,w,5);p.stars++;let levelUp=false;
+  if(st>=STEPS){addPts(p,w,20);if(!p.badges.includes(w+lv))p.badges.push(w+lv);pr.lv++;pr.st=1;levelUp=true}else pr.st++;
+  save();play=null;levelUp?sWin():sStep();if(levelUp)confetti();
+  const ov=document.createElement('div');ov.className='overlay';ov.id='ov';
+  ov.innerHTML=`<div class="card done" role="dialog" aria-modal="true" aria-labelledby="dt">
+    <h2 id="dt">${levelUp?'مرحلة كاملة!':'أحسنت يا '+esc(n)+'!'}</h2>
+    <p>أتممت <b>الخطوة ${st}: ${L.steps[st-1].n}</b><br>${WORLDS[w].name} • المرحلة ${lv}: ${L.t}</p>
+    <div class="stars">${Array.from({length:STEPS},(_,i)=>starSVG(i<st,i===st-1?'new':'')).join('')}</div>
+    <div class="bonus" dir="ltr">${levelUp?'+5 +20':'+5'}</div>
+    ${levelUp?`<button class="gift" id="giftbtn" onclick="openGift('${w}',${lv})">${giftSVG()}<span>اضغط لفتح المفاجأة!</span></button><div class="reveal" id="reveal" hidden></div>`:`<div class="row" style="justify-content:center">${nextButtons(w)}</div>`}
+  </div>`;
+  document.body.appendChild(ov);refreshSB();
+  const f=ov.querySelector('button');if(f)f.focus();
+}
+function nextButtons(w){const s=store.session,n=curName(),p=prof(n),nx=nextPlayerIdx();
+  if(nx<0)return `<button class="btn big violet" onclick="closeOv();renderFinal()">النتيجة النهائية</button>`;
+  if(s.players[nx]!==n)return `<button class="btn big mint" onclick="closeOv();advanceTurn()">دور ${esc(s.players[nx])}</button>`;
+  return (!worldDone(p,w)?`<button class="btn big mint" onclick="closeOv();startStep('${w}')">الخطوة التالية</button>`:'')+`<button class="btn ${worldDone(p,w)?'big mint':'ghost'}" onclick="closeOv();renderHub()">${worldDone(p,w)?'اذهب إلى العالم الآخر':'اختيار العالم'}</button>`}
+window.openGift=(w,lv)=>{document.getElementById('giftbtn').hidden=true;confetti();sWin();const r=document.getElementById('reveal');r.hidden=false;
+  r.innerHTML=`<div class="medal" style="width:140px">${badgeSVG(w,lv,false)}</div><p>حصلت على شارة</p><p class="bn">${WORLDS[w].levels[lv-1].b}</p>${worldDone(prof(curName()),w)?`<p><b>رائع! أتممت ${WORLDS[w].name} كله.</b></p>`:''}<div class="row" style="justify-content:center">${nextButtons(w)}</div>`};
+window.closeOv=()=>{const o=document.getElementById('ov');if(o)o.remove()};
+function nextPlayerIdx(){const s=store.session,n=s.players.length;for(let k=1;k<=n;k++){const i=(s.turn+k)%n;if(!allDone(prof(s.players[i])))return i}return -1}
+window.advanceTurn=()=>{const i=nextPlayerIdx();if(i<0)return renderFinal();store.session.turn=i;save();renderHub()};
+
+window.renderFinal=function(){
+  play=null;const s=store.session,list=s.players.map((n,i)=>({n,i,p:prof(n)})).sort((a,b)=>b.p.points-a.p.points),finished=s.players.every(n=>allDone(prof(n)));
+  if(finished)confetti();
+  app.innerHTML=`<section class="card final">
+    <div style="width:110px;margin:0 auto">${badgeSVG('ge',10,false)}</div>
+    <h2>${finished?(list.length>1?`البطل هو ${esc(list[0].n)}!`:`مبروك يا ${esc(list[0].n)}! أنهيت العالمين`):'الترتيب الحالي'}</h2>
+    <p class="muted" style="text-align:center">${finished?'أُنجزت كل المراحل في العالمين.':'اللعبة لم تنتهِ بعد، ويمكنكم المتابعة في أي وقت.'}</p>
+    <div class="rank">${list.map((x,k)=>`<div class="r ${k===0?'first':''}"><span class="pos">${k+1}</span><span class="token" style="background:${PCOL[x.i]}">${esc(x.n.slice(0,1))}</span><span class="nm">${esc(x.n)}<small>الحساب: ${x.p.pw.ar} نقطة • الهندسة: ${x.p.pw.ge} نقطة • ${x.p.badges.length} شارة</small></span><span class="pts" dir="ltr">${x.p.points}</span></div>`).join('')}</div>
+    <div class="row" style="justify-content:center;margin-top:18px">${finished?'':`<button class="btn big mint" onclick="renderHub()">متابعة اللعب</button>`}<button class="btn ${finished?'big':'ghost'}" onclick="store.session=null;save();renderSetup()">لعبة جديدة</button></div>
+  </section>`;
+};
+
+renderSetup();
+</script>
