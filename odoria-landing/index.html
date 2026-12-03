@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ODORIA عطور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ وفاخر، صوت دار عطور صغيرة تتحدث لزبائنها مباشرة
+   IDEA: بطاقة عطر مطبوعة من أتيليه: ملصق القنينة، هرم النوتات، وختم الدار
+   PICTURE: قنينة ODORIA كبيرة مرسومة بـ SVG مع ضوء وظل وبخّة عطر
+   COLOUR and TYPE: نبيذي عميق #5a1430 مهيمن، وردي بودري #f4e6e1 داعم، ذهبي زعفراني #c99a3c حاد؛ Reem Kufi + Tajawal، والشعار بخط Cormorant
+   LAYOUT: شريط علوي، بطل بقنينة، روابط، متجر بفلترة وبحث، منشورات أفقية، معلومات وأسئلة، تذييل */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4e6e1,#1a0a10);--paper:light-dark(#fffaf7,#26121a);--ink:light-dark(#2a0f19,#f6e9e4);
+--mute:light-dark(#6e4a55,#c9aab3);--wine:#5a1430;--wine2:light-dark(#5a1430,#8a2a4e);--gold:#c99a3c;--line:light-dark(#e6cfc8,#3d1d29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Tajawal,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi",Tajawal,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:19px}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.mark{font-family:"Cormorant Garamond",serif;font-weight:600;letter-spacing:.18em;direction:ltr;unicode-bidi:isolate}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--wine) 94%,transparent);backdrop-filter:blur(8px);color:#f6e9e4}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav .mark{font-size:24px;margin-inline-end:auto}
+nav a{text-decoration:none;font-weight:500;padding:8px 2px;opacity:.9}nav a:hover{opacity:1;color:var(--gold)}
+@media(max-width:600px){nav .links{display:flex;gap:14px;overflow-x:auto;width:100%}nav .links a{flex:none}}
+/* hero */
+.hero{background:radial-gradient(120% 90% at 20% 30%,#7d2246 0%,var(--wine) 45%,#2c0816 100%);color:#f6e9e4}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;min-height:min(78vh,640px)}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero .mark{font-size:clamp(46px,8vw,92px);display:block;line-height:1;margin-bottom:14px;color:#fff}
+.hero p{font-size:17px;max-width:34em;color:#ecd3d9}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:700 16px Tajawal,sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer}
+.btn.gold{background:var(--gold);color:#2a0f19}.btn.ghost{border-color:#f6e9e4;color:#f6e9e4;background:transparent}
+.btn:focus-visible,a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.stats{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}.stats b{display:block;font:700 26px "Reem Kufi"}.stats span{font-size:14px;color:#d9b9c2}
+.bottle{position:relative;aspect-ratio:1/1.1;width:100%;max-width:520px;justify-self:center}
+.bottle svg{width:100%;height:100%;overflow:visible}
+.mist circle{animation:mist 5s ease-in-out infinite}
+@keyframes mist{0%{opacity:0;transform:translate(0,0)}30%{opacity:.7}100%{opacity:0;transform:translate(-60px,-50px)}}
+@media(prefers-reduced-motion:reduce){.mist circle{animation:none;opacity:.4}html{scroll-behavior:auto}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;min-height:0}.bottle{max-width:320px;order:2}}
+/* links */
+.grid-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:22px}
+.lk{display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:64px;background:var(--paper);border:1px solid var(--line);border-radius:16px;text-decoration:none;transition:transform .2s}
+.lk:hover{transform:translateY(-2px);border-color:var(--gold)}
+.lk svg{flex:none;width:36px;height:36px}
+.lk b{display:block}.lk small{color:var(--mute);direction:ltr;unicode-bidi:isolate;font-size:13px}
+/* shop */
+.shop{background:var(--paper)}
+.head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.head p{margin:6px 0 0;color:var(--mute)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Tajawal;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--wine2);color:#fff;border-color:var(--wine2)}
+.search{flex:1 1 220px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 18px;font:16px Tajawal}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--bg);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.card .art{height:220px;display:grid;place-items:center;position:relative}
+.card .art svg{height:190px}
+.tag{position:absolute;top:12px;inset-inline-start:12px;background:var(--gold);color:#2a0f19;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.notes{font-size:14px;color:var(--mute)}
+.price{display:flex;align-items:baseline;gap:10px;margin-top:auto;white-space:nowrap}
+.price b{font:700 22px "Reem Kufi"}.price s{color:var(--mute);font-size:14px}
+.card .btn{background:var(--wine2);color:#fff;width:100%}
+.empty{padding:40px;text-align:center;color:var(--mute);grid-column:1/-1}
+/* posts */
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;margin-top:22px}
+.post{flex:0 0 min(78vw,280px);scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.post .ph{aspect-ratio:4/5;display:grid;place-items:center;position:relative}
+.post .ph svg{width:60%}
+.post .kind{position:absolute;top:10px;inset-inline-end:10px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:2px 10px;border-radius:999px}
+.post p{margin:0;padding:12px 14px 4px;font-size:15px}.post small{padding:0 14px 14px;color:var(--mute);font-size:13px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:20px;cursor:pointer}
+/* info */
+.info{background:var(--wine);color:#f6e9e4}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px;margin-top:26px}
+.feat div{border-top:1px solid rgba(246,233,228,.3);padding-top:16px}.feat p{margin:6px 0 0;color:#e3c6ce}
+.faq{max-width:780px;margin-top:10px}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700;font-size:17px;min-height:30px}details p{margin:8px 0 0;color:var(--mute)}
+footer{background:#1e0710;color:#cfb3bb;text-align:center}
+footer .mark{font-size:30px;color:#fff}
+.note{font-size:13px;color:var(--mute)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><span class="mark">ODORIA</span>
+<div class="links"><a href="#links">روابطي</a><a href="#shop">المتجر</a><a href="#posts">منشوراتي</a><a href="#about">عن الدار</a><a href="#faq">أسئلة</a></div></div></nav>
+
+<header class="hero band"><div class="wrap">
+<div>
+<span class="mark">ODORIA</span>
+<h1>عطور تُشبهك، وتبقى بعد رحيلك</h1>
+<p>دار عطور تجمع بين العود الشرقي ونفحات الزهور الفرنسية. كل ما أنشره، كل روابطي، وكل عطوري في مكان واحد. اطلب الآن والدفع عند الاستلام.</p>
+<div class="btns"><a class="btn gold" href="#shop">تسوّق العطور</a><a class="btn ghost" id="waTop" href="#links">تواصل عبر واتساب</a></div>
+<div class="stats"><div><b id="nProd">0</b><span>عطر متوفر</span></div><div><b>48 ساعة</b><span>توصيل داخل المدن</span></div><div><b>عند الاستلام</b><span>طريقة الدفع</span></div></div>
+</div>
+<div class="bottle" aria-hidden="true">
+<svg viewBox="0 0 400 440">
+<defs>
+<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#f3c9d3" stop-opacity=".95"/><stop offset=".45" stop-color="#b8486f" stop-opacity=".85"/><stop offset="1" stop-color="#4a0f26" stop-opacity=".95"/></linearGradient>
+<linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#f1d58c"/><stop offset=".5" stop-color="#c99a3c"/><stop offset="1" stop-color="#7a5716"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#f6c7d4" stop-opacity=".35"/><stop offset="1" stop-color="#f6c7d4" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="210" cy="230" r="200" fill="url(#halo)"/>
+<ellipse cx="210" cy="412" rx="130" ry="16" fill="#000" opacity=".35"/>
+<g class="mist" fill="#fbe4ea">
+<circle cx="140" cy="80" r="10" style="animation-delay:0s"/><circle cx="125" cy="95" r="6" style="animation-delay:.8s"/><circle cx="150" cy="70" r="5" style="animation-delay:1.6s"/><circle cx="118" cy="70" r="8" style="animation-delay:2.4s"/><circle cx="135" cy="58" r="4" style="animation-delay:3.2s"/>
+</g>
+<rect x="170" y="70" width="80" height="30" rx="6" fill="#d8c3a0"/>
+<rect x="150" y="38" width="120" height="44" rx="10" fill="url(#cap)"/>
+<rect x="160" y="44" width="14" height="32" rx="6" fill="#fff4d3" opacity=".55"/>
+<path d="M95 150 Q95 108 140 104 H280 Q325 108 325 150 V375 Q325 405 295 405 H125 Q95 405 95 375 Z" fill="url(#gl)" stroke="#f5dbe2" stroke-opacity=".6" stroke-width="2"/>
+<path d="M112 160 Q112 125 145 122 H170 V390 H130 Q112 390 112 372 Z" fill="#fff" opacity=".18"/>
+<rect x="140" y="215" width="140" height="110" rx="6" fill="#fffaf7"/>
+<rect x="148" y="223" width="124" height="94" rx="3" fill="none" stroke="#c99a3c" stroke-width="1.5"/>
+<text x="210" y="268" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="600" font-size="26" letter-spacing="4" fill="#5a1430">ODORIA</text>
+<text x="210" y="294" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="12" letter-spacing="3" fill="#8a6a2a">EAU DE PARFUM</text>
+<path d="M300 170 Q312 260 300 360" stroke="#fff" stroke-opacity=".35" stroke-width="6" fill="none" stroke-linecap="round"/>
+</svg>
+</div>
+</div></header>
+
+<section class="band" id="links"><div class="wrap">
+<div class="head"><div><h2>كل روابطي</h2><p>تابعني على كل المنصات أو راسلني مباشرة.</p></div>
+<button class="chip" id="copyPage">نسخ رابط الصفحة</button></div>
+<div class="grid-links" id="linkList"></div>
+</div></section>
+
+<section class="band shop" id="shop"><div class="wrap">
+<div class="head"><div><h2>متجر ODORIA</h2><p>اختر عطرك واضغط «اطلب الآن» لتنتقل إلى صفحة الشراء.</p></div></div>
+<div class="tools" role="group" aria-label="تصفية العطور">
+<span id="chips" style="display:contents"></span>
+<input class="search" id="q" type="search" placeholder="ابحث باسم العطر أو نوتة مثل عود، فانيلا…" aria-label="بحث">
+</div>
+<div class="products" id="grid"></div>
+<p class="note">العطور والأسعار المعروضة أمثلة، تُستبدل بمنتجاتك وروابطك الحقيقية.</p>
+</div></section>
+
+<section class="band" id="posts"><div class="wrap">
+<div class="head"><div><h2>آخر ما نشرته</h2><p>ريلز، صور ومراجعات من حساباتي.</p></div>
+<div class="arrows"><button id="prev" aria-label="السابق">→</button><button id="next" aria-label="التالي">←</button></div></div>
+<div class="rail" id="rail" tabindex="0"></div>
+<p class="note">المنشورات هنا أمثلة، تُستبدل بروابط منشوراتك الفعلية.</p>
+</div></section>
+
+<section class="band info" id="about"><div class="wrap">
+<h2>عن دار ODORIA</h2>
+<p style="max-width:44em;color:#ecd3d9">نختار زيوتنا العطرية بعناية ونركّبها بتركيز عالٍ لثبات يدوم طوال اليوم. هدفنا عطر فاخر بسعر عادل، يصلك مغلّفاً كهدية.</p>
+<div class="feat">
+<div><h3>ثبات طويل</h3><p>تركيز Eau de Parfum من 20% فما فوق.</p></div>
+<div><h3>الدفع عند الاستلام</h3><p>افحص طلبك ثم ادفع للمندوب.</p></div>
+<div><h3>توصيل سريع</h3><p>خلال 24 إلى 72 ساعة حسب مدينتك.</p></div>
+<div><h3>تغليف هدية</h3><p>علبة فاخرة وبطاقة إهداء مجاناً.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap faq">
+<h2>أسئلة متكررة</h2>
+<details><summary>كيف أطلب عطراً؟</summary><p>اضغط «اطلب الآن» تحت العطر، أو راسلنا على واتساب باسم العطر ومدينتك وسنؤكد طلبك.</p></details>
+<details><summary>هل العطور أصلية؟</summary><p>عطور ODORIA تركيبات خاصة بالدار، ولا نبيع نسخاً مقلّدة لعلامات أخرى.</p></details>
+<details><summary>هل يمكن الاستبدال؟</summary><p>نعم خلال 7 أيام إذا كانت العبوة مغلقة، أو فوراً إذا وصلك المنتج تالفاً.</p></details>
+<details><summary>هل توجد عيّنات؟</summary><p>نعم، علبة اكتشاف بثلاث عيّنات 5 مل متوفرة في المتجر.</p></details>
+</div></section>
+
+<footer class="band"><span class="mark">ODORIA</span><p>عطور تُشبهك · <span id="yr"></span></p></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ======= عدّل بياناتك هنا ======= */
+const LINKS=[
+ {k:'ig',name:'إنستغرام',handle:'@odoria',url:'https://instagram.com/'},
+ {k:'tt',name:'تيك توك',handle:'@odoria',url:'https://tiktok.com/'},
+ {k:'fb',name:'فيسبوك',handle:'ODORIA',url:'https://facebook.com/'},
+ {k:'sc',name:'سناب شات',handle:'odoria',url:'https://snapchat.com/'},
+ {k:'yt',name:'يوتيوب',handle:'ODORIA',url:'https://youtube.com/'},
+ {k:'wa',name:'واتساب للطلب',handle:'+000 000 000',url:'https://wa.me/'},
+ {k:'web',name:'المتجر الإلكتروني',handle:'odoria.store',url:'https://example.com/'},
+ {k:'mail',name:'البريد',handle:'contact@odoria.store',url:'mailto:contact@odoria.store'}
+];
+const PRODUCTS=[
+ {n:'Oud Royale',ar:'عود رويال',cat:'رجالي',notes:'عود كمبودي · زعفران · عنبر',p:290,old:350,c:['#3b1a10','#9a5a2a'],tag:'الأكثر مبيعاً',url:'https://example.com/'},
+ {n:'Rose Nuit',ar:'روز نوي',cat:'نسائي',notes:'ورد طائفي · باتشولي · مسك',p:260,c:['#5a1430','#e07a9c'],tag:'جديد',url:'https://example.com/'},
+ {n:'Vanille Ambrée',ar:'فانيلا عنبرية',cat:'نسائي',notes:'فانيلا مدغشقر · تونكا · كراميل',p:240,c:['#6b3b12','#f0c987'],url:'https://example.com/'},
+ {n:'Musk Blanc',ar:'مسك أبيض',cat:'مشترك',notes:'مسك أبيض · قطن · زنبق',p:190,old:230,c:['#8b8f9a','#f4f1ec'],tag:'تخفيض',url:'https://example.com/'},
+ {n:'Bois Fumé',ar:'خشب مدخّن',cat:'رجالي',notes:'صندل · فيتيفر · جلد',p:270,c:['#1f2a24','#6f8a6e'],url:'https://example.com/'},
+ {n:'Jasmin d\'Or',ar:'ياسمين الذهب',cat:'نسائي',notes:'ياسمين · برتقال · عسل',p:250,c:['#8a5a10','#f5d873'],url:'https://example.com/'},
+ {n:'Citrus Marine',ar:'حمضيات بحرية',cat:'مشترك',notes:'برغموت · ملح بحري · نعناع',p:210,c:['#0f3c56','#7cc7d9'],url:'https://example.com/'},
+ {n:'Discovery Box',ar:'علبة الاكتشاف',cat:'مجموعات',notes:'3 عيّنات × 5 مل من اختيارك',p:99,c:['#5a1430','#c99a3c'],tag:'هدية',url:'https://example.com/'}
+];
+const POSTS=[
+ {t:'ريل',cap:'كيف تختار عطرك حسب الفصل؟',d:'نوفمبر 2026',c:['#5a1430','#c99a3c'],url:'https://instagram.com/'},
+ {t:'صورة',cap:'إطلاق عطر Rose Nuit الجديد',d:'نوفمبر 2026',c:['#5a1430','#e07a9c'],url:'https://instagram.com/'},
+ {t:'ريل',cap:'5 أماكن تضع فيها العطر ليدوم أطول',d:'أكتوبر 2026',c:['#3b1a10','#9a5a2a'],url:'https://tiktok.com/'},
+ {t:'مراجعة',cap:'رأي زبونة في Vanille Ambrée',d:'أكتوبر 2026',c:['#6b3b12','#f0c987'],url:'https://instagram.com/'},
+ {t:'ريل',cap:'من الزيت إلى القنينة: كواليس التعبئة',d:'سبتمبر 2026',c:['#1f2a24','#6f8a6e'],url:'https://tiktok.com/'},
+ {t:'صورة',cap:'علبة الهدايا لموسم الأعياد',d:'سبتمبر 2026',c:['#0f3c56','#7cc7d9'],url:'https://instagram.com/'}
+];
+const CUR='د.م';
+/* ================================= */
+
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const $=id=>document.getElementById(id);
+const ICON={
+ ig:'<rect x="4" y="4" width="28" height="28" rx="8" fill="#c13584"/><rect x="11" y="11" width="14" height="14" rx="7" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="25.5" cy="10.5" r="1.8" fill="#fff"/>',
+ tt:'<rect x="4" y="4" width="28" height="28" rx="8" fill="#111"/><path d="M20 9v13a4 4 0 1 1-4-4" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M20 9c.5 3 2.5 5 5.5 5" fill="none" stroke="#25f4ee" stroke-width="2.4"/>',
+ fb:'<rect x="4" y="4" width="28" height="28" rx="8" fill="#1877f2"/><path d="M20 30V20h3.5l.5-4h-4v-2.5c0-1.2.4-2 2-2h2V8.2A26 26 0 0 0 21 8c-3 0-5 1.8-5 5.2V16h-3.5v4H16v10z" fill="#fff"/>',
+ sc:'<rect x="4" y="4" width="28" height="28" rx="8" fill="#fffc00"/><path d="M18 9c4 0 6 3 6 6v3l2 1-2 1.5c1 2 3 3 3 3-2 .7-3 .5-3.5 2-2-.6-3 1.5-5.5 1.5S14.5 25.6 12.5 26.2C12 24.7 11 25 9 24.3c0 0 2-1 3-3L10 19.8l2-1v-3c0-3 2-6 6-6z" fill="#fff" stroke="#111" stroke-width="1.2"/>',
+ yt:'<rect x="4" y="4" width="28" height="28" rx="8" fill="#ff0000"/><path d="M15 12.5v11l9-5.5z" fill="#fff"/>',
+ wa:'<rect x="4" y="4" width="28" height="28" rx="8" fill="#25d366"/><path d="M18 9a9 9 0 0 0-7.8 13.5L9 27l4.6-1.2A9 9 0 1 0 18 9z" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M14.5 14.5c.3 3 3.5 6.5 7 7l1.3-1.6-2-1-1 1c-1.4-.6-2.6-1.8-3.2-3.2l1-1-1-2z" fill="#fff"/>',
+ web:'<rect x="4" y="4" width="28" height="28" rx="8" fill="#5a1430"/><path d="M11 14h14l-1.5 11h-11z" fill="#c99a3c"/><path d="M14.5 14v-1.5a3.5 3.5 0 0 1 7 0V14" fill="none" stroke="#fff" stroke-width="2"/>',
+ mail:'<rect x="4" y="4" width="28" height="28" rx="8" fill="#6e4a55"/><rect x="10" y="12" width="16" height="12" rx="2" fill="#fff"/><path d="M10 13l8 6 8-6" fill="none" stroke="#6e4a55" stroke-width="1.8"/>'
+};
+const bottle=(c,i)=>`<svg viewBox="0 0 120 170" aria-hidden="true"><defs><linearGradient id="b${i}" x1="0" x2="1"><stop offset="0" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[0]}"/></linearGradient></defs>
+<ellipse cx="60" cy="164" rx="40" ry="5" fill="#000" opacity=".18"/><rect x="45" y="6" width="30" height="20" rx="4" fill="#c99a3c"/><rect x="50" y="24" width="20" height="10" fill="#d8c3a0"/>
+<rect x="18" y="34" width="84" height="128" rx="16" fill="url(#b${i})"/><rect x="25" y="42" width="12" height="110" rx="6" fill="#fff" opacity=".22"/>
+<rect x="34" y="82" width="52" height="38" rx="3" fill="#fffaf7"/><text x="60" y="105" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="600" font-size="10" letter-spacing="1.5" fill="#5a1430">ODORIA</text></svg>`;
+
+$('linkList').innerHTML=LINKS.map(l=>`<a class="lk" href="${esc(l.url)}" target="_blank" rel="noopener"><svg viewBox="0 0 36 36" aria-hidden="true">${ICON[l.k]||ICON.web}</svg><span><b>${esc(l.name)}</b><small>${esc(l.handle)}</small></span></a>`).join('');
+const wa=LINKS.find(l=>l.k==='wa');if(wa){$('waTop').href=wa.url;$('waTop').target='_blank'}
+
+const cats=['الكل',...new Set(PRODUCTS.map(p=>p.cat))];let cat='الكل';
+$('chips').innerHTML=cats.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('');
+$('nProd').textContent=PRODUCTS.length;
+const render=()=>{
+ const q=$('q').value.trim().toLowerCase();
+ const list=PRODUCTS.map((p,i)=>({...p,i})).filter(p=>(cat==='الكل'||p.cat===cat)&&(!q||(p.n+p.ar+p.notes).toLowerCase().includes(q)));
+ $('grid').innerHTML=list.length?list.map(p=>`<article class="card"><div class="art" style="background:linear-gradient(160deg,${p.c[1]}33,${p.c[0]}22)">${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}${bottle(p.c,p.i)}</div>
+<div class="body"><h3>${esc(p.ar)} <span class="mark" style="font-size:15px;letter-spacing:.06em;color:var(--mute)">${esc(p.n)}</span></h3>
+<div class="notes">${esc(p.cat)} · ${esc(p.notes)}</div>
+<div class="price"><b>${esc(p.p)} ${CUR}</b>${p.old?`<s>${esc(p.old)} ${CUR}</s>`:''}</div>
+<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">اطلب الآن</a></div></article>`).join(''):`<div class="empty">لا يوجد عطر يطابق بحثك. جرّب نوتة أخرى.</div>`;
+};
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;document.querySelectorAll('#chips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('q').addEventListener('input',render);render();
+
+$('rail').innerHTML=POSTS.map((p,i)=>`<a class="post" href="${esc(p.url)}" target="_blank" rel="noopener"><div class="ph" style="background:linear-gradient(170deg,${p.c[1]},${p.c[0]})"><span class="kind">${esc(p.t)}</span>${bottle(p.c,'p'+i)}</div><p>${esc(p.cap)}</p><small>${esc(p.d)}</small></a>`).join('');
+const rail=$('rail');const step=d=>rail.scrollBy({left:d*rail.clientWidth*.8,behavior:'smooth'});
+$('next').onclick=()=>step(-1);$('prev').onclick=()=>step(1);
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)};
+$('copyPage').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);toast('تم نسخ الرابط')}catch(e){toast('تعذّر النسخ')}};
+$('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
