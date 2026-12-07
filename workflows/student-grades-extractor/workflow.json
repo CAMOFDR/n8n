@@ -63,6 +63,12 @@
               "type": "number"
             },
             {
+              "id": "c7",
+              "name": "writeMode",
+              "value": "empty_only",
+              "type": "string"
+            },
+            {
               "id": "c5",
               "name": "model",
               "value": "claude-opus-5-5",
@@ -204,7 +210,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// يطابق أسماء التلاميذ المستخرجة مع أسماء جدول Google Sheets\nconst s = $('الإعدادات').first().json;\nconst { students, problems } = $('دمج النتائج').first().json;\nconst rows = $input.all().map(i => i.json).filter(r => r && r.row_number);\nconst nameCol = s.nameColumn;\nconst threshold = Number(s.matchThreshold) || 0.85;\n\nif (!rows.length) throw new Error('الجدول فارغ أو لم تتم قراءته');\nif (!(nameCol in rows[0])) {\n  throw new Error('لم أجد عمود الأسماء \"' + nameCol + '\". الأعمدة الموجودة: ' + Object.keys(rows[0]).filter(k => k !== 'row_number').join('، '));\n}\n\nfunction norm(str) {\n  return String(str ?? '')\n    .normalize('NFKC')\n    .replace(/[ً-ٰٟۖ-ۭ]/g, '') // التشكيل\n    .replace(/ـ/g, '')                            // التطويل\n    .replace(/[أإآٱ]/g, 'ا')\n    .replace(/ى/g, 'ي')\n    .replace(/ة/g, 'ه')\n    .replace(/ؤ/g, 'و')\n    .replace(/ئ/g, 'ي')\n    .toLowerCase()\n    .replace(/[^\\p{L}\\p{N}\\s]/gu, ' ')\n    .replace(/\\s+/g, ' ')\n    .trim();\n}\nconst sorted = n => n.split(' ').sort().join(' ');\nconst compact = n => n.replace(/\\s/g, '');\n\nfunction lev(a, b) {\n  if (a === b) return 0;\n  const m = a.length, n = b.length;\n  if (!m) return n; if (!n) return m;\n  let prev = Array.from({ length: n + 1 }, (_, j) => j);\n  for (let i = 1; i <= m; i++) {\n    const cur = [i];\n    for (let j = 1; j <= n; j++) {\n      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));\n    }\n    prev = cur;\n  }\n  return prev[n];\n}\nconst sim = (a, b) => (!a.length && !b.length) ? 1 : 1 - lev(a, b) / Math.max(a.length, b.length);\nfunction score(a, b) {\n  return Math.max(sim(a, b), sim(sorted(a), sorted(b)), sim(compact(sorted(a)), compact(sorted(b))));\n}\n\nfunction toValue(v) {\n  const t = String(v ?? '').trim();\n  const n = t.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(',', '.');\n  return /^-?\\d+(\\.\\d+)?$/.test(n) ? Number(n) : t;\n}\n\nconst sheetRows = rows.map(r => ({ row: r, key: norm(r[nameCol]) })).filter(r => r.key);\nconst updates = new Map(); // row_number -> fields\nconst matched = [], unmatched = [], ambiguous = [];\n\nfor (const st of students) {\n  const key = norm(st.name);\n  const ranked = sheetRows.map(r => ({ r, sc: score(key, r.key) })).sort((a, b) => b.sc - a.sc);\n  const best = ranked[0], second = ranked[1];\n  if (!best || best.sc < threshold) { unmatched.push(st.name); continue; }\n  if (second && best.sc < 1 && best.sc - second.sc < 0.05) {\n    ambiguous.push(st.name + ' ← (' + best.r.row[nameCol] + ' / ' + second.r.row[nameCol] + ')');\n    continue;\n  }\n  const rn = best.r.row.row_number;\n  const fields = updates.get(rn) || { row_number: rn };\n  for (const g of st.grades) {\n    const subject = String(g.subject || '').trim();\n    if (!subject || subject === nameCol || subject === 'row_number') continue;\n    fields[subject] = toValue(g.value);\n  }\n  updates.set(rn, fields);\n  matched.push(st.name + ' → ' + best.r.row[nameCol] + (best.sc < 1 ? ' (' + Math.round(best.sc * 100) + '%)' : ''));\n}\n\nconst summary = { extracted: students.length, matched, unmatched, ambiguous, problems };\nif (!updates.size) {\n  throw new Error('لم تتم مطابقة أي اسم. ' + JSON.stringify(summary).slice(0, 1500));\n}\nreturn [...updates.values()].map(u => ({ json: { update: u, summary } }));"
+        "jsCode": "// يطابق أسماء التلاميذ المستخرجة مع أسماء جدول Google Sheets\nconst s = $('الإعدادات').first().json;\nconst { students, problems } = $('دمج النتائج').first().json;\nconst rows = $input.all().map(i => i.json).filter(r => r && r.row_number);\nconst nameCol = s.nameColumn;\nconst threshold = Number(s.matchThreshold) || 0.85;\n\nif (!rows.length) throw new Error('الجدول فارغ أو لم تتم قراءته');\nif (!(nameCol in rows[0])) {\n  throw new Error('لم أجد عمود الأسماء \"' + nameCol + '\". الأعمدة الموجودة: ' + Object.keys(rows[0]).filter(k => k !== 'row_number').join('، '));\n}\n\nfunction norm(str) {\n  return String(str ?? '')\n    .normalize('NFKC')\n    .replace(/[ً-ٰٟۖ-ۭ]/g, '') // التشكيل\n    .replace(/ـ/g, '')                            // التطويل\n    .replace(/[أإآٱ]/g, 'ا')\n    .replace(/ى/g, 'ي')\n    .replace(/ة/g, 'ه')\n    .replace(/ؤ/g, 'و')\n    .replace(/ئ/g, 'ي')\n    .toLowerCase()\n    .replace(/[^\\p{L}\\p{N}\\s]/gu, ' ')\n    .replace(/\\s+/g, ' ')\n    .trim();\n}\nconst sorted = n => n.split(' ').sort().join(' ');\nconst compact = n => n.replace(/\\s/g, '');\n\nfunction lev(a, b) {\n  if (a === b) return 0;\n  const m = a.length, n = b.length;\n  if (!m) return n; if (!n) return m;\n  let prev = Array.from({ length: n + 1 }, (_, j) => j);\n  for (let i = 1; i <= m; i++) {\n    const cur = [i];\n    for (let j = 1; j <= n; j++) {\n      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));\n    }\n    prev = cur;\n  }\n  return prev[n];\n}\nconst sim = (a, b) => (!a.length && !b.length) ? 1 : 1 - lev(a, b) / Math.max(a.length, b.length);\nfunction score(a, b) {\n  return Math.max(sim(a, b), sim(sorted(a), sorted(b)), sim(compact(sorted(a)), compact(sorted(b))));\n}\n\nfunction toValue(v) {\n  const t = String(v ?? '').trim();\n  const n = t.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(',', '.');\n  return /^-?\\d+(\\.\\d+)?$/.test(n) ? Number(n) : t;\n}\n\nconst sheetRows = rows.map(r => ({ row: r, key: norm(r[nameCol]) })).filter(r => r.key);\nconst updates = new Map(); // row_number -> fields\nconst matched = [], unmatched = [], ambiguous = [];\nconst conflicts = [], overwritten = [];\nlet writtenCount = 0, sameCount = 0;\n// empty_only = لا تكتب إلا في الخانات الفارغة (الأكثر أماناً) | overwrite = استبدل النقاط القديمة\nconst overwrite = String(s.writeMode || 'empty_only').trim() === 'overwrite';\n\nfor (const st of students) {\n  const key = norm(st.name);\n  const ranked = sheetRows.map(r => ({ r, sc: score(key, r.key) })).sort((a, b) => b.sc - a.sc);\n  const best = ranked[0], second = ranked[1];\n  if (!best || best.sc < threshold) { unmatched.push(st.name); continue; }\n  if (second && best.sc < 1 && best.sc - second.sc < 0.05) {\n    ambiguous.push(st.name + ' ← (' + best.r.row[nameCol] + ' / ' + second.r.row[nameCol] + ')');\n    continue;\n  }\n  const row = best.r.row;\n  const rn = row.row_number;\n  const fields = updates.get(rn) || { row_number: rn };\n  for (const g of st.grades) {\n    const subject = String(g.subject || '').trim();\n    if (!subject || subject === nameCol || subject === 'row_number') continue;\n    const newVal = toValue(g.value);\n    if (newVal === '') continue;\n    const oldRaw = row[subject];\n    const hasOld = oldRaw !== undefined && oldRaw !== null && String(oldRaw).trim() !== '';\n    if (hasOld) {\n      if (String(toValue(oldRaw)) === String(newVal)) { sameCount++; continue; }  // نفس النقطة: لا شيء\n      const label = row[nameCol] + ' / ' + subject + ': ' + oldRaw + ' ← ' + newVal;\n      if (overwrite) { overwritten.push(label); }\n      else { conflicts.push(label); continue; }                                  // لا نلمس النقطة القديمة\n    }\n    fields[subject] = newVal;\n    writtenCount++;\n  }\n  if (Object.keys(fields).length > 1) updates.set(rn, fields);\n  matched.push(st.name + ' → ' + best.r.row[nameCol] + (best.sc < 1 ? ' (' + Math.round(best.sc * 100) + '%)' : ''));\n}\n\nconst summary = {\n  extracted: students.length, rowsUpdated: updates.size, writtenCount, sameCount,\n  matched, unmatched, ambiguous, conflicts, overwritten, problems, overwrite,\n};\nif (!updates.size) return [{ json: { update: null, summary } }];   // لا شيء جديد للكتابة\nreturn [...updates.values()].map(u => ({ json: { update: u, summary } }));"
       },
       "id": "a1000000-0000-4000-8000-000000000007",
       "name": "مطابقة الأسماء",
@@ -217,6 +223,40 @@
     },
     {
       "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d1",
+              "leftValue": "={{ !!$json.update }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1000000-0000-4000-8000-00000000000b",
+      "name": "هل توجد نقاط جديدة؟",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1540,
+        300
+      ]
+    },
+    {
+      "parameters": {
         "jsCode": "return $input.all().map(i => ({ json: i.json.update }));"
       },
       "id": "a1000000-0000-4000-8000-000000000008",
@@ -224,8 +264,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1540,
-        300
+        1760,
+        220
       ]
     },
     {
@@ -258,8 +298,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
       "position": [
-        1760,
-        300
+        1980,
+        220
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -273,7 +313,7 @@
         "operation": "completion",
         "respondWith": "text",
         "completionTitle": "تم ✅",
-        "completionMessage": "={{ (() => {\n  const s = $('مطابقة الأسماء').first().json.summary;\n  const lines = [];\n  lines.push('تم استخراج ' + s.extracted + ' تلميذ، وتحديث ' + $('مطابقة الأسماء').all().length + ' سطر في الجدول.');\n  if (s.unmatched.length) lines.push('أسماء غير موجودة في الجدول (' + s.unmatched.length + '): ' + s.unmatched.join('، '));\n  if (s.ambiguous.length) lines.push('أسماء متشابهة تحتاج مراجعة يدوية: ' + s.ambiguous.join('، '));\n  if (s.problems.length) lines.push('مشاكل في الملفات: ' + s.problems.join('، '));\n  return lines.join('\\n');\n})() }}",
+        "completionMessage": "={{ (() => {\n  const s = $('مطابقة الأسماء').first().json.summary;\n  const L = [];\n  L.push('تم استخراج ' + s.extracted + ' تلميذ. كُتبت ' + s.writtenCount + ' نقطة جديدة في ' + s.rowsUpdated + ' سطر.');\n  if (s.sameCount) L.push('نقاط موجودة سابقاً بنفس القيمة (لم تتغير): ' + s.sameCount);\n  if (s.conflicts.length) L.push('⚠️ نقاط مختلفة عن الموجودة في الجدول ولم يتم تغييرها (' + s.conflicts.length + '):\n- ' + s.conflicts.join('\n- '));\n  if (s.overwritten.length) L.push('✏️ نقاط تم استبدالها (' + s.overwritten.length + '):\n- ' + s.overwritten.join('\n- '));\n  if (s.unmatched.length) L.push('أسماء غير موجودة في الجدول (' + s.unmatched.length + '): ' + s.unmatched.join('، '));\n  if (s.ambiguous.length) L.push('أسماء متشابهة تحتاج مراجعة يدوية: ' + s.ambiguous.join('، '));\n  if (s.problems.length) L.push('مشاكل في الملفات: ' + s.problems.join('، '));\n  return L.join('\n\n');\n})() }}",
         "options": {}
       },
       "id": "a1000000-0000-4000-8000-00000000000a",
@@ -281,7 +321,7 @@
       "type": "n8n-nodes-base.form",
       "typeVersion": 1,
       "position": [
-        1980,
+        2200,
         300
       ],
       "executeOnce": true,
@@ -359,7 +399,25 @@
       "main": [
         [
           {
+            "node": "هل توجد نقاط جديدة؟",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "هل توجد نقاط جديدة؟": {
+      "main": [
+        [
+          {
             "node": "تجهيز التحديث",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "رسالة النتيجة",
             "type": "main",
             "index": 0
           }
