@@ -39,7 +39,10 @@ LaTeX (`MathTex`, `Tex`) needs a TeX install (texlive / MacTeX). Without LaTeX, 
 - Sync to audio: compute beat/onset times with the `audio-beat-sync` skill, then set each `run_time`/`wait` from those timestamps. Add music with `self.add_sound("music.mp3")` or mux with ffmpeg after.
 
 ## Arabic text
-Manim's `Text` uses Pango, which shapes Arabic correctly: `Text("مرحبا بالعالم", font="Noto Naskh Arabic")`. Install the font on the system first. Do not split Arabic strings into per-letter mobjects (it breaks joining); animate whole words with `Write` or `FadeIn(shift=UP*0.2)`. `MathTex` cannot hold Arabic — put Arabic labels in a separate `Text` next to the formula.
+Manim's `Text` uses Pango, which shapes Arabic correctly: `Text("مرحبا بالعالم", font="Noto Naskh Arabic")`. Install the font on the system first. Do not split Arabic strings into per-letter mobjects (it breaks joining); animate whole words with `Write` or `FadeIn(shift=UP*0.2)`. **Known Manim bug:** a digit (Arabic ٤ or Western 4) in the middle of an Arabic sentence makes `Text` drop the words before it ("ضع ٤ نسخ" renders as "نسخ"). Write numbers as words ("أربع"), or put the number in its own `Text` placed next to the sentence. Latin math at the *end* of a sentence ("الفراغ = a² + b²") renders fine. Always check a still of every caption. `MathTex` cannot hold Arabic — put Arabic labels in a separate `Text` next to the formula.
+
+## Example
+`../../examples/pythagoras/` is a full vertical Arabic reel: a visual proof of Pythagoras cut to a 120 BPM track via `audio-beat-sync` (`scene.py`, `make_music.py`).
 
 ## Deliver
 Report the output path, duration (`ffprobe -v error -show_entries format=duration -of csv=p=0 file.mp4`) and the look you chose, and offer one alternative look.

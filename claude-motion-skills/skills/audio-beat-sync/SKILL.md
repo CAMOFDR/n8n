@@ -40,5 +40,7 @@ pip install librosa soundfile numpy   # ffmpeg recommended for mp3/m4a
 For narration, use `onsets` (syllable starts) and silent gaps: `python scripts/beat_map.py vo.wav --fps 30 --out vo.json`, then place visual changes at the start of pauses longer than 0.35 s (listed in `pauses`).
 
 ## Notes
-- Tempo detection may double/halve on some tracks; if the beat feels too fast, use every 2nd beat. Mention this when it matters.
+- By default the script fits one **constant-tempo grid** to the whole track (beats weighted toward the kick/bass, bar starts = the heaviest low-end hit). This fixes the dynamic tracker's late start, drift and off-beat lock. For live/rubato music pass `--free-tempo`.
+- Tempo may still double/halve on some tracks; if the beat feels too fast, use every 2nd beat. Mention this when it matters.
+- Check the first 2–3 `downbeats` against the music before building on them.
 - Never alter the user's audio file; write outputs next to it.
