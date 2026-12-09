@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إنجليزيتي الصغيرة</title>
+<meta name="claude:search" content="تطبيق لتعليم اللغة الإنجليزية للأطفال الناطقين بالعربية، مقسم إلى وحدات مثل كتب المرحلة الابتدائية الأولى: الحروف والأرقام والألوان والحيوانات والعائلة والجسم والطعام والمدرسة. يتعلم الطفل الكلمات ببطاقات مصورة مع النطق، ثم يتمرن ويجري اختبارات قصيرة يحصل فيها على نجوم. Kids English learning app with flashcards, quizzes and spelling games, in a bright playful style.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, encouraging, playful — a teacher's sticker book for a 6-year-old.
+   IDEA: a kids' English workbook: units as coloured tabs, word cards, stickers (stars) for each test.
+   PICTURE: the big word card / question card is the picture, filling the first screen.
+   COLOUR and TYPE: sunflower yellow band, sky blue support, tomato accent; Baloo Bhaijaan 2 for Arabic and English.
+   LAYOUT: yellow header with stars, unit grid; inside a unit: three tabs (learn, practise, test), one big card centred. */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#141c33);--ink:light-dark(#1d2440,#f6f2e6);--card:light-dark(#fff,#1f2a4a);--line:light-dark(#f0e4c2,#33426e);--soft:light-dark(#6b6f86,#b7bdd6);--sun:#ffc83a;--sky:#2f7fe8;--tom:#ff5a4e;--ok:#18a864}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Baloo Bhaijaan 2",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Baloo Bhaijaan 2",system-ui,sans-serif}
+header{background:var(--sun);color:#1d2440;padding:18px max(5vw,16px) 22px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1100px;margin:auto}
+.logo{display:flex;align-items:center;gap:10px;flex:1}
+.logo svg{width:52px;height:52px;flex:none}
+h1{margin:0;font-size:clamp(26px,5vw,38px);line-height:1.05;font-weight:800}
+.sub{font-size:15px;margin:2px 0 0}
+.pill{background:#fff;border-radius:99px;padding:6px 14px;font-weight:700;display:flex;gap:6px;align-items:center;white-space:nowrap;box-shadow:0 3px 0 #e0a800}
+.star{color:#ffb400;font-size:1.15em}
+main{max-width:1100px;margin:auto;padding:22px max(5vw,16px) 48px}
+h2{font-size:28px;line-height:1.1;margin:6px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:16px}
+.unit{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px;text-align:center;display:grid;gap:4px;transition:transform .15s;box-shadow:0 5px 0 var(--line)}
+.unit:hover{transform:translateY(-3px)}
+.unit .pic{height:92px;border-radius:16px;display:grid;place-items:center;font-size:56px;background:color-mix(in srgb,var(--h) 22%,transparent)}
+.unit b{font-size:20px;line-height:1.2}.unit small{color:var(--soft);font-size:14px}
+.stars{letter-spacing:2px;font-size:20px;color:var(--line)}.stars i{font-style:normal;color:#ffb400}
+.big{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--sky);color:#fff;border-radius:22px;padding:18px 22px;margin-top:22px}
+.big p{margin:0;font-size:15px}.big h3{margin:0;font-size:22px}
+.btn{background:var(--tom);color:#fff;border-radius:16px;padding:10px 20px;font-weight:700;min-height:48px;box-shadow:0 4px 0 #c73d33}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.back{font-weight:700;padding:8px 12px;border-radius:12px;min-height:44px}
+.tabs{display:flex;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:5px;margin-inline-start:auto}
+.tabs button{padding:6px 16px;border-radius:13px;font-weight:700;min-height:42px}
+.tabs button[aria-pressed=true]{background:var(--sun);color:#1d2440}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:6px 2px 14px;scrollbar-width:none}
+.card{flex:0 0 min(100%,420px);scroll-snap-align:center;background:var(--card);border:3px solid var(--line);border-radius:28px;padding:22px;text-align:center;display:grid;gap:6px;justify-items:center}
+.card .pic{width:100%;height:220px;border-radius:22px;display:grid;place-items:center;font-size:130px;background:color-mix(in srgb,var(--h) 20%,transparent)}
+.word{font-size:44px;font-weight:800;line-height:1.05}
+.ar{font-size:22px;color:var(--soft)}
+.letter{font-size:150px;font-weight:800;line-height:1;color:var(--h)}
+.sw{display:inline-block;width:62%;aspect-ratio:1;max-height:88%;border-radius:50%;border:4px solid rgba(0,0,0,.15)}
+.num{font-size:1.15em;font-weight:800;color:var(--h);line-height:1}
+.spk{display:inline-flex;align-items:center;gap:8px;background:var(--sky);color:#fff;border-radius:99px;padding:8px 18px;font-weight:700;min-height:46px}
+.spk svg{width:22px;height:22px}
+.nav{display:flex;justify-content:center;gap:12px;align-items:center}
+.quiz{max-width:640px;margin:auto;background:var(--card);border:3px solid var(--line);border-radius:28px;padding:clamp(16px,4vw,28px)}
+.qhead{display:flex;justify-content:space-between;gap:10px;font-weight:700;color:var(--soft);font-size:15px}
+.prog{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 14px}.prog i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.ask{text-align:center;font-size:22px;font-weight:700;margin:4px 0 10px}
+.stim{display:grid;place-items:center;min-height:170px;font-size:110px;border-radius:22px;background:color-mix(in srgb,var(--h) 18%,transparent);margin-bottom:16px;gap:6px;padding:10px}
+.stim .word{font-size:48px}.stim .ar{font-size:36px;color:var(--ink);font-weight:800}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{background:var(--bg);border:3px solid var(--line);border-radius:20px;min-height:96px;font-size:28px;font-weight:800;display:grid;place-items:center;padding:8px;box-shadow:0 4px 0 var(--line)}
+.opt.p{font-size:64px;height:120px}.opt .sw{width:70px;height:70px}
+.opt.yes{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--card))}
+.opt.no{border-color:var(--tom);background:color-mix(in srgb,var(--tom) 18%,var(--card));animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.slots,.tiles{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;direction:ltr;margin:8px 0}
+.slots span{width:52px;height:60px;border-bottom:4px solid var(--sky);display:grid;place-items:center;font-size:34px;font-weight:800}
+.tiles button{width:56px;height:60px;border-radius:14px;background:var(--sun);color:#1d2440;font-size:32px;font-weight:800;box-shadow:0 4px 0 #e0a800}
+.tiles button:disabled{opacity:.25}
+.slots.no span{border-color:var(--tom);animation:sh .35s}.slots.yes span{border-color:var(--ok);color:var(--ok)}
+.fb{text-align:center;min-height:34px;font-weight:800;font-size:21px;margin-top:12px}
+.res{text-align:center;display:grid;gap:10px;justify-items:center}
+.res .stars{font-size:64px;letter-spacing:8px}
+.res .score{font-size:52px;font-weight:800;line-height:1}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.note{color:var(--soft);font-size:14px;margin-top:26px;text-align:center}
+@media(max-width:600px){.unit .pic{height:76px;font-size:44px}.unit b{font-size:18px}.tabs{margin-inline-start:0;width:100%}.tabs button{flex:1;padding:6px 8px}.card .pic{height:180px;font-size:110px}.opt.p{font-size:52px;height:104px}.slots span{width:40px;height:52px;font-size:28px}.tiles button{width:46px;height:52px;font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="44" rx="10" fill="#2f7fe8"/><path d="M32 14v36" stroke="#fff" stroke-width="3"/><rect x="6" y="10" width="26" height="44" rx="10" fill="#ff5a4e"/><text x="19" y="41" font-size="22" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">A</text><text x="45" y="41" font-size="22" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">ب</text></svg>
+  <div><h1>إنجليزيتي الصغيرة</h1><p class="sub">أتعلم الإنجليزية خطوة خطوة · <span class="en">My English</span></p></div></div>
+  <div class="pill" id="total"></div>
+</div></header>
+<main id="app">جارٍ التحميل…</main>
+<script>
+{
+const RAW=[
+ ['hello','Hello!','التحية','#ff8a3d','',"hello|مرحبًا|👋;goodbye|مع السلامة|🙋;good morning|صباح الخير|🌅;good night|تصبح على خير|🌙;thank you|شكرًا|🙏;yes|نعم|👍;no|لا|👎;sorry|آسف|😔"],
+ ['abc','The Alphabet','الحروف','#ff5a4e','abc',"apple|تفاحة|🍎;ball|كرة|⚽;cat|قطة|🐱;dog|كلب|🐶;egg|بيضة|🥚;fish|سمكة|🐟;girl|بنت|👧;hat|قبعة|🎩;ice cream|مثلجات|🍦;juice|عصير|🧃;kite|طائرة ورقية|🪁;lion|أسد|🦁;moon|قمر|🌙;nose|أنف|👃;orange|برتقالة|🍊;pen|قلم|🖊️;queen|ملكة|👸;rabbit|أرنب|🐰;sun|شمس|☀️;tree|شجرة|🌳;umbrella|مظلة|☂️;van|شاحنة صغيرة|🚐;watch|ساعة يد|⌚;box|صندوق|📦|X;yo-yo|يويو|🪀;zebra|حمار وحشي|🦓"],
+ ['num','Numbers','الأرقام','#2f7fe8','num',"one|واحد||1;two|اثنان||2;three|ثلاثة||3;four|أربعة||4;five|خمسة||5;six|ستة||6;seven|سبعة||7;eight|ثمانية||8;nine|تسعة||9;ten|عشرة||10"],
+ ['col','Colours','الألوان','#8e44ad','col',"red|أحمر||#e63946;blue|أزرق||#2f6fdb;green|أخضر||#2bb24c;yellow|أصفر||#ffd60a;orange|برتقالي||#ff8c1a;purple|بنفسجي||#8e44ad;pink|وردي||#ff7eb6;brown|بني||#8b5a2b;black|أسود||#111111;white|أبيض||#ffffff"],
+ ['ani','Animals','الحيوانات','#18a864','',"cat|قطة|🐱;dog|كلب|🐶;bird|عصفور|🐦;fish|سمكة|🐟;cow|بقرة|🐄;horse|حصان|🐴;sheep|خروف|🐑;camel|جمل|🐪;duck|بطة|🦆;elephant|فيل|🐘;monkey|قرد|🐵;lion|أسد|🦁"],
+ ['fam','My Family','عائلتي','#ff7eb6','',"father|أب|👨;mother|أم|👩;brother|أخ|👦;sister|أخت|👧;baby|طفل رضيع|👶;grandfather|جد|👴;grandmother|جدة|👵"],
+ ['body','My Body','جسمي','#ff8c1a','',"eye|عين|👁️;ear|أذن|👂;nose|أنف|👃;mouth|فم|👄;hand|يد|✋;leg|رجل|🦵;foot|قدم|🦶;tooth|سن|🦷"],
+ ['food','Food','الطعام','#e63946','',"apple|تفاحة|🍎;banana|موزة|🍌;bread|خبز|🍞;milk|حليب|🥛;water|ماء|💧;egg|بيضة|🥚;rice|أرز|🍚;cake|كعكة|🍰;chicken|دجاج|🍗;grapes|عنب|🍇"],
+ ['sch','My School','مدرستي','#2f6fdb','',"book|كتاب|📕;pen|قلم حبر|🖊️;pencil|قلم رصاص|✏️;bag|حقيبة|🎒;ruler|مسطرة|📏;crayon|قلم تلوين|🖍️;scissors|مقص|✂️;chair|كرسي|🪑;teacher|معلم|🧑‍🏫"]
+];
+const U=RAW.map(([id,en,ar,h,kind,s])=>{const u={id,en,ar,h,kind};u.items=s.split(';').map(r=>{const[w,a,e,x]=r.split('|');return{en:w,ar:a,e,x,u}});u.items.forEach(it=>{if(kind==='abc')it.L=(it.x||it.en[0]).toUpperCase()});return u});
+const app=document.getElementById('app');
+let store={best:{}};try{store=JSON.parse(localStorage.getItem('kidsEng.v1'))||store}catch(e){}store.best=store.best||{};
+const save=()=>{try{localStorage.setItem('kidsEng.v1',JSON.stringify(store))}catch(e){}};
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const starsOf=p=>p==null?0:p>=.9?3:p>=.7?2:p>=.5?1:0;
+const starRow=n=>`<span class="stars">${[0,1,2].map(i=>i<n?'<i>★</i>':'★').join('')}</span>`;
+const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+let voice=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function say(t){try{speechSynthesis.cancel();const m=new SpeechSynthesisUtterance(t);m.lang='en-US';if(voice)m.voice=voice;m.rate=.78;m.pitch=1.1;speechSynthesis.speak(m)}catch(e){}}
+let ac;function tone(ok){try{ac=ac||new AudioContext();const t=ac.currentTime;(ok?[523,659,784]:[240,190]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ok?'triangle':'sawtooth';o.frequency.value=f;const s=t+i*.11;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(ok?.18:.07,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.2);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+.22)})}catch(e){}}
+function pic(it){const k=it.u.kind;if(k==='col')return`<span class="sw" style="background:${it.x}"></span>`;if(k==='num')return`<span class="num">${it.x}</span>`;return it.e}
+const speakText=it=>it.u.kind==='abc'?`${it.L}. ${it.L} is for ${it.en}`:it.en;
+function totalStars(){return U.reduce((s,u)=>s+starsOf(store.best[u.id]),0)+starsOf(store.best.all)}
+function header(){document.getElementById('total').innerHTML=`<span class="star">★</span> ${totalStars()} / ${U.length*3+3} نجمة`}
+
+let view={name:'home'};
+function go(v){view=v;try{speechSynthesis.cancel()}catch(e){}render();window.scrollTo({top:0})}
+function render(){header();if(view.name==='home')home();else if(view.name==='learn')learn();else if(view.name==='quiz')quiz();else result()}
+
+function home(){
+ app.innerHTML=`<h2>اختر الدرس</h2><div class="grid">${U.map((u,i)=>`<button class="unit" style="--h:${u.h}" data-u="${i}">
+  <span class="pic">${u.kind==='abc'?'<span class="letter" style="font-size:64px">Aa</span>':u.kind==='col'?'<span class="sw" style="width:64px;background:conic-gradient(#e63946,#ffd60a,#2bb24c,#2f6fdb,#8e44ad,#e63946)"></span>':u.kind==='num'?'<span class="num" style="font-size:60px">123</span>':u.items[0].e}</span>
+  <small>الوحدة ${i+1}</small><b>${u.ar}</b><small class="en">${u.en}</small>${starRow(starsOf(store.best[u.id]))}</button>`).join('')}</div>
+  <div class="big"><div><h3>الاختبار الشامل</h3><p>15 سؤالًا من كل الوحدات · أفضل نتيجة: ${store.best.all!=null?Math.round(store.best.all*100)+'٪':'لم يبدأ بعد'}</p></div><button class="btn" id="all">ابدأ الاختبار</button></div>
+  <p class="note">مناسب لأعمار 4–9 سنوات · الوحدات مرتبة مثل كتب الصف الأول والثاني · النطق بصوت المتصفح، فارفع الصوت.</p>`;
+ app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>go({name:'learn',u:U[+b.dataset.u]}));
+ document.getElementById('all').onclick=()=>startQuiz(null,'test');
+}
+function unitBar(u,tab){return`<div class="bar"><button class="back" id="back">→ كل الدروس</button><h2 style="margin:0">${u.ar} · <span class="en">${u.en}</span></h2>
+ <div class="tabs" role="group">${[['learn','تعلّم'],['practice','تمرّن'],['test','اختبار']].map(([k,l])=>`<button data-t="${k}" aria-pressed="${k===tab}">${l}</button>`).join('')}</div></div>`}
+function bindBar(u){document.getElementById('back').onclick=()=>go({name:'home'});app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>b.dataset.t==='learn'?go({name:'learn',u}):startQuiz(u,b.dataset.t))}
+
+function learn(){const u=view.u;
+ app.innerHTML=unitBar(u,'learn')+`<div class="track" id="tr">${u.items.map((it,i)=>`<div class="card" style="--h:${u.h}" data-i="${i}">
+  ${u.kind==='abc'?`<div class="letter en">${it.L}${it.L.toLowerCase()}</div>`:''}
+  <div class="pic">${pic(it)}</div><div class="word en">${it.en}</div><div class="ar">${it.ar}</div>
+  <button class="spk" data-s="${i}">${SPK} استمع</button><small style="color:var(--soft)">${i+1} / ${u.items.length}</small></div>`).join('')}</div>
+  <div class="nav"><button class="btn alt" id="prev" aria-label="السابق">→ السابق</button><button class="btn" id="go">تمرّن الآن</button><button class="btn alt" id="next" aria-label="التالي">التالي ←</button></div>`;
+ bindBar(u);const tr=document.getElementById('tr'),cards=[...tr.children];
+ const cur=()=>{const r=tr.getBoundingClientRect(),c=r.left+r.width/2;let b=0,d=1e9;cards.forEach((k,i)=>{const q=k.getBoundingClientRect(),x=Math.abs(q.left+q.width/2-c);if(x<d){d=x;b=i}});return b};
+ const to=i=>{i=Math.max(0,Math.min(cards.length-1,i));cards[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});say(speakText(u.items[i]))};
+ document.getElementById('next').onclick=()=>to(cur()+1);document.getElementById('prev').onclick=()=>to(cur()-1);
+ document.getElementById('go').onclick=()=>startQuiz(u,'practice');
+ app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>say(speakText(u.items[+b.dataset.s])));
+ tr.onkeydown=e=>{if(e.key==='ArrowLeft')to(cur()+1);if(e.key==='ArrowRight')to(cur()-1)};tr.tabIndex=0;
+}
+
+const ASK={listen:'استمع واختر الصورة الصحيحة',pic2word:'ما اسم هذه الصورة بالإنجليزية؟',word2pic:'اقرأ الكلمة واختر صورتها',ar2en:'اختر الكلمة الإنجليزية الصحيحة',letter2pic:'أي صورة تبدأ بهذا الحرف؟',listenLetter:'استمع واختر الحرف الذي سمعته',spell:'رتّب الحروف لتكتب الكلمة'};
+function makeQ(it){const k=it.u.kind;let types=k==='abc'?['letter2pic','listenLetter','pic2word','listen']:['listen','pic2word','word2pic','ar2en'];
+ if(/^[a-z]{3,6}$/.test(it.en))types.push('spell');
+ const type=types[Math.random()*types.length|0];
+ if(type==='spell')return{it,type};
+ let opts;if(type==='listenLetter'){const ls=sh(U[1].items.map(x=>x.L).filter(l=>l!==it.L)).slice(0,3);opts=sh([it.L,...ls])}
+ else opts=sh([it,...sh(it.u.items.filter(x=>x!==it&&x.en!==it.en)).slice(0,3)]);
+ return{it,type,opts}}
+let Q=null;
+function startQuiz(u,mode){const pool=u?u.items:U.flatMap(x=>x.items);const n=mode==='test'?(u?10:15):8;
+ let list=[];while(list.length<n)list=list.concat(sh(pool));list=list.slice(0,n).map(makeQ);
+ Q={u,mode,list,i:0,score:0,miss:0};go({name:'quiz'})}
+function quiz(){const q=Q.list[Q.i],it=q.it,u=it.u,t=q.type;q.done=false;
+ const ord=Q.u?unitBar(Q.u,Q.mode):`<div class="bar"><button class="back" id="back">→ كل الدروس</button><h2 style="margin:0">الاختبار الشامل</h2></div>`;
+ let stim='';
+ if(t==='listen'||t==='listenLetter')stim=`<button class="spk" id="play" style="font-size:22px;padding:14px 28px">${SPK} اسمع مرة أخرى</button>`;
+ else if(t==='pic2word')stim=pic(it);
+ else if(t==='word2pic')stim=`<div class="word en">${it.en}</div>`;
+ else if(t==='ar2en')stim=`<div class="ar">${it.ar}</div>`;
+ else if(t==='letter2pic')stim=`<div class="letter en" style="font-size:110px">${it.L}${it.L.toLowerCase()}</div>`;
+ else stim=`<div>${pic(it)}</div><button class="spk" id="play">${SPK} استمع</button>`;
+ const picOpts=['listen','word2pic','letter2pic'].includes(t);
+ const body=t==='spell'?`<div class="slots" id="slots">${[...it.en].map(()=>'<span></span>').join('')}</div><div class="tiles" id="tiles">${sh([...it.en]).map((c,i)=>`<button data-c="${c}" data-k="${i}">${c}</button>`).join('')}</div>`
+  :`<div class="opts">${q.opts.map((o,i)=>`<button class="opt ${picOpts?'p':'en'}" data-o="${i}" ${picOpts?`aria-label="${o.ar}"`:''}>${t==='listenLetter'?o:picOpts?pic(o):o.en}</button>`).join('')}</div>`;
+ app.innerHTML=ord+`<div class="quiz" style="--h:${u.h}"><div class="qhead"><span>${Q.mode==='test'?'اختبار':'تمرين'}${Q.u?'':' · '+u.ar}</span><span>سؤال ${Q.i+1} من ${Q.list.length} · <span class="star">★</span> ${Q.score}</span></div>
+  <div class="prog"><i style="width:${Q.i/Q.list.length*100}%"></i></div><div class="ask">${ASK[t]}</div><div class="stim">${stim}</div>${body}<div class="fb" id="fb" aria-live="polite"></div></div>`;
+ if(Q.u)bindBar(Q.u);else document.getElementById('back').onclick=()=>go({name:'home'});
+ const audio=t==='listenLetter'?it.L:it.en,play=document.getElementById('play');
+ if(play){play.onclick=()=>say(audio);if(t!=='spell')say(audio)}
+ if(t==='spell')return spell(q);
+ app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(q.done)return;const o=q.opts[+b.dataset.o],ok=t==='listenLetter'?o===it.L:o===it;
+  if(ok){b.classList.add('yes');finish(q,true)}
+  else{b.classList.add('no');tone(false);if(Q.mode==='practice'){Q.miss++;fb('حاول مرة أخرى','var(--tom)');b.disabled=true}
+   else{const r=app.querySelectorAll('[data-o]')[q.opts.findIndex(x=>t==='listenLetter'?x===it.L:x===it)];r.classList.add('yes');finish(q,false)}}})}
+function fb(s,c){const f=document.getElementById('fb');f.textContent=s;f.style.color=c}
+function finish(q,ok){q.done=true;if(ok){Q.score++;tone(true);setTimeout(()=>say(q.it.en),250)}
+ const praise=['أحسنت!','رائع!','ممتاز!','بطل!','شاطر!'];
+ fb(ok?praise[Math.random()*praise.length|0]+' '+q.it.en+' = '+q.it.ar:'الإجابة الصحيحة: '+q.it.en+' = '+q.it.ar,ok?'var(--ok)':'var(--tom)');
+ setTimeout(()=>{if(view.name!=='quiz'||Q.list[Q.i]!==q)return;Q.i++;if(Q.i>=Q.list.length)go({name:'result'});else render()},ok?1300:2200)}
+function spell(q){const w=q.it.en,slots=document.getElementById('slots'),sp=[...slots.children];let ans=[];
+ const draw=()=>sp.forEach((s,i)=>s.textContent=ans[i]?ans[i].c:'');
+ app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(q.done)return;ans.push({c:b.dataset.c,b});b.disabled=true;draw();
+  if(ans.length===w.length){const got=ans.map(a=>a.c).join('');
+   if(got===w){slots.className='slots yes';finish(q,true)}
+   else{slots.className='slots no';tone(false);
+    if(Q.mode==='practice'){Q.miss++;fb('حاول مرة أخرى','var(--tom)');setTimeout(()=>{slots.className='slots';ans.forEach(a=>a.b.disabled=false);ans=[];draw()},700)}
+    else{setTimeout(()=>{ans=[...w].map(c=>({c}));draw()},500);finish(q,false)}}}});
+ slots.onclick=()=>{if(q.done||!ans.length)return;const a=ans.pop();a.b.disabled=false;draw()}}
+function result(){const p=Q.score/Q.list.length,s=starsOf(p),key=Q.u?Q.u.id:'all';
+ let rec=false;if(Q.mode==='test'&&(store.best[key]==null||p>store.best[key])){store.best[key]=p;rec=true;save();header()}
+ const msg=Q.mode==='practice'?(Q.miss===0?'ولا خطأ واحد! أنت جاهز للاختبار.':`أخطأت ${Q.miss} مرة وصحّحتها. تمرّن أكثر أو جرّب الاختبار.`):
+  s===3?'ممتاز! أنت بطل الإنجليزية.':s===2?'جيد جدًا! قليلًا من التمرين وتصل إلى 3 نجوم.':s===1?'بداية جيدة، راجع البطاقات ثم حاول مجددًا.':'لا بأس، تعلّم الكلمات أولًا ثم أعد الاختبار.';
+ app.innerHTML=`<div class="quiz res"><h2>${Q.mode==='test'?'نتيجة الاختبار':'انتهى التمرين'}</h2>${Q.mode==='test'?starRow(s):''}
+  <div class="score en">${Q.score} / ${Q.list.length}</div><p style="font-size:20px;margin:0">${msg}</p>${rec&&Q.score>0?'<p style="color:var(--ok);font-weight:800;margin:0">رقم قياسي جديد!</p>':''}
+  <div class="row"><button class="btn" id="again">${Q.mode==='test'?'أعد الاختبار':'تمرين جديد'}</button>${Q.u?`<button class="btn alt" id="rev">راجع الكلمات</button>${Q.mode==='practice'?'<button class="btn alt" id="tst">ابدأ الاختبار</button>':''}`:''}<button class="btn alt" id="hm">كل الدروس</button></div></div>`;
+ if(Q.mode==='test'&&s>=2)tone(true);
+ document.getElementById('again').onclick=()=>startQuiz(Q.u,Q.mode);document.getElementById('hm').onclick=()=>go({name:'home'});
+ const rv=document.getElementById('rev');if(rv)rv.onclick=()=>go({name:'learn',u:Q.u});
+ const ts=document.getElementById('tst');if(ts)ts.onclick=()=>startQuiz(Q.u,'test')}
+render();
+}
+</script>
+</body>
+</html>
