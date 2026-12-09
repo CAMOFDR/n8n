@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رياضياتي للأطفال</title>
+<meta name="claude:search" content="تطبيق تعليمي تفاعلي لدروس الرياضيات للأطفال من 8 إلى 11 سنة، في الحساب (الجمع، الضرب، القسمة، الكسور) والهندسة (الأشكال، المحيط، المساحة، الزوايا). كل درس فيه شرح ورسم حيّ يتغير بالمنزلقات وتمارين بالنجوم. يشبه دفتر مربعات مدرسي ملوّن.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for children: bright, friendly, clear working parts
+   IDEA a school squared exercise book (دفتر مربعات) with coloured pencils
+   PICTURE each lesson's live drawing: blocks, dot arrays, plates, pies, shapes, grids, angles
+   COLOUR paper white, ink, blue for arithmetic, tomato for geometry, sunflower stars
+   TYPE Baloo Bhaijaan 2 display + Tajawal text
+   LAYOUT coloured track band, lesson chips, explanation beside a large drawing, practice below; phone: title, drawing, text */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf5,#141722);--line:light-dark(#e1ebf6,#1d2333);--card:light-dark(#ffffff,#1c2131);--ink:light-dark(#1d2233,#eef0f7);--mute:light-dark(#5a6176,#a7adbf);--edge:light-dark(#e3e5ec,#2c3347);--calc:light-dark(#2563e0,#5f92ff);--geo:light-dark(#d9432c,#ff7a5f);--sun:#ffc531;--ok:light-dark(#178a4c,#45c97f);--bad:light-dark(#d1303f,#ff6b78);--soft:light-dark(#f1f5fd,#232a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:26px 26px;color:var(--ink);font:17px/1.65 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+body[data-track=calc]{--tc:var(--calc)}
+body[data-track=geo]{--tc:var(--geo)}
+h1,h2,h3,.big{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;line-height:1.1;margin:0}
+.band{padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.top{background:var(--tc);color:#fff;padding-block:22px 0;transition:background .3s}
+.toprow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand svg{width:58px;height:58px;flex:none}
+h1{font-size:clamp(32px,5vw,46px);font-weight:800}
+.brand p{margin:2px 0 0;font-size:16px;opacity:.95}
+.score{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border-radius:999px;padding:6px 18px 6px 14px;font-size:16px;white-space:nowrap}
+.score b{font-family:"Baloo Bhaijaan 2";font-size:28px;line-height:1}
+.star{color:var(--sun);font-size:26px;line-height:1}
+.tabs{display:flex;gap:6px;margin-top:20px}
+.tab{font:700 19px "Baloo Bhaijaan 2",Tajawal,sans-serif;border:0;border-radius:16px 16px 0 0;padding:12px 26px 10px;background:rgba(255,255,255,.18);color:#fff;cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px}
+.tab[aria-selected=true]{background:var(--bg);color:var(--tc)}
+.tab:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding-block:18px 6px}
+.chip{font:700 17px Tajawal,sans-serif;border:2px solid var(--edge);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 16px;min-height:48px;cursor:pointer;display:flex;align-items:center;gap:10px}
+.chip:hover{border-color:var(--tc)}
+.chip[aria-current=true]{background:var(--tc);border-color:var(--tc);color:#fff}
+.chip .st{color:var(--sun);letter-spacing:1px;font-size:15px}
+.chip[aria-current=true] .st{color:#fff}
+.chip .st i{font-style:normal;opacity:.35}
+main{padding-block:12px 40px}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:22px;box-shadow:0 2px 0 var(--edge)}
+.lesson{display:grid;grid-template-rows:auto 1fr;align-items:start;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);grid-template-areas:"head fig" "body fig";gap:4px 32px;padding:clamp(18px,3vw,32px)}
+.lhead{grid-area:head}
+.lbody{grid-area:body}
+.figwrap{grid-area:fig;background:var(--soft);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.tag{font-size:14px;font-weight:700;border-radius:999px;padding:3px 12px;background:color-mix(in srgb,var(--tc) 14%,transparent);color:var(--tc)}
+h2{font-size:clamp(32px,4vw,44px);font-weight:800;color:var(--ink);text-wrap:balance}
+.lbody p{margin:12px 0;max-width:62ch}
+.rule{border-inline-start:5px solid var(--tc);background:color-mix(in srgb,var(--tc) 8%,var(--card));border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0}
+.rule b{display:block;font-family:"Baloo Bhaijaan 2";font-size:19px;color:var(--tc);margin-bottom:2px}
+.lbody ol{padding-inline-start:22px;margin:10px 0}
+.lbody li{margin:4px 0}
+.eq{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700;white-space:nowrap}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:300px;flex-direction:column;gap:12px}
+
+.stage svg{width:100%;max-height:340px}
+.gtx{font-size:20px!important}
+.ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 18px}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) 2.6em;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.ctl output{font:800 22px "Baloo Bhaijaan 2";color:var(--tc);text-align:center}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px;background:transparent;width:100%;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:10px;background:color-mix(in srgb,var(--tc) 25%,var(--card))}
+input[type=range]::-moz-range-track{height:10px;border-radius:10px;background:color-mix(in srgb,var(--tc) 25%,var(--card))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;background:var(--tc);border:4px solid var(--card);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--tc);border:4px solid var(--card)}
+.result{font:800 clamp(24px,3.4vw,32px)/1.25 "Baloo Bhaijaan 2",Tajawal,sans-serif;text-align:center;color:var(--ink)}
+.result small{display:block;font:500 16px Tajawal,sans-serif;color:var(--mute);margin-top:4px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.seg button{font:700 16px Tajawal,sans-serif;min-height:44px;padding:6px 16px;border-radius:12px;border:2px solid var(--edge);background:var(--card);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--tc);border-color:var(--tc);color:#fff}
+/* arithmetic pictures */
+.blocks{display:flex;flex-wrap:wrap;gap:22px;justify-content:center}
+.blk{display:flex;align-items:flex-end;gap:10px}
+.blk>b{font:800 30px "Baloo Bhaijaan 2";align-self:center;min-width:1.6em;text-align:center}
+.tens,.ones{display:flex;gap:4px;align-items:flex-end}
+.ones{display:grid;grid-template-columns:repeat(3,16px);gap:3px;direction:ltr}
+.tens i{display:block;width:16px;height:120px;border-radius:3px;background:repeating-linear-gradient(to bottom,var(--c) 0 10px,color-mix(in srgb,var(--c) 60%,#000) 10px 12px)}
+.ones i{display:block;width:16px;height:16px;border-radius:3px;background:var(--c)}
+.ca{--c:var(--calc)}.cb{--c:#f2a900}
+.colsum{direction:ltr;display:grid;grid-template-columns:repeat(4,44px);font:800 34px/1.25 "Baloo Bhaijaan 2";text-align:center}
+.colsum .cr{font-size:20px;color:var(--bad)}
+.colsum .ln{grid-column:1/-1;border-top:4px solid var(--ink);margin:2px 0}
+.colsum .tot{color:var(--tc)}
+.steps{font-size:16px;text-align:center;color:var(--mute);margin:0}
+.mrow{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:center}
+.arr{display:grid;gap:6px;direction:ltr}
+.arr i{width:22px;height:22px;border-radius:50%;background:var(--calc)}
+.arr i.alt{background:#f2a900}
+.tt{border-collapse:collapse;font-size:13px;direction:ltr}
+.tt td{width:26px;height:24px;text-align:center;border:1px solid var(--edge);cursor:pointer;font-variant-numeric:tabular-nums}
+.tt td.h{font-weight:700;background:var(--soft);cursor:default}
+.tt td.in{background:color-mix(in srgb,var(--calc) 18%,transparent)}
+.tt td.hit{background:var(--calc);color:#fff;font-weight:700}
+.plates{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.plate{width:118px;min-height:118px;border-radius:50%;background:var(--card);border:3px solid var(--edge);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:5px;padding:16px}
+.plate i,.rem i{width:16px;height:16px;border-radius:50%;background:var(--geo);display:block}
+.plate i{background:#f2a900}
+.rem{border:3px dashed var(--bad);border-radius:16px;padding:12px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;max-width:150px}
+.rem span{width:100%;font-size:14px;font-weight:700;color:var(--bad)}
+.frow{display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:center;width:100%}
+.pie{width:200px!important;height:200px}
+.pie path{stroke:var(--card);stroke-width:2.5}
+.pie .on{fill:var(--tc)}.pie .off{fill:color-mix(in srgb,var(--tc) 14%,var(--card))}
+.frac{display:inline-flex;flex-direction:column;align-items:center;font:800 54px/1 "Baloo Bhaijaan 2";color:var(--tc)}
+.frac hr{color:inherit;width:100%;border:0;border-top:5px solid currentColor;margin:4px 0}
+.bar{display:flex;gap:3px;width:100%;max-width:420px;direction:ltr}
+.bar i{flex:1;height:34px;border-radius:6px;background:color-mix(in srgb,var(--tc) 14%,var(--card));border:2px solid color-mix(in srgb,var(--tc) 40%,transparent)}
+.bar i.on{background:var(--tc)}
+/* geometry pictures */
+.shp{fill:color-mix(in srgb,var(--geo) 20%,var(--card));stroke:var(--geo);stroke-width:5;stroke-linejoin:round}
+.vx{fill:var(--ink)}
+svg text{font:700 15px Tajawal,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--soft);stroke-width:4px}
+.sn{fill:var(--geo)}
+.dash{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:6 5}
+.gl{stroke:color-mix(in srgb,var(--ink) 14%,transparent);stroke-width:1}
+.pr{fill:color-mix(in srgb,var(--geo) 10%,transparent);stroke:var(--geo);stroke-width:6}
+.ar{fill:color-mix(in srgb,var(--geo) 24%,transparent);stroke:var(--geo);stroke-width:3}
+.cn{font-size:13px!important;fill:var(--mute)!important}
+.ray{stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.arc{fill:color-mix(in srgb,var(--ac) 22%,transparent);stroke:var(--ac);stroke-width:4}
+.atype{color:var(--ac)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;width:100%}
+.facts div{background:var(--card);border-radius:14px;padding:10px;text-align:center;font-size:15px;color:var(--mute)}
+.facts b{display:block;font:800 30px/1.1 "Baloo Bhaijaan 2";color:var(--geo)}
+/* practice */
+.practice{margin-top:22px;padding:clamp(18px,3vw,32px)}
+.phead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+h3{font-size:28px;font-weight:800}
+.dots{display:flex;gap:8px}
+.dots span{width:18px;height:18px;border-radius:50%;background:var(--edge)}
+.dots .now{background:var(--tc);box-shadow:0 0 0 4px color-mix(in srgb,var(--tc) 25%,transparent)}
+.dots .ok{background:var(--ok)}.dots .bad{background:var(--bad)}
+.qbox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.q{font:700 clamp(22px,3vw,30px)/1.45 "Baloo Bhaijaan 2",Tajawal,sans-serif}
+.qpic svg{width:220px;max-height:170px;display:block}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+.ch{font:800 24px "Baloo Bhaijaan 2",Tajawal,sans-serif;min-height:64px;border-radius:16px;border:3px solid var(--edge);background:var(--card);color:var(--ink);cursor:pointer;padding:8px 12px}
+.ch:hover:not(:disabled){border-color:var(--tc);box-shadow:0 4px 0 color-mix(in srgb,var(--tc) 35%,transparent)}
+.ch.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.ch.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.ch:disabled{cursor:default}
+.fb{min-height:1.6em;font-size:18px;font-weight:700;margin:16px 0 0}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.btn{font:800 19px "Baloo Bhaijaan 2",Tajawal,sans-serif;min-height:52px;padding:8px 26px;border-radius:14px;border:0;background:var(--tc);color:#fff;cursor:pointer;margin-top:12px}
+.btn.ghost{background:transparent;color:var(--tc);border:3px solid var(--tc)}
+.end{text-align:center;padding:10px 0}
+.bigstars{font-size:70px;letter-spacing:8px;line-height:1.1}
+.bigstars span{display:inline-block;color:var(--edge)}
+.bigstars span.on{color:var(--sun);animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+.bigstars span:nth-child(2){animation-delay:.15s}.bigstars span:nth-child(3){animation-delay:.3s}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
+.end p{font-size:20px;margin:8px 0}
+.end .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 30px}
+@media(max-width:900px){.lesson{grid-template-rows:none;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "fig" "body"}}
+@media(max-width:600px){.qbox{grid-template-columns:minmax(0,1fr)}.qpic svg{margin:auto}.tab{padding:10px 16px;font-size:17px}.brand svg{width:46px;height:46px}.tens i{height:90px;width:13px}.ones{grid-template-columns:repeat(3,13px)}.ones i{width:13px;height:13px}.plate{width:96px;min-height:96px;padding:10px}.tt{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-track="calc">
+<header class="top band">
+  <div class="wrap">
+    <div class="toprow">
+      <div class="brand">
+        <svg viewBox="0 0 60 60" aria-hidden="true"><rect x="3" y="3" width="54" height="54" rx="16" fill="#fff"/><path d="M14 22h14M21 15v14" stroke="#2563e0" stroke-width="5" stroke-linecap="round"/><path d="M34 46l9-15 9 15z" fill="#d9432c"/><circle cx="21" cy="42" r="7" fill="#ffc531"/><rect x="34" y="14" width="16" height="12" rx="2" fill="none" stroke="#1d2233" stroke-width="3.5"/></svg>
+        <div><h1>رياضياتي</h1><p>دروس تفاعلية في الحساب والهندسة، من 8 إلى 11 سنة</p></div>
+      </div>
+      <div class="score" title="مجموع النجوم"><span class="star">★</span><b id="total">0</b><span id="totalof">من 24 نجمة</span></div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-calc" data-track="calc" aria-selected="true">الحساب</button>
+      <button class="tab" role="tab" id="tab-geo" data-track="geo" aria-selected="false">الهندسة</button>
+    </div>
+  </div>
+</header>
+<nav class="band"><div class="wrap chips" id="chips" aria-label="الدروس"></div></nav>
+<main class="band">
+  <div class="wrap">
+    <section class="card lesson">
+      <div class="lhead"><div class="meta" id="meta"></div><h2 id="ltitle">الجمع بالاحتفاظ</h2></div>
+      <div class="figwrap" id="viz"></div>
+      <div class="lbody" id="lbody"></div>
+    </section>
+    <section class="card practice" id="practice" aria-live="polite"></section>
+  </div>
+</main>
+<footer>يُحفظ تقدّم الطفل ونجومه في هذا المتصفح فقط. حرّك المنزلقات لترى الرسم يتغيّر، ثم جرّب التمارين.</footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const near=(ans,sp,min=0)=>{const s=new Set([ans]);let t=0;while(s.size<4&&t<200){t++;const x=ans+R(-sp,sp);if(x>=min)s.add(x)}let k=1;while(s.size<4)s.add(ans+sp+k++);return shuffle([...s])};
+const fill=(arr,ans,sp,min=0)=>{const s=new Set([ans,...arr.filter(x=>x>=min)]);let t=0;while(s.size<4&&t<200){t++;const x=ans+R(-sp,sp);if(x>=min)s.add(x)}return shuffle([...s].slice(0,4))};
+const E=t=>`<span class="eq">${t}</span>`;
+const mk=(q,ans,ch,why,pic='',unit='')=>({q,pic,answer:String(ans)+unit,choices:ch.map(c=>String(c)+unit),why});
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const KIDS=[['آدم','m'],['ليلى','f'],['يوسف','m'],['مريم','f'],['رياض','m'],['سارة','f'],['أمين','m'],['نور','f']];
+const FR={2:'نصف',3:'ثلث',4:'ربع',5:'خمس',6:'سدس',7:'سبع',8:'ثمن',9:'تسع',10:'عشر'};
+
+/* drawings */
+function pie(n,d){let s='';for(let i=0;i<d;i++){const a0=i/d*2*Math.PI-Math.PI/2,a1=(i+1)/d*2*Math.PI-Math.PI/2,r=92;s+=`<path class="${i<n?'on':'off'}" d="M100 100L${(100+r*Math.cos(a0)).toFixed(1)} ${(100+r*Math.sin(a0)).toFixed(1)}A${r} ${r} 0 0 1 ${(100+r*Math.cos(a1)).toFixed(1)} ${(100+r*Math.sin(a1)).toFixed(1)}Z"/>`}return `<svg class="pie" viewBox="0 0 200 200" aria-hidden="true">${s}</svg>`}
+const poly=n=>{const rot=-Math.PI/2+(n%2?0:Math.PI/n);return Array.from({length:n},(_,i)=>[160+95*Math.cos(rot+i*2*Math.PI/n),128+95*Math.sin(rot+i*2*Math.PI/n)].map(v=>+v.toFixed(1)))};
+const SH=[
+ {k:'tri',name:'مثلث',sides:3,pts:poly(3),fact:'مجموع زواياه الثلاث 180 درجة دائماً.'},
+ {k:'sq',name:'مربع',sides:4,pts:poly(4),fact:'أضلاعه الأربعة متساوية وزواياه الأربع قائمة.'},
+ {k:'rect',name:'مستطيل',sides:4,pts:[[45,60],[275,60],[275,190],[45,190]],fact:'كل ضلعين متقابلين متساويان، وزواياه الأربع قائمة.'},
+ {k:'pent',name:'مخمس',sides:5,pts:poly(5),fact:'له 5 أضلاع و5 رؤوس و5 زوايا.'},
+ {k:'hex',name:'مسدس',sides:6,pts:poly(6),fact:'خلايا النحل مسدسات، لأنها تتراصّ بلا فراغات.'},
+ {k:'circ',name:'دائرة',sides:0,pts:[],fact:'ليس لها أضلاع ولا رؤوس، وكل نقاطها على البعد نفسه من المركز.'}];
+function shapeSVG(k,big){const sh=SH.find(s=>s.k===k);let b;
+ if(k==='circ'){b=`<circle cx="160" cy="125" r="95" class="shp"/>`+(big?`<line x1="160" y1="125" x2="255" y2="125" class="dash"/><circle cx="160" cy="125" r="6" class="vx"/><text x="207" y="114" text-anchor="middle">نصف القطر</text><text x="160" y="150" text-anchor="middle">المركز</text>`:'')}
+ else{const p=sh.pts,n=p.length;b=`<polygon points="${p.map(q=>q.join(',')).join(' ')}" class="shp"/>`;
+  if(big){const cx=p.reduce((a,q)=>a+q[0],0)/n,cy=p.reduce((a,q)=>a+q[1],0)/n;
+   b+=p.map((q,i)=>{const r=p[(i+1)%n],mx=(q[0]+r[0])/2,my=(q[1]+r[1])/2,dx=mx-cx,dy=my-cy,l=Math.hypot(dx,dy)||1;return `<text class="sn" x="${(mx+dx/l*20).toFixed(1)}" y="${(my+dy/l*20+5).toFixed(1)}" text-anchor="middle">${i+1}</text>`}).join('')+p.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="7" class="vx"/>`).join('')}}
+ return `<svg viewBox="0 0 320 250" aria-hidden="true">${b}</svg>`}
+function rectSVG(w,h,mode,gw,gh,nums){gw=gw||w;gh=gh||h;const cs=30,m=58,W=gw*cs+m*2,H=gh*cs+m*2;let s='';
+ for(let i=0;i<=gw;i++)s+=`<line class="gl" x1="${m+i*cs}" y1="${m}" x2="${m+i*cs}" y2="${m+gh*cs}"/>`;
+ for(let j=0;j<=gh;j++)s+=`<line class="gl" x1="${m}" y1="${m+j*cs}" x2="${m+gw*cs}" y2="${m+j*cs}"/>`;
+ const x=m,y=m+(gh-h)*cs;s+=`<rect x="${x}" y="${y}" width="${w*cs}" height="${h*cs}" class="${mode==='area'?'ar':'pr'}"/>`;
+ if(mode==='area'&&nums){let k=0;for(let j=0;j<h;j++)for(let i=0;i<w;i++)s+=`<text class="cn" x="${x+i*cs+cs/2}" y="${y+j*cs+cs/2+5}" text-anchor="middle">${++k}</text>`}
+ s+=`<text class="gtx" direction="rtl" x="${x+w*cs/2}" y="${y-12}" text-anchor="middle">${w} سم</text><text class="gtx" x="${x+w*cs+8}" y="${y+h*cs/2+7}" direction="rtl" text-anchor="end">${h} سم</text>`;
+ return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}</svg>`}
+const angType=d=>d<90?{n:'حادة',c:'var(--calc)'}:d===90?{n:'قائمة',c:'var(--ok)'}:d<180?{n:'منفرجة',c:'var(--geo)'}:{n:'مستقيمة',c:'#8a55e0'};
+function angSVG(d,big){const cx=150,cy=165,L=125,t=d*Math.PI/180,x=cx+L*Math.cos(t),y=cy-L*Math.sin(t),r=38,ax=cx+r*Math.cos(t),ay=cy-r*Math.sin(t),ty=angType(d);
+ const mark=d===90?`<path class="arc" d="M${cx} ${cy}H${cx+26}V${cy-26}H${cx}Z"/>`:`<path class="arc" d="M${cx} ${cy}L${cx+r} ${cy}A${r} ${r} 0 0 0 ${ax.toFixed(1)} ${ay.toFixed(1)}Z"/>`;
+ const lt=d<40?t+.32:t/2,lx=cx+(r+28)*Math.cos(lt),ly=cy-(r+28)*Math.sin(lt)+6;
+ return `<svg viewBox="0 0 300 190" style="--ac:${ty.c}" aria-hidden="true">${mark}<line class="ray" x1="${cx}" y1="${cy}" x2="${cx+L}" y2="${cy}"/><line class="ray" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/><circle class="vx" cx="${cx}" cy="${cy}" r="7"/>${big?`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" style="font-size:19px">${d}°</text>`:''}</svg>`}
+
+/* controls */
+const sl=(id,label,min,max,val,step=1)=>`<label class="ctl" for="${id}"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}-o">${val}</output></label>`;
+const v=id=>+document.getElementById(id).value;
+function bind(ids,draw){ids.forEach(id=>{const e=document.getElementById(id);e.addEventListener('input',()=>{document.getElementById(id+'-o').textContent=e.value;draw()})});draw()}
+const setv=(id,x)=>{const e=document.getElementById(id);e.value=x;document.getElementById(id+'-o').textContent=x};
+const seg=(items,cur)=>`<div class="seg">${items.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===cur}">${n}</button>`).join('')}</div>`;
+
+const LESSONS=[
+{id:'add',track:'calc',title:'الجمع بالاحتفاظ',age:'من 8 سنوات',
+ body:`<p>عندما نجمع عددين نبدأ دائماً من <b>الآحاد</b>، ثم ننتقل إلى <b>العشرات</b>. كل عشر مكعبات صغيرة تساوي قضيباً واحداً من العشرات.</p><div class="rule"><b>الاحتفاظ</b>إذا كان مجموع الآحاد 10 أو أكثر، نكتب رقم الآحاد ونحتفظ بـ 1 فوق خانة العشرات.</div><ol><li>اجمع الآحاد.</li><li>إذا تجاوز المجموع 9، احتفظ بـ 1.</li><li>اجمع العشرات مع العدد المحتفظ به.</li></ol>`,
+ viz(h){h.innerHTML=`<div class="stage" id="st"></div><div class="ctls">${sl('a','العدد الأول',10,89,47)}${sl('b','العدد الثاني',10,89,35)}</div>`;
+  bind(['a','b'],()=>{const a=v('a'),b=v('b'),s=a+b,o=a%10+b%10,c=o>9,t=Math.floor(a/10)+Math.floor(b/10)+(c?1:0);
+   const bl=(n,cl)=>`<div class="blk ${cl}"><b>${n}</b><div class="tens">${'<i></i>'.repeat(Math.floor(n/10))}</div><div class="ones">${'<i></i>'.repeat(n%10)}</div></div>`;
+   const d=n=>String(n).padStart(2,' ').split('');const A=d(a),B=d(b),S=String(s).padStart(3,' ').split('');
+   $('#st').innerHTML=`<div class="mrow"><div class="blocks">${bl(a,'ca')}${bl(b,'cb')}</div><div class="colsum"><span></span><span></span><span class="cr">${c?'1':''}</span><span></span><span></span><span></span><span>${A[0]}</span><span>${A[1]}</span><span>+</span><span></span><span>${B[0]}</span><span>${B[1]}</span><span class="ln"></span><span></span><span class="tot">${S[0].trim()}</span><span class="tot">${S[1]}</span><span class="tot">${S[2]}</span></div></div><p class="steps">الآحاد: ${E(`${a%10} + ${b%10} = ${o}`)}${c?` ← نكتب ${o%10} ونحتفظ بـ 1`:''}<br>العشرات: ${E(`${Math.floor(a/10)} + ${Math.floor(b/10)}${c?' + 1':''} = ${t}`)}</p><div class="result">${E(`${a} + ${b} = ${s}`)}</div>`})},
+ gen(){const t=R(0,2);
+  if(t===0){const a=R(15,89),b=R(15,89);return mk(E(`${a} + ${b} = ؟`),a+b,near(a+b,11,10),`${E(`${a} + ${b} = ${a+b}`)}: نجمع الآحاد ثم العشرات.`)}
+  if(t===1){const a=R(40,99),b=R(11,a-8);return mk(E(`${a} − ${b} = ؟`),a-b,near(a-b,11,0),`${E(`${a} − ${b} = ${a-b}`)}، وللتأكد: ${E(`${a-b} + ${b} = ${a}`)}`)}
+  const [n,g]=pick(KIDS),a=R(18,60),b=R(12,39);return mk(`في صندوق ${a} كرية زجاجية، ثم ${g==='f'?'أضافت':'أضاف'} ${n} ${b} كرية أخرى. كم كرية في الصندوق الآن؟`,a+b,near(a+b,10,10),`${E(`${a} + ${b} = ${a+b}`)} كرية.`)}},
+{id:'mult',track:'calc',title:'جدول الضرب',age:'من 8 سنوات',
+ body:`<p>الضرب جمعٌ متكرر. ${E('4 × 3')} تعني أربعة صفوف في كل صف 3 نقاط، أي ${E('3 + 3 + 3 + 3 = 12')}.</p><div class="rule"><b>سرّ صغير</b>ترتيب العددين لا يغيّر الناتج: ${E('4 × 3 = 3 × 4')}. أدِر المصفوفة وسترى العدد نفسه من النقاط.</div><p>اضغط على أي خانة في الجدول لترى المصفوفة التي تمثّلها.</p>`,
+ viz(h){h.innerHTML=`<div class="stage" id="st"></div><div class="ctls">${sl('r','الصفوف',1,10,4)}${sl('c','الأعمدة',1,10,6)}</div>`;
+  const draw=()=>{const r=v('r'),c=v('c');let tt='<table class="tt"><tr><td class="h">×</td>'+Array.from({length:10},(_,j)=>`<td class="h">${j+1}</td>`).join('')+'</tr>';
+   for(let i=1;i<=10;i++){tt+=`<tr><td class="h">${i}</td>`;for(let j=1;j<=10;j++)tt+=`<td data-r="${i}" data-c="${j}" class="${i===r&&j===c?'hit':i<=r&&j<=c?'in':''}">${i*j}</td>`;tt+='</tr>'}tt+='</table>';
+   const dots=Array.from({length:r},(_,i)=>`<i class="${i%2?'alt':''}"></i>`.repeat(c)).join('');
+   $('#st').innerHTML=`<div class="mrow"><div class="arr" style="grid-template-columns:repeat(${c},22px)">${dots}</div>${tt}</div><p class="steps">${r} ${r>2&&r<11?'صفوف':'صف'}، في كل صف ${c}: ${E(Array(r).fill(c).join(' + ')+' = '+r*c)}</p><div class="result">${E(`${r} × ${c} = ${r*c}`)}</div>`;
+   $('#st').querySelectorAll('td[data-r]').forEach(td=>td.onclick=()=>{setv('r',td.dataset.r);setv('c',td.dataset.c);draw()})};
+  bind(['r','c'],draw)},
+ gen(){const t=R(0,2),a=R(2,10),b=R(2,10),p=a*b;
+  if(t===0)return mk(E(`${a} × ${b} = ؟`),p,fill([a*(b+1),(a+1)*b,p+2,p-2],p,6,1),`${E(`${a} × ${b} = ${p}`)}، أي ${a} مرات العدد ${b}.`);
+  if(t===1)return mk(E(`؟ × ${b} = ${p}`),a,near(a,3,1),`لأن ${E(`${a} × ${b} = ${p}`)}.`);
+  return mk(`في القسم ${a} صفوف من الطاولات، في كل صف ${b} طاولات. كم طاولة في القسم؟`,p,near(p,6,1),`${E(`${a} × ${b} = ${p}`)} طاولة.`)}},
+{id:'div',track:'calc',title:'القسمة والتوزيع',age:'من 9 سنوات',
+ body:`<p>القسمة توزيعٌ بالتساوي. إذا وزّعنا 12 حبة على 3 أطباق، يأخذ كل طبق 4 حبات: ${E('12 ÷ 3 = 4')}.</p><div class="rule"><b>الباقي</b>أحياناً لا تكفي الحبات لدورة توزيع جديدة، فيبقى عدد أصغر من عدد الأطباق نسمّيه <b>الباقي</b>.</div><p>القسمة عكس الضرب: إذا كان ${E('3 × 4 = 12')} فإن ${E('12 ÷ 3 = 4')}.</p>`,
+ viz(h){h.innerHTML=`<div class="stage" id="st"></div><div class="ctls">${sl('n','عدد الحبات',4,36,14)}${sl('g','عدد الأطباق',2,6,4)}</div>`;
+  bind(['n','g'],()=>{const n=v('n'),g=v('g'),q=Math.floor(n/g),r=n%g;
+   $('#st').innerHTML=`<div class="plates">${('<div class="plate">'+'<i></i>'.repeat(q)+'</div>').repeat(g)}${r?`<div class="rem"><span>الباقي</span>${'<i></i>'.repeat(r)}</div>`:''}</div><div class="result">${E(`${n} ÷ ${g} = ${q}`)}${r?` والباقي ${r}`:''}<small>كل طبق فيه ${q} ${q>2&&q<11?'حبات':'حبة'}${r?`، وبقيت ${r} لا تكفي لكل الأطباق`:'، ولا شيء يبقى'}</small></div>`})},
+ gen(){const t=R(0,2),b=R(2,9),q=R(2,10),n=b*q;
+  if(t===0)return mk(E(`${n} ÷ ${b} = ؟`),q,near(q,3,1),`لأن ${E(`${b} × ${q} = ${n}`)}.`);
+  if(t===1){const [k,g]=pick(KIDS);return mk(`${g==='f'?'وزّعت':'وزّع'} ${k} ${n} قطعة حلوى على ${b} أصدقاء بالتساوي. كم قطعة يأخذ كل صديق؟`,q,near(q,3,1),`${E(`${n} ÷ ${b} = ${q}`)} قطع لكل صديق.`)}
+  const r=R(1,b-1),m=n+r;return mk(`ما باقي قسمة ${m} على ${b}؟`,r,fill([0,(r+1)%b,(r+2)%b,b-1],r,2,0),`${E(`${b} × ${q} = ${n}`)}، و${E(`${m} − ${n} = ${r}`)}، فالباقي ${r}.`)}},
+{id:'frac',track:'calc',title:'الكسور',age:'من 9 سنوات',
+ body:`<p>الكسر جزءٌ من شيء مقسوم إلى <b>أجزاء متساوية</b>. العدد السفلي (المقام) يخبرنا كم جزءاً قسمنا، والعدد العلوي (البسط) كم جزءاً أخذنا.</p><div class="rule"><b>انتبه</b>كلما كبر المقام صغرت الأجزاء: ربع البيتزا أصغر من نصفها.</div><p>بعض الكسور متكافئة: ${E('2/4')} و${E('1/2')} يغطّيان المساحة نفسها.</p>`,
+ viz(h){h.innerHTML=`<div class="stage" id="st"></div><div class="ctls">${sl('d','المقام: عدد الأجزاء',2,12,4)}${sl('n','البسط: الأجزاء الملوّنة',0,12,3)}</div>`;
+  bind(['d','n'],()=>{const d=v('d');const ne=document.getElementById('n');ne.max=d;if(+ne.value>d)setv('n',d);const n=v('n'),g=gcd(n,d);
+   const word=n===0?'لا شيء':n===d?'الشيء كاملاً':n===1&&FR[d]?FR[d]:`${n} من ${d} أجزاء`;
+   $('#st').innerHTML=`<div class="frow">${pie(n,d)}<div class="frac"><span>${n}</span><hr><span>${d}</span></div></div><div class="bar">${Array.from({length:d},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div><div class="result">${word}<small>${g>1&&n>0&&n<d?`هذا الكسر يساوي أيضاً ${E(`${n/g}/${d/g}`)}`:n===d?`${E(`${d}/${d} = 1`)}`:'قسّمنا إلى أجزاء متساوية ولوّنّا بعضها'}</small></div>`})},
+ gen(){const t=R(0,2);
+  if(t===0){const d=R(3,8),n=R(1,d-1),opts=[...new Set([`${n}/${d}`,`${d-n}/${d}`,`${n}/${d+1}`,`${d}/${n}`,`${n+1}/${d}`])].filter(x=>!/\/0$/.test(x)).slice(0,4);return {q:'ما الكسر الذي يمثّله الجزء الملوّن؟',pic:pie(n,d),answer:`${n}/${d}`,choices:shuffle(opts),why:`ملوّن ${n} من ${d} أجزاء متساوية، إذن ${E(`${n}/${d}`)}.`}}
+  if(t===1){let a=R(2,10),b=R(2,10);while(b===a)b=R(2,10);return {q:'أيّ الكسرين أكبر؟',pic:'',answer:`1/${Math.min(a,b)}`,choices:[`1/${a}`,`1/${b}`],why:`كلما قسّمنا الشيء إلى أجزاء أكثر صغر كل جزء، لذلك ${E(`1/${Math.min(a,b)}`)} أكبر.`}}
+  const d=R(2,6),k=R(2,8),n=d*k;return mk(`كم يساوي ${FR[d]} العدد ${n}؟`,k,near(k,3,1),`نقسم على ${d}: ${E(`${n} ÷ ${d} = ${k}`)}.`)}},
+{id:'shapes',track:'geo',title:'الأشكال الهندسية',age:'من 8 سنوات',
+ body:`<p>كل شكل مسطّح له <b>أضلاع</b> (الخطوط المستقيمة) و<b>رؤوس</b> (النقاط التي يلتقي فيها ضلعان). في الشكل المغلق يكون عدد الأضلاع مساوياً لعدد الرؤوس.</p><div class="rule"><b>كيف نعدّ؟</b>ضع إصبعك على رأس، ثم امشِ على الأضلاع وعدّها حتى ترجع إلى نقطة البداية.</div><p>الأرقام الحمراء في الرسم تعدّ الأضلاع، والنقاط السوداء هي الرؤوس.</p>`,
+ viz(h){let cur='hex';h.innerHTML=`<div class="stage" id="st"></div><div id="sg"></div>`;
+  const draw=()=>{const s=SH.find(x=>x.k===cur);$('#sg').innerHTML=seg(SH.map(x=>[x.k,x.name]),cur);
+   $('#st').innerHTML=`${shapeSVG(cur,true)}<div class="facts"><div><b>${s.sides}</b>أضلاع</div><div><b>${s.sides}</b>رؤوس</div><div><b>${s.sides}</b>زوايا</div></div><div class="result" style="font-size:24px">${s.name}<small>${s.fact}</small></div>`;
+   $('#sg').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.k;draw()})};draw()},
+ gen(){const t=R(0,2);
+  if(t===0){const s=pick(SH),o=shuffle(SH.filter(x=>x!==s)).slice(0,3).map(x=>x.name);return {q:'ما اسم هذا الشكل؟',pic:shapeSVG(s.k),answer:s.name,choices:shuffle([s.name,...o]),why:`هذا ${s.name}. ${s.fact}`}}
+  if(t===1){const s=pick(SH.filter(x=>x.sides)),c=shuffle([...new Set([s.sides,3,4,5,6,8])].filter(x=>x!==s.sides)).slice(0,3);return mk(`كم عدد أضلاع ال${s.name}؟`,s.sides,shuffle([s.sides,...c]),`لل${s.name} ${s.sides} أضلاع.`)}
+  const rd=pick([['له 3 أضلاع و3 رؤوس','مثلث'],['له 4 أضلاع متساوية و4 زوايا قائمة','مربع'],['ليس له أضلاع ولا رؤوس','دائرة'],['له 6 أضلاع، مثل خلية النحل','مسدس'],['له 5 أضلاع و5 رؤوس','مخمس'],['أضلاعه المتقابلة متساوية، وطوله أكبر من عرضه، وزواياه قائمة','مستطيل']]);
+  return {q:`ما الشكل الذي ${rd[0]}؟`,pic:'',answer:rd[1],choices:shuffle([rd[1],...shuffle(SH.map(x=>x.name).filter(x=>x!==rd[1])).slice(0,3)]),why:`إنه ال${rd[1]}.`}}},
+{id:'perim',track:'geo',title:'المحيط',age:'من 9 سنوات',
+ body:`<p><b>المحيط</b> هو طول الحدود حول الشكل، كأنك تمشي على السور الذي يحيط بحديقة. نقيسه بالسنتيمتر أو المتر.</p><div class="rule"><b>محيط المستطيل</b>${E('(الطول + العرض) × 2')}<br>وللمربع: ${E('الضلع × 4')}</div><p>كل مربع صغير في الشبكة طول ضلعه 1 سم. غيّر الطول والعرض وراقب الحدود الحمراء.</p>`,
+ viz(h){h.innerHTML=`<div class="stage" id="st"></div><div class="ctls">${sl('w','الطول',1,10,6)}${sl('hh','العرض',1,8,4)}</div>`;
+  bind(['w','hh'],()=>{const w=v('w'),hh=v('hh'),P=2*(w+hh);$('#st').innerHTML=`${rectSVG(w,hh,'perim',10,8)}<div class="result">المحيط = ${E(`${w} + ${hh} + ${w} + ${hh} = ${P}`)} سم<small>${w===hh?'هذا مربع! ':''}${E(`(${w} + ${hh}) × 2 = ${P}`)}</small></div>`})},
+ gen(){const t=R(0,2);
+  if(t===0){const w=R(3,9),h=R(2,6);return mk(`مستطيل طوله ${w} سم وعرضه ${h} سم. ما محيطه؟`,2*(w+h),fill([w*h,w+h],2*(w+h),5,4),`${E(`(${w} + ${h}) × 2 = ${2*(w+h)}`)} سم.`,rectSVG(w,h,'perim'),' سم')}
+  if(t===1){const s=R(2,12);return mk(`مربع طول ضلعه ${s} سم. ما محيطه؟`,4*s,near(4*s,6,4),`${E(`${s} × 4 = ${4*s}`)} سم.`,'',' سم')}
+  const s=R(2,10);return mk(`سياج حول حديقة مربعة طوله الكامل ${4*s} م. كم طول ضلع الحديقة؟`,s,near(s,3,1),`${E(`${4*s} ÷ 4 = ${s}`)} م.`,'',' م')}},
+{id:'area',track:'geo',title:'المساحة',age:'من 9 سنوات',
+ body:`<p><b>المساحة</b> هي مقدار السطح داخل الشكل. نقيسها بعدد المربعات التي تغطّيه، ووحدتها السنتيمتر المربع (سم²).</p><div class="rule"><b>مساحة المستطيل</b>${E('الطول × العرض')}<br>وللمربع: ${E('الضلع × الضلع')}</div><p>لا تحتاج إلى عدّ المربعات واحداً واحداً: عدد الصفوف × عدد المربعات في كل صف.</p>`,
+ viz(h){h.innerHTML=`<div class="stage" id="st"></div><div class="ctls">${sl('w','الطول',1,10,5)}${sl('hh','العرض',1,8,3)}</div>`;
+  bind(['w','hh'],()=>{const w=v('w'),hh=v('hh');$('#st').innerHTML=`${rectSVG(w,hh,'area',10,8,true)}<div class="result">المساحة = ${E(`${w} × ${hh} = ${w*hh}`)} سم²<small>${hh} ${hh>2?'صفوف':'صف'}، في كل صف ${w} ${w>2&&w<11?'مربعات':'مربع'}، والمحيط ${2*(w+hh)} سم</small></div>`})},
+ gen(){const t=R(0,3);
+  if(t===0){const w=R(2,6),h=R(2,4);return mk('كم مربعاً صغيراً يغطّي المستطيل الملوّن؟',w*h,near(w*h,4,2),`${E(`${w} × ${h} = ${w*h}`)} مربعاً.`,rectSVG(w,h,'area'))}
+  if(t===1){const w=R(3,10),h=R(2,8);return mk(`مستطيل طوله ${w} سم وعرضه ${h} سم. ما مساحته؟`,w*h,fill([2*(w+h),w*h+w,w*h-h],w*h,6,2),`${E(`${w} × ${h} = ${w*h}`)} سم².`,'',' سم²')}
+  if(t===2){const s=R(2,10);return mk(`مربع طول ضلعه ${s} سم. ما مساحته؟`,s*s,fill([4*s,2*s,s*s+s],s*s,5,2),`${E(`${s} × ${s} = ${s*s}`)} سم².`,'',' سم²')}
+  const w=R(3,9),h=R(2,8);return mk(`غرفة مستطيلة مساحتها ${w*h} م² وطولها ${w} م. كم عرضها؟`,h,near(h,3,1),`${E(`${w*h} ÷ ${w} = ${h}`)} م.`,'',' م')}},
+{id:'angles',track:'geo',title:'الزوايا',age:'من 10 سنوات',
+ body:`<p>الزاوية فتحة بين ضلعين يلتقيان في نقطة واحدة هي <b>الرأس</b>. نقيسها بالدرجات باستعمال المنقلة.</p><div class="rule"><b>أنواع الزوايا</b>حادة أقل من 90°، قائمة تساوي 90° (مثل ركن الكتاب)، منفرجة بين 90° و180°، مستقيمة تساوي 180°.</div><p>عقربا الساعة عند الساعة الثالثة يصنعان زاوية قائمة.</p>`,
+ viz(h){h.innerHTML=`<div class="stage" id="st"></div><div class="ctls">${sl('dg','افتح الزاوية',5,180,50,5)}</div>`;
+  bind(['dg'],()=>{const d=v('dg'),t=angType(d);$('#st').innerHTML=`${angSVG(d,true)}<div class="result" style="--ac:${t.c}">زاوية <span class="atype">${t.n}</span><small>${d<90?'أصغر من الزاوية القائمة':d===90?'مثل ركن الورقة تماماً':d<180?'أكبر من القائمة وأصغر من المستقيمة':'الضلعان على استقامة واحدة'}</small></div>`})},
+ gen(){const t=R(0,2),types=['حادة','قائمة','منفرجة','مستقيمة'];
+  if(t===0){const d=pick([25,40,60,75,90,90,110,130,150,180]);return {q:'ما نوع هذه الزاوية؟',pic:angSVG(d),answer:angType(d).n,choices:types,why:`قياسها ${d}°، فهي ${angType(d).n}.`}}
+  if(t===1){const [n,d]=pick([['القائمة',90],['المستقيمة',180]]);return mk(`كم درجة قياس الزاوية ${n}؟`,d,[45,90,180,360],`الزاوية ${n} قياسها ${d}°.`,'','°')}
+  const d=pick([15,35,55,80,95,120,145,170]);return {q:`زاوية قياسها ${d}°. ما نوعها؟`,pic:'',answer:angType(d).n,choices:types,why:`${d}° ${d<90?'أقل من 90°':'بين 90° و180°'}، فهي ${angType(d).n}.`}}}
+];
+
+/* state */
+const KEY='riyadiyati.v1';let best={},cur='add',quiz=null;
+try{best=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){best={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(best))}catch(e){}};
+const L=id=>LESSONS.find(l=>l.id===id)||LESSONS[0];
+const starTxt=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
+function renderNav(){const l=L(cur);document.body.dataset.track=l.track;
+ document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.track===l.track));
+ $('#chips').innerHTML=LESSONS.filter(x=>x.track===l.track).map(x=>`<button class="chip" data-id="${x.id}" aria-current="${x.id===cur}">${x.title}<span class="st" aria-label="${best[x.id]||0} من 3 نجوم">${starTxt(best[x.id]||0)}</span></button>`).join('');
+ $('#chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>go(b.dataset.id));
+ $('#total').textContent=Object.values(best).reduce((a,b)=>a+b,0);$('#totalof').textContent=`من ${LESSONS.length*3} نجمة`}
+function renderLesson(){const l=L(cur);$('#ltitle').textContent=l.title;
+ $('#meta').innerHTML=`<span class="tag">${l.track==='calc'?'الحساب':'الهندسة'}</span><span class="tag">${l.age}</span>`;
+ $('#lbody').innerHTML=l.body;l.viz($('#viz'))}
+function newQuiz(){const l=L(cur),qs=[],seen=new Set();let t=0;while(qs.length<5&&t<60){t++;const q=l.gen();const k=q.q+q.pic+q.answer;if(!seen.has(k)){seen.add(k);if(!q.choices.includes(q.answer))q.choices[0]=q.answer,shuffle(q.choices);qs.push(q)}}quiz={i:0,res:[],qs};renderQ()}
+function renderQ(){const P=$('#practice'),q=quiz.qs[quiz.i],last=quiz.i===quiz.qs.length-1;
+ P.innerHTML=`<div class="phead"><h3>تمرّن: ${L(cur).title}</h3><div class="dots" aria-label="السؤال ${quiz.i+1} من ${quiz.qs.length}">${quiz.qs.map((_,k)=>`<span class="${k<quiz.i?(quiz.res[k]?'ok':'bad'):k===quiz.i?'now':''}"></span>`).join('')}</div></div>
+ <div class="qbox"><div class="q">${q.q}</div>${q.pic?`<div class="qpic">${q.pic}</div>`:''}</div>
+ <div class="choices">${q.choices.map((c,k)=>`<button class="ch" data-k="${k}">${c}</button>`).join('')}</div>
+ <p class="fb" id="fb"></p><button class="btn" id="next" hidden>${last?'شاهد نتيجتك':'السؤال التالي'}</button>`;
+ P.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{if(quiz.res.length>quiz.i)return;const c=q.choices[+b.dataset.k],ok=c===q.answer;quiz.res.push(ok);
+  P.querySelectorAll('.ch').forEach(x=>{x.disabled=true;if(q.choices[+x.dataset.k]===q.answer)x.classList.add('right')});if(!ok)b.classList.add('wrong');
+  const fb=$('#fb');fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?pick(['أحسنت! ','ممتاز! ','رائع! ','برافو! ']):`ليس تماماً، الجواب الصحيح: ${q.answer}. `)+q.why;
+  const n=$('#next');n.hidden=false;n.focus();n.onclick=()=>{quiz.i++;quiz.i<quiz.qs.length?renderQ():renderEnd()}})}
+function renderEnd(){const sc=quiz.res.filter(Boolean).length,st=sc===5?3:sc===4?2:sc>=3?1:0,prev=best[cur]||0;if(st>prev){best[cur]=st;save()}renderNav();
+ const i=LESSONS.findIndex(l=>l.id===cur),nx=LESSONS[(i+1)%LESSONS.length];
+ $('#practice').innerHTML=`<div class="end"><div class="bigstars">${[0,1,2].map(k=>`<span class="${k<st?'on':''}">★</span>`).join('')}</div><h3>${sc} إجابات صحيحة من 5</h3><p>${st===3?'عمل رائع! أتقنت هذا الدرس.':st>0?'جيد جداً! حاول مرة أخرى لتجمع كل النجوم.':'لا بأس، راجع الرسم في الأعلى ثم حاول مجدداً.'}${st>prev&&prev>0?' رقم قياسي جديد!':''}</p><div class="row"><button class="btn ghost" id="again">أعد التمرين</button><button class="btn" id="nx">الدرس التالي: ${nx.title}</button></div></div>`;
+ $('#again').onclick=newQuiz;$('#nx').onclick=()=>{go(nx.id);window.scrollTo({top:0,behavior:'smooth'})}}
+function go(id){if(location.hash!=='#'+id){location.hash=id;return}show(id)}
+function show(id){cur=L(id).id;renderNav();renderLesson();newQuiz()}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{const first=LESSONS.find(l=>l.track===t.dataset.track);if(L(cur).track!==t.dataset.track)go(first.id)});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+window.claude?.hot?.snapshot?.(()=>({best,cur}));
+const start=d=>{if(d&&d.best)best={...best,...d.best};show(location.hash.slice(1)||(d&&d.cur)||'add')};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
